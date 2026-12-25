@@ -68,10 +68,13 @@ export default function EncounterBuilder(){
                     newMonster.hp = data.encounterData[i].hp;
                     newMonster.stamina = data.encounterData[i].stamina;
                     newMonster.parts = [];
-                    for(let j = 0; j < data.encounterData[i].partsData.length; j++){
+                    // The monster's parts may have changed since the encounter was saved
+                    let monsterParts = monster ? monster.parts : [];
+                    for(let j = 0; j < monsterParts.length; j++){
+                        let savedPart = data.encounterData[i].partsData.find(part => part.id == monsterParts[j]._id);
                         let part = new MonsterPartData();
-                        part.id = data.encounterData[i].partsData[j].id;
-                        part.hp = data.encounterData[i].partsData[j].hp;
+                        part.id = monsterParts[j]._id;
+                        part.hp = savedPart ? savedPart.hp : monsterParts[j].hp;
                         newMonster.parts.push(part);
                     }
                     loadedMonsters.push(newMonster);

@@ -9,20 +9,14 @@ import ResWeakImm from './resWeakImm';
 import AddAttacks from './addAttacks';
 import AttackDisplay from './attackDisplay';
 
-export default function MonsterPart({parts, setParts, thisPart}){
+export default function MonsterPart({setParts, thisPart}){
 
     function updatePart(field, value){
-        let temp = parts.slice();
-        let index = temp.findIndex(part => part.tempId == thisPart.tempId);
-        temp[index][field] = value;
-        setParts(temp);
+        setParts(parts => parts.map(part => part.tempId == thisPart.tempId ? {...part, [field]: value} : part));
     }
 
     function removePart(){
-        let temp = parts.slice();
-        let index = temp.findIndex(part => part.tempId == thisPart.tempId);
-        temp.splice(index, 1);
-        setParts(temp);
+        setParts(parts => parts.filter(part => part.tempId != thisPart.tempId));
     }
 
     return(

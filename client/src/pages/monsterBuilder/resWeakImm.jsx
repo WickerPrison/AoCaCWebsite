@@ -29,7 +29,7 @@ export default function ResWeakImm({damageImmunities, setDamageImmunities, custo
             if(damage){
                 let weakResistTemp = weakResist.slice();
                 let weakResistIndex = weakResist.findIndex(x => x.name == name);
-                if(index >= 0){
+                if(weakResistIndex >= 0){
                     weakResistTemp.splice(weakResistIndex, 1);
                     setWeakResist(weakResistTemp);
                 }

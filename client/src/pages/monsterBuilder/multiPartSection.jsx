@@ -5,6 +5,16 @@ import getUrl from '../../utils/getUrl';
 import TooltipText from '../../components/tooltips/tooltipText';
 import MonsterPart from './monsterPart';
 
+// Parts from the database need a tempId and the field names that the form uses
+export function loadPart(part){
+    return {
+        ...part,
+        specialFeatures: part.specialFeatures || "",
+        weakResist: part.resistWeakArray,
+        tempId: part._id
+    }
+}
+
 function Part(){
     this.name = "";
     this.hp = 0;
@@ -33,7 +43,6 @@ export default function MultiPartSection({multiPart, setMultiPart, parts, setPar
         let temp = parts.slice();
         temp.push(newPart);
         setParts(temp);
-        console.log(parts);
     }
 
     if(!multiPart){
@@ -54,8 +63,8 @@ export default function MultiPartSection({multiPart, setMultiPart, parts, setPar
                 <button className={`checkbox ${multiPart ? "show-check" : ""}`} onClick={evt => toggleMultiPart(evt)}>{"✔"}</button>
                 <div className='spacer'></div>
 
-                {parts.map((part, index) => {
-                    return <MonsterPart key={index} parts={parts} setParts={setParts} thisPart={part}></MonsterPart>
+                {parts.map(part => {
+                    return <MonsterPart key={part.tempId} setParts={setParts} thisPart={part}></MonsterPart>
                 })}
 
                 <button className="small-button button-margin" onClick={evt => addNewPart(evt)}>Add Part</button>

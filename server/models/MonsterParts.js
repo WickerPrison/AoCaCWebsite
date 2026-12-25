@@ -32,6 +32,12 @@ const monsterPartsSchema = new Schema(
             type: [Schema.Types.Mixed],
             default: []
         },
+        resistances:{
+            type: String
+        },
+        weaknesses:{
+            type: String
+        },
         attacks:[{
             type: Schema.Types.ObjectId,
             ref: "attack"

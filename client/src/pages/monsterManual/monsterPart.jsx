@@ -5,7 +5,8 @@ import MonsterAttack from "./monsterAttack";
 
 export default function MonsterPart({part, monster, monsterData, updateMethods}){
 
-    let monsterPartData = monsterData.parts.find(p => p.id == part._id);
+    // Only the encounter builder tracks current HP
+    let monsterPartData = monsterData ? monsterData.parts.find(p => p.id == part._id) : null;
 
     function updatePartStat(stat, value){
         monsterPartData[stat] = value;
@@ -14,8 +15,8 @@ export default function MonsterPart({part, monster, monsterData, updateMethods})
 
     function setResistances(){
         let outputString = "";
-        if(part.damageImmunities){
-            outputString += "<strong>Immunities:</strong> " + part.damageImmunities + " ";
+        if(part.damageImmunities.length > 0){
+            outputString += "<strong>Immunities:</strong> " + part.damageImmunities.join(", ") + " ";
         }
         if(part.resistances){
             outputString += "<strong>Resistances:</strong> " + part.resistances + " ";
@@ -37,7 +38,7 @@ export default function MonsterPart({part, monster, monsterData, updateMethods})
                         <div>Def (M|R):</div>
                     </div>
                     <div className="monster-column1">
-                        {monsterData ? 
+                        {monsterPartData ? 
                         (<div className="hp">
                             <input className="stat-field" type="number" min={0} value={monsterPartData.hp} onChange={(e) => updatePartStat("hp", e.target.value)}/>
                             <div className="stat-max">/{part.hp}</div>

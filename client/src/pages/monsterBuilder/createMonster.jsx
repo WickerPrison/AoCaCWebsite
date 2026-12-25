@@ -14,7 +14,7 @@ import auth from '../../utils/auth';
 import Checklist from '../../components/checklist/checklist';
 import TalentsSelector from './talentsSelector';
 import AddSpells from './addSpells';
-import MultiPartSection from './multiPartSection';
+import MultiPartSection, { loadPart } from './multiPartSection';
 
 const Tiers={
     MINION: "Minion",
@@ -81,7 +81,7 @@ export default function CreateMonster({editMonster, resetStateFunction = null}){
             weakResist, 
             attacks, 
             spells, 
-            parts, 
+            parts: multiPart ? parts : [], 
             official
         }
         return data;
@@ -105,6 +105,7 @@ export default function CreateMonster({editMonster, resetStateFunction = null}){
         setAttacks([]);
         setHasSpells(false);
         setSpells([]);
+        setMultiPart(false);
         setParts([]);
         setOfficial(false);
         window.scrollTo({top: 0, behavior: "smooth"});
@@ -152,7 +153,7 @@ export default function CreateMonster({editMonster, resetStateFunction = null}){
             setHasSpells(editMonster.spells.length > 0);
             setSpells(editMonster.spells);
             setMultiPart(editMonster.parts.length > 0);
-            setParts(editMonster.parts);
+            setParts(editMonster.parts.map(loadPart));
             setOfficial(editMonster.official);
         }
     },[])
@@ -287,7 +288,7 @@ export default function CreateMonster({editMonster, resetStateFunction = null}){
                 </div>
             : null}
 
-            <button className="small-button button-margin" onClick={evt => SubmitMonster(evt, getStates(), resetStates, editMonster ? editMonster: null)}>Submit</button>
+            <button className="small-button button-margin" onClick={evt => SubmitMonster(evt, getStates(), resetStates, editMonster ? editMonster._id : null)}>Submit</button>
         </form>
     )
 }
