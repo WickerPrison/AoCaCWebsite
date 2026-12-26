@@ -46,7 +46,7 @@ export default function MonsterPart({part, monster, monsterData, updateMethods})
                     <div className="immunities">{setResistances()}</div>
 
                     {part.specialFeatures 
-                    ? (<div className="talents-abilities"><strong>Special Features: </strong>{part.specialFeatures}</div>)
+                    ? (<div className="special-features"><strong>Special Features: </strong>{part.specialFeatures}</div>)
                     :(null)}
                 </div>
             </div>

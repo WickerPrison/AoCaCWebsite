@@ -92,6 +92,7 @@
 .monster-manual .special-features{
     width: 100%;
     text-align: left;
+    white-space: pre-line;
     margin: 0.4em 0;
 }
 
