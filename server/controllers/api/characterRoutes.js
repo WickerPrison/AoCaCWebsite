@@ -22,4 +22,19 @@ router.post('/', authMiddleware, requireLogin, async (req, res) => {
     }
 });
 
+router.delete('/:id', authMiddleware, requireLogin, async (req, res) => {
+    try{
+        const result = await Character.deleteOne({_id: req.params.id, owner: req.user._id});
+        if(result.deletedCount === 0){
+            res.status(404).json("Character not found");
+            return;
+        }
+        res.json("Deleted");
+    }
+    catch(err){
+        console.log(err);
+        res.status(500).json("Server Error");
+    }
+});
+
 module.exports = router;
