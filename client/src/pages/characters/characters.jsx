@@ -2,8 +2,7 @@ import {useEffect, useState} from 'react';
 import SiteHeader from '../../components/headerComponents/siteHeader';
 import PageHeading from '../../components/headerComponents/pageHeading';
 import CharacterCard from './characterCard';
-import auth from '../../utils/auth';
-import getUrl from '../../utils/getUrl';
+import characterRequest from './characterRequest';
 import './characters.css';
 
 export default function Characters(){
@@ -12,27 +11,11 @@ export default function Characters(){
     const [creating, setCreating] = useState(false);
     const [error, setError] = useState("");
 
-    // Returns the server's answer, or null if something went wrong
-    async function sendRequest(method, id = ""){
-        try{
-            const response = await fetch(getUrl() + '/api/characters/' + id, {
-                method: method,
-                headers: {
-                    'Authorization': "token " + auth.getToken()
-                }
-            });
-
-            if(response.ok){
-                setError("");
-                return await response.json();
-            }
-            setError(response.status == 401 ? "Your login has expired. Please log in again." : "Something went wrong. Reload the page and try again.");
-        }
-        catch(err){
-            console.log(err);
-            setError("The server could not be reached. Reload the page to try again.");
-        }
-        return null;
+    // Shows the error if there is one, and returns the server's answer or null
+    async function sendRequest(method, id){
+        const {data, error} = await characterRequest(method, id);
+        setError(error);
+        return data;
     }
 
     async function getCharacters(){

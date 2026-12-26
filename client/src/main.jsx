@@ -21,6 +21,7 @@ import Armor from './pages/Armor/armor.jsx';
 import Races from './pages/races.jsx';
 import Abilities from './pages/abilities.jsx';
 import Characters from './pages/characters/characters.jsx';
+import CharacterSheet from './pages/characters/characterSheet.jsx';
 import RequireLogin from './components/requireLogin.jsx';
 import {showCharacters} from './utils/features';
 
@@ -106,6 +107,10 @@ const router = createBrowserRouter([
       ...(showCharacters ? [{
         path:"/Characters",
         element:<RequireLogin><Characters/></RequireLogin>
+      },
+      {
+        path:"/Characters/:id",
+        element:<RequireLogin><CharacterSheet/></RequireLogin>
       }] : [])
     ],
   },

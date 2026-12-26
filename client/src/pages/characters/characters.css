@@ -8,6 +8,17 @@
     margin: 0;
 }
 
+.character-card h2 a{
+    color: inherit;
+}
+
+/* stretches the link over the whole card */
+.character-card h2 a::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
 .character-details{
     display: flex;
     align-items: center;
@@ -21,5 +32,6 @@
 }
 
 .character-details .delete-button{
+    position: relative;
     color: var(--danger);
 }
