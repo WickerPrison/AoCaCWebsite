@@ -21,24 +21,20 @@ function getOptions(name){
     return !name || injuryNames.includes(name) ? injuryNames : [name, ...injuryNames];
 }
 
-// RowList needs an id on each line, but the character is saved without them, so a line's place in the list is its id.
-// An empty list shows one blank line to fill in.
-function toRows(list, blankRow){
-    return (list.length > 0 ? list : [blankRow]).map((row, id) => ({...row, id}));
-}
-
 // What is wrong with the character at the moment. Everything here is saved.
 export default function Conditions({character, changeCharacter}){
     // The character has only the names of the injuries, such as ["Crippled"]
-    const injuries = toRows(character.criticalInjuries.map(name => ({name})), blankInjury);
-    const conditions = toRows(character.conditions, blankCondition);
+    const savedInjuries = character.criticalInjuries.map(name => ({name}));
+    // An empty list shows one blank line to fill in
+    const injuries = savedInjuries.length > 0 ? savedInjuries : [blankInjury];
+    const conditions = character.conditions.length > 0 ? character.conditions : [blankCondition];
 
     function setInjuries(rows){
         changeCharacter({criticalInjuries: rows.map(({name}) => name)});
     }
 
     function setConditions(rows){
-        changeCharacter({conditions: rows.map(({duration, description}) => ({duration, description}))});
+        changeCharacter({conditions: rows});
     }
 
     return (

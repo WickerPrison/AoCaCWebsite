@@ -14,7 +14,7 @@ export default function CharacterTab({character, changeField, changeCharacter}){
             <Skills character={character} changeCharacter={changeCharacter}/>
             <Resistances character={character} changeCharacter={changeCharacter}/>
             <Weapons character={character} changeCharacter={changeCharacter}/>
-            <Notes/>
+            <Notes name="characterNotes" value={character.characterNotes} onChange={changeField}/>
         </>
     );
 }

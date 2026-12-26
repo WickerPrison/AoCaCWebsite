@@ -84,6 +84,29 @@ const conditionSchema = new Schema(
     { _id: false }
 );
 
+// One line of the items on the sheet
+const itemSchema = new Schema(
+    {
+        name:{
+            type: String,
+            default: ""
+        },
+        quantity: {...wholeNumber("Quantity"), default: 1},
+        // Of one, not of the whole quantity
+        encumbrance: wholeNumber("Encumbrance"),
+        // Carried, a slot on the body such as Head, or one of the character's custom locations
+        location:{
+            type: String,
+            default: "Carried"
+        },
+        notes:{
+            type: String,
+            default: ""
+        }
+    },
+    { _id: false }
+);
+
 const characterSchema = new Schema(
     {
         owner:{
@@ -195,7 +218,26 @@ const characterSchema = new Schema(
         },
 
         gold: wholeNumber("Gold"),
-        carryingCapacity: wholeNumber("Carrying Capacity")
+        carryingCapacity: wholeNumber("Carrying Capacity"),
+        items:{
+            type: [itemSchema],
+            default: []
+        },
+        // The places that the player added to the items' Location dropdown, such as Backpack
+        customLocations:{
+            type: [String],
+            default: []
+        },
+
+        // The Notes box at the end of each tab of the sheet
+        characterNotes:{
+            type: String,
+            default: ""
+        },
+        equipmentNotes:{
+            type: String,
+            default: ""
+        }
     }
 )
 
