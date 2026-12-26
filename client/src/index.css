@@ -450,3 +450,28 @@ footer{
     background: rgb(127 127 127 / .22);
     color: var(--on-ground);
 }
+
+/* the buttons at the top of a page that switch between its parts */
+.page-tabs{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-tabs .selected{
+    background: var(--strong);
+    box-shadow: inset 0 0 0 2px var(--on-ground);
+    color: var(--strong-ink);
+}
+
+@media (max-width: 768px){
+    .page-tabs{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .page-tabs .btn{
+        padding-inline: .4rem;
+    }
+}

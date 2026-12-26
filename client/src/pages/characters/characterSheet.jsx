@@ -4,18 +4,27 @@ import SiteHeader from '../../components/headerComponents/siteHeader';
 import PageHeading from '../../components/headerComponents/pageHeading';
 import characterRequest from './characterRequest';
 import useAutoSave, {SaveStatus} from './useAutoSave';
-import Identity from './sheet/identity';
-import Stats from './sheet/stats';
-import Skills from './sheet/skills';
-import Resistances from './sheet/resistances';
+import CharacterTab from './sheet/characterTab';
+import EquipmentTab from './sheet/equipmentTab';
 import cleanResistances from './sheet/cleanResistances';
-import Weapons from './sheet/weapons';
+import {isBlankItem} from './sheet/blankItem';
 import './characterSheet.css';
+
+const tabOptions = {
+    CHARACTER: "CHARACTER",
+    EQUIPMENT: "EQUIPMENT"
+};
+
+const tabs = [
+    [tabOptions.CHARACTER, "Character"],
+    [tabOptions.EQUIPMENT, "Equipment"]
+];
 
 export default function CharacterSheet(){
     const {id} = useParams();
     const [character, setCharacter] = useState(null);
     const [loadError, setLoadError] = useState("");
+    const [tab, setTab] = useState(tabOptions.CHARACTER);
     const {save, saveNow, status, error} = useAutoSave(id);
 
     useEffect(() => {
@@ -34,6 +43,10 @@ export default function CharacterSheet(){
         const toSave = {...changes};
         // Lines where no class was chosen stay on the page but aren't saved
         if(toSave.classes) toSave.classes = toSave.classes.filter(Boolean);
+        // Blank injury, condition and item lines stay on the page in the same way
+        if(toSave.criticalInjuries) toSave.criticalInjuries = toSave.criticalInjuries.filter(Boolean);
+        if(toSave.conditions) toSave.conditions = toSave.conditions.filter(({duration, description}) => duration || description);
+        if(toSave.items) toSave.items = toSave.items.filter(item => !isBlankItem(item));
         // A character always has a name, so a blank one isn't saved
         if(toSave.name?.trim() === "") toSave.name = undefined;
         if(toSave.resistWeakArray) toSave.resistWeakArray = cleanResistances(toSave.resistWeakArray);
@@ -63,11 +76,13 @@ export default function CharacterSheet(){
             <PageHeading title="Character Sheet"/>
             {character ? (
                 <>
-                    <Identity character={character} changeField={changeField} changeCharacter={changeCharacter}/>
-                    <Stats character={character} changeCharacter={changeCharacter}/>
-                    <Skills character={character} changeCharacter={changeCharacter}/>
-                    <Resistances character={character} changeCharacter={changeCharacter}/>
-                    <Weapons character={character} changeCharacter={changeCharacter}/>
+                    <div className="page-tabs">
+                        {tabs.map(([option, label]) => (
+                            <button key={option} type="button" className={`btn btn-page ${tab === option ? "selected" : ""}`} aria-pressed={tab === option} onClick={() => setTab(option)}>{label}</button>
+                        ))}
+                    </div>
+                    {tab === tabOptions.CHARACTER ? <CharacterTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
+                    {tab === tabOptions.EQUIPMENT ? <EquipmentTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     <div className={`save-status ${problem ? "save-problem" : ""}`}>
                         <p role="status">{problem || progress}</p>
                         {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}

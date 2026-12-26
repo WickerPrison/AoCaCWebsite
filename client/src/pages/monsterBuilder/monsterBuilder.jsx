@@ -46,7 +46,7 @@ export default function MonsterBuilder(){
         <main id='monster-builder'>
             <StaticHeader/>
             <PageHeading title="Monster Builder"></PageHeading>
-            <div id="tabs">
+            <div className="page-tabs">
                 {tabs.map(([option, label]) => (
                     <button key={option} className={`btn btn-page ${tab == option ? "selected" : ""}`} aria-pressed={tab == option} onClick={() => changeTab(option)}>{label}</button>
                 ))}
@@ -55,4 +55,4 @@ export default function MonsterBuilder(){
             <footer></footer>
         </main>
     )
-}
+}

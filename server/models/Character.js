@@ -69,6 +69,44 @@ const resistWeakSchema = new Schema(
     { _id: false }
 );
 
+// A condition, disease or level of exhaustion. The duration is text, such as "2 days" or "Until cured".
+const conditionSchema = new Schema(
+    {
+        duration:{
+            type: String,
+            default: ""
+        },
+        description:{
+            type: String,
+            default: ""
+        }
+    },
+    { _id: false }
+);
+
+// One line of the items on the sheet
+const itemSchema = new Schema(
+    {
+        name:{
+            type: String,
+            default: ""
+        },
+        quantity: {...wholeNumber("Quantity"), default: 1},
+        // Of one, not of the whole quantity
+        encumbrance: wholeNumber("Encumbrance"),
+        // Carried, a slot on the body such as Head, or one of the character's custom locations
+        location:{
+            type: String,
+            default: "Carried"
+        },
+        notes:{
+            type: String,
+            default: ""
+        }
+    },
+    { _id: false }
+);
+
 const characterSchema = new Schema(
     {
         owner:{
@@ -101,7 +139,9 @@ const characterSchema = new Schema(
             type: String,
             default: ""
         },
-        xp: wholeNumber("XP"),
+        // All the experience the character ever earned, and how much of it is left to spend
+        xp: wholeNumber("Total Earned Experience"),
+        availableXp: wholeNumber("Available Experience"),
 
         agility: wholeNumber("Agility"),
         brawn: wholeNumber("Brawn"),
@@ -164,7 +204,40 @@ const characterSchema = new Schema(
         attacks:[{
             type: Schema.Types.ObjectId,
             ref: "attack"
-        }]
+        }],
+
+        // Only the names, because the severity and effects are in the critical injuries table.
+        // The same injury can be in the list more than once.
+        criticalInjuries:{
+            type: [String],
+            default: []
+        },
+        conditions:{
+            type: [conditionSchema],
+            default: []
+        },
+
+        gold: wholeNumber("Gold"),
+        carryingCapacity: wholeNumber("Carrying Capacity"),
+        items:{
+            type: [itemSchema],
+            default: []
+        },
+        // The places that the player added to the items' Location dropdown, such as Backpack
+        customLocations:{
+            type: [String],
+            default: []
+        },
+
+        // The Notes box at the end of each tab of the sheet
+        characterNotes:{
+            type: String,
+            default: ""
+        },
+        equipmentNotes:{
+            type: String,
+            default: ""
+        }
     }
 )
 
