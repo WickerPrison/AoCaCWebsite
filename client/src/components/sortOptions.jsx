@@ -18,7 +18,7 @@ export default function SortOptions({sortArray, sortOptions, setSort}){
 
     return(
         <div className="sort-options">
-            <label className="options-label">Sort By: </label>
+            <label className="options-label">Sort by</label>
             <select value={sortOptions.parameter} onChange={e => updateParameter(e.target.value)}>
                 {sortArray.map((option) => {
                     return <option key={option.parameter} value={option.parameter}>{option.displayName != null ? option.displayName : option.parameter}</option>

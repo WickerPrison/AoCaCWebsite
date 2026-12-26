@@ -1,4 +1,3 @@
-import './monsterBuilder.css';
 import '../monsterManual/monsterManual.css';
 import { useState, useEffect } from 'react';
 import MonsterBlock from '../monsterManual/monsterBlock';
@@ -41,6 +40,7 @@ const sortOptions = [
 export default function MyMonsters(){
     const [updateMonster, setUpdateMonster] = useState(null);
     const [monsterList, setMonsterList] = useState([]);
+    const [loaded, setLoaded] = useState(false);
     const [displayMonsters, setDisplayMonsters] = useState([]);
 
     async function getData(){
@@ -56,6 +56,7 @@ export default function MyMonsters(){
             const data = await response.json();
             setMonsterList(data);
             setDisplayMonsters(data);
+            setLoaded(true);
         }
         catch(err){
             console.log(err);
@@ -77,14 +78,15 @@ export default function MyMonsters(){
     }
     else{
         return (
-            <main className="monster-manual" id="my-monsters">
+            <div id="my-monsters">
                 <Filters input={monsterList} setOutput={setDisplayMonsters} filterArray={filterArray} sortArray={sortOptions}/>
+                {loaded && monsterList.length == 0 ? <p>You haven't created any monsters yet.</p> : null}
                 <section id="my-monster-list">
                     {displayMonsters.map((monster) => {
                         return <MonsterBlock key={monster.name} monster={monster} showEdit={() => editMonster(monster)} updateMethods={{setRoll: () => {}, setShowRoll: () => {}}}/>
                     })}
                 </section>
-            </main>
+            </div>
         )
     }
 }

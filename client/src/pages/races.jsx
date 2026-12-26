@@ -6,7 +6,7 @@ import {races} from "../data/races"
 const tableData = {
     title:"Races",
     column1: ["Agility", "Brawn", "Cunning"],
-    column2: ["Intellect", "Presence", "Wilpower"],
+    column2: ["Intellect", "Presence", "Willpower"],
     description: "Abilities"
 }
 
@@ -16,7 +16,7 @@ export default function Races(){
         <main>
             <FixedHeader/>
             <PageHeading title={"Races"}/>
-            <Table tableData={tableData} contentData={races} options={{column2Basis: "12%"}}/>
+            <Table showTitle={false} tableData={tableData} contentData={races}/>
         </main>
     )
 }

@@ -82,18 +82,18 @@ export default function MonsterAttack({attack, monster, setRoll, setShowRoll, mo
     
     return (
         <div className="attack-profile">
-            <div className="attack-name clickable-text" onClick={attackRoll}><strong>{attack.name}</strong></div>
-            <div className="monster-line"></div>
-            <div className="attack-stats">
-                <div className="attack-skill"><strong>Skill: </strong>{attack.skill}</div>
-                {damageDisplay ?
-                (<div className="damage clickable-text" onClick={() => setDamageDisplay(false)}><strong>Damage: </strong>{attack.damage} + {getDamageAttributeDisplay()}</div>)
-                :(<div className="damage clickable-text" onClick={() => setDamageDisplay(true)}><strong>Damage: </strong>{Number(attack.damage) + getDamageAttribute()}</div>)
-                }
-                <div className="range"><strong>Range: </strong> {attack.range}</div>
-                <div className="crit"><strong>Crit: </strong>{attack.crit}</div>
-            </div>
-            <div className="properties"><strong>Properties: </strong>{attack.properties}</div>
+            <button className="attack-name" title={`Roll ${attack.name}`} onClick={attackRoll}>
+                <img src="/Dice/ProficiencyBlank.png" alt=""/>{attack.name}
+            </button>
+            <dl className="attack-stats">
+                <div><dt>Skill</dt><dd>{attack.skill}</dd></div>
+                <div><dt>Damage</dt><dd><button className="toggle-text" title="Show how the damage adds up" onClick={() => setDamageDisplay(!damageDisplay)}>
+                    {damageDisplay ? `${attack.damage} + ${getDamageAttributeDisplay()}` : Number(attack.damage) + getDamageAttribute()}
+                </button></dd></div>
+                <div><dt>Range</dt><dd>{attack.range}</dd></div>
+                <div><dt>Crit</dt><dd>{attack.crit}</dd></div>
+            </dl>
+            {attack.properties ? <div className="properties">{attack.properties}</div> : null}
         </div>
     )
 }

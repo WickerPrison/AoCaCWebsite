@@ -10,6 +10,7 @@ import MonsterSpell from "./monsterSpell";
 import {SpellData} from "../spellBuilder/spellBuilder"
 import { assembleDicePool, TargetTypes, Ranges } from "../spellBuilder/buildSpell";
 import MonsterPart from "./monsterPart";
+import Vital from "./vital";
 
 export default function MonsterBlock({monster, updateMethods, monsterData, showEdit = null}){
     let [spellData, setSpellData] = useState(new SpellData())
@@ -107,34 +108,25 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
                 output.push(", ");
             }
         }
-        return <div className="talents-abilities"><strong>Talents/Abilities: </strong>{output}</div>
+        return <div className="monster-line"><strong>Talents/Abilities</strong> {output}</div>
     }
 
     function setupSkill(skill, index){
         if(monster.tier == "Swarm") return swarmSkill(skill, index);
 
-        let skillString = skill.name + " " + skill.value;
-        if(index < monster.skills.length - 1){
-            skillString += ", "
-        }
-        return (<div key={index} className="clickable-text" onClick={() => rollSkillCheck(skill.name, skill.value)}>{skillString}</div>);
+        return <button key={index} className="chip" onClick={() => rollSkillCheck(skill.name, skill.value)}>{skill.name} <b>{skill.value}</b></button>;
     }
 
     function swarmSkill(skill, index){
-        let skillString = skill.name + " ";
-        monsterData ? skillString += monsterData.hp: skillString += monster.hp;
-
-        if(index < monster.skills.length - 1){
-            skillString += ", "
-        }
-        return (<div key={index} className="clickable-text" onClick={() => rollSkillCheck(skill.name, monsterData ? monsterData.hp : monster.hp)}>{skillString}</div>)
+        let ranks = monsterData ? monsterData.hp : monster.hp;
+        return <button key={index} className="chip" onClick={() => rollSkillCheck(skill.name, ranks)}>{skill.name} <b>{ranks}</b></button>;
     }
 
     function setResistances(){
         return (<>
-            {monster.immunitiesString ? <><strong>Immunities:</strong> {monster.immunitiesString} </> :null}
-            {monster.resistances ? <><strong>Resistances:</strong> {monster.resistances} </> :null}
-            {monster.weaknesses ? <><strong>Weaknesses:</strong> {monster.weaknesses} </> :null}
+            {monster.immunitiesString ? <div className="monster-line"><strong>Immunities</strong> {monster.immunitiesString}</div> :null}
+            {monster.resistances ? <div className="monster-line"><strong>Resistances</strong> {monster.resistances}</div> :null}
+            {monster.weaknesses ? <div className="monster-line"><strong>Weaknesses</strong> {monster.weaknesses}</div> :null}
         </>);
     }
 
@@ -144,102 +136,59 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
     }
 
     return (
-        <section className="box monster-card">
-            {monster.official 
-            ? <div className="box-header"><OfficialIcon/> {monster.name}</div>
-            : <div className="box-header">{monster.name}</div>
-            }
-            
-            {monsterData ? <div className="close-button" onClick={() => updateMethods.removeMonster(monsterData.id)}>X</div> :null}
-            {showEdit ? <button className="small-button edit-button" onClick={showEdit}>Edit</button> :null}
-            <div className="monster-row">
-                <div className="creature-types">Creature Types: {setupCreatureTypes()}</div>
-                <div className="monster-tier">Tier: {monster.tier}</div>
-                <div className="username">Made By: {monster.username}</div>
+        <section className="sheet monster-card">
+            <div className="sheet-cap monster-cap">
+                <h2>{monster.official ? <OfficialIcon/> : null} {monster.name}</h2>
+                <span className="cap-note">{monster.tier}</span>
+                {monsterData ? <button className="close-button" aria-label={`Remove ${monster.name}`} onClick={() => updateMethods.removeMonster(monsterData.id)}>✕</button> :null}
+                {showEdit ? <button className="small-button edit-button" onClick={showEdit}>Edit</button> :null}
             </div>
-            <div className="monster-line"></div>
-            <div className="stat-block-section">
-                <div className="stat-numbers">
-                    <div className="labels">
-                        <div>HP: </div>
-                        <div>Stamina:</div>
-                        <div>DR:</div>
-                        <div>Def (M|R):</div>
-                        <div>Silhouette:</div>
-                        <div>Move. Pts.:</div>
-                    </div>
-                    <div className="monster-column1">
-                        {monsterData ? 
-                        (<div className="hp">
-                            <input className="stat-field" type="number" min={0} value={monsterData.hp} onChange={(e) => updateMonsterStat("hp", e.target.value)}/>
-                            <div className="stat-max">/{monster.hp}</div>
-                        </div>)
-                        :<div className="hp">{monster.hp}</div>}
-                        {monsterData ?
-                        (<div className="stamina">
-                                <input className="stat-field" type="number" min={0} value={monsterData.stamina} onChange={(e) => updateMonsterStat("stamina", e.target.value)}/>
-                            <div className="stat-max">/{monster.stamina}</div>
-                        </div>)
-                        :<div className="stamina">{monster.stamina}</div>}
-                        <div className="damage-reduction">{monster.damageReduction}</div>
-                        <div className="defense">{monster.meleeDefense}|{monster.rangedDefense}</div>
-                        <div className="sil">{monster.sil}</div>
-                        <div className="move-pts">{monster.speed}</div>
-                    </div>
-                    <div className="labels">
-                        {attributes.map((attribute) => {
-                            let classes = attribute + "-label clickable-text";
-                            return <div key={attribute} className={classes} onClick={() => rollAttribute(monster[attribute.toLowerCase()], attribute)}>{attribute}: </div>
-                        })}
-                    </div>
-                    <div className="monster-column2">
-                        {attributes.map((attribute) => {
-                            let classes = attribute + " clickable-text";
-                            return <div key={attribute} className={classes}>{monster[attribute.toLowerCase()]}</div>
-                        })}
-                    </div>
-                </div>
-                <div className="phone-line"></div>
-                <div className="stat-text">
-                    <div className="immunities">{setResistances()}</div>
+            <p className="monster-meta">{setupCreatureTypes()}<span>Made by {monster.username}</span></p>
 
-                    {monster.skills.length > 0 
-                    ?<div className="skills"><strong>Skills: </strong>
-                        {monster.skills.map((skill, index) => {
-                            return setupSkill(skill, index);
-                        })}
-                    </div>
-                    :null}
-
-                    {setupTalentsAbilities()}
-
-                    {monster.specialFeatures 
-                    ? (<div className="special-features"><strong>Special Features: </strong>{monster.specialFeatures}</div>)
-                    :(null)}
-                </div>
+            <div className="vitals">
+                <Vital label="HP" value={monster.hp} current={monsterData?.hp} onChange={value => updateMonsterStat("hp", value)}/>
+                <Vital label="Stamina" value={monster.stamina} current={monsterData?.stamina} onChange={value => updateMonsterStat("stamina", value)}/>
+                <Vital label="DR" value={monster.damageReduction}/>
+                <Vital label="Def (M|R)" value={`${monster.meleeDefense} | ${monster.rangedDefense}`}/>
+                <Vital label="Silhouette" value={monster.sil}/>
+                <Vital label="Move. Pts." value={monster.speed}/>
             </div>
-            {monster.attacks.length > 0 
-            ?(<>
-                <div className="attacks-heading">Attacks</div>
+
+            <div className="attributes">
+                {attributes.map(attribute => (
+                    <button key={attribute} className="attribute" title={`Roll ${attribute}`} onClick={() => rollAttribute(monster[attribute.toLowerCase()], attribute)}>
+                        <span className="attribute-die"><img src="/SVG/d8.svg" alt=""/><b>{monster[attribute.toLowerCase()]}</b></span>
+                        {attribute}
+                    </button>
+                ))}
+            </div>
+
+            <div className="monster-body">
+                {monster.skills.length > 0
+                ? <div className="monster-line skills"><strong>Skills</strong>{monster.skills.map((skill, index) => setupSkill(skill, index))}</div>
+                : null}
+                {setResistances()}
+                {setupTalentsAbilities()}
+                {monster.specialFeatures ? <div className="monster-line special-features"><strong>Special Features</strong> {monster.specialFeatures}</div> : null}
+            </div>
+
+            {monster.attacks.length > 0
+            ? (<>
+                <h3 className="monster-subheading">Attacks</h3>
                 <div className="attacks">
-                    {monster.attacks.map((attack, index) => {
-                        return <MonsterAttack key={index} attack={attack} monster={monster} setRoll={updateMethods.setRoll} setShowRoll={updateMethods.setShowRoll} monsterData={monsterData}/>
-                    })}
+                    {monster.attacks.map((attack, index) => <MonsterAttack key={index} attack={attack} monster={monster} setRoll={updateMethods.setRoll} setShowRoll={updateMethods.setShowRoll} monsterData={monsterData}/>)}
                 </div>
-            </>)
-            :null}
+            </>) : null}
+
             {monster.spells.length > 0
-            ?(<>
-                <div className="attacks-heading">Scholarly Spell Effects</div>
+            ? (<>
+                <h3 className="monster-subheading">Scholarly Spell Effects</h3>
                 <div className="spell-effects-list">
-                    {monster.spells.map((spell, index) => {
-                        return <MonsterSpell key={index} spellName={spell} spellData={spellData} setSpellData={setSpellData}/>
-                    })} 
+                    {monster.spells.map((spell, index) => <MonsterSpell key={index} spellName={spell} spellData={spellData} setSpellData={setSpellData}/>)}
                 </div>
                 <div className="spell-options">
-                    <div className="spell-option-pair">
-                        <label>Range:</label>
-                        <select name="ranges" id="ranges" value={spellData.range} onChange={(e) => {updateSpellData("range", e.target.value)}}>
+                    <label>Range
+                        <select value={spellData.range} onChange={(e) => {updateSpellData("range", e.target.value)}}>
                             <option value={Ranges.ENGAGED}>Engaged (5cm)</option>
                             <option value={Ranges.EXTENDED}>Extended (8cm)</option>
                             <option value={Ranges.SHORT}>Short (15cm)</option>
@@ -247,32 +196,26 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
                             <option value={Ranges.LONG}>Long (70cm)</option>
                             <option value={Ranges.EXTREME}>Extreme (120cm)</option>
                         </select>
-                    </div>
-                    <div className="spell-option-pair">
-                        <label>Target Type:</label>
-                        <select name="target-types" id="target-types" value={spellData.targetType} onChange={(e) => {updateSpellData("targetType", e.target.value)}}>
+                    </label>
+                    <label>Target Type
+                        <select value={spellData.targetType} onChange={(e) => {updateSpellData("targetType", e.target.value)}}>
                             <option value={TargetTypes.SINGLE}>Single</option>
                             <option value={TargetTypes.MULTI}>Multi</option>
                             <option value={TargetTypes.AREA}>Area</option>
                         </select>
-                    </div>
-                    {spellData.targetType == TargetTypes.MULTI ? 
-                    <div className="spell-option-pair">
-                        <label>Target Number:</label>
-                        <input className="stat-field" type="number" min={2} value={spellData.targetNum} onChange={(e) => updateSpellData("targetNum", e.target.value)}/>
-                    </div>
-                    :<div className="spell-option-pair"></div>}
+                    </label>
+                    {spellData.targetType == TargetTypes.MULTI
+                    ? <label>Target Number <input type="number" min={2} value={spellData.targetNum} onChange={(e) => updateSpellData("targetNum", e.target.value)}/></label>
+                    : null}
+                    <button className="small-button" onClick={rollScholarlySpell}>Cast Spell</button>
                 </div>
-                <button id="new-roll" className="small-button" onClick={rollScholarlySpell}>Cast Spell</button>
             </>) : null}
-            {monster.parts.length > 0 ? (
-            <>
-                <div className="attacks-heading">Parts</div>
-                {monster.parts.map(part => {
-                    return <MonsterPart part={part} key={part._id} monster={monster} monsterData={monsterData} updateMethods={updateMethods}></MonsterPart>
-                })}
-            </>):null}
 
+            {monster.parts.length > 0
+            ? (<>
+                <h3 className="monster-subheading">Parts</h3>
+                {monster.parts.map(part => <MonsterPart part={part} key={part._id} monster={monster} monsterData={monsterData} updateMethods={updateMethods}/>)}
+            </>) : null}
         </section>
     )
 }

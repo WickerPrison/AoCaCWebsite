@@ -1,31 +1,21 @@
 import './roll.css';
 import { useEffect, useState, useRef } from 'react';
 import { ResultData, RollData, rollDice, upgradeRoll } from '../js/rollDice';
-import ResultDie from './resultDie';
-import RollerResult from './rollerResult';
+import DieInput from './dieInput';
+import RollResults from './rollResults';
 
 export default function Roll({roll, update, fixedCard=false, initStuff=null}){
     let [results, setResults] = useState(new ResultData());
     let [d10val, setd10val] = useState('-');
     let [useForInit, setUseForInit] = useState(false);
 
-    let styles;
-    if(fixedCard){
-        styles={
-            fixedCard:{
-                position: "fixed",
-                left: "5%",
-                top: "12%",
-                zIndex: 5,
-                boxShadow: "0 0 10px 5px black",
-                width: "90%",
-                maxWidth: "90%"
-            }
-        }
-    }
-    else{
-        styles={fixedCard:{}};
-    }
+    // The popup also closes with Escape
+    useEffect(() => {
+        if(!fixedCard) return;
+        const onKey = evt => { if(evt.key === "Escape") update.removeRoll(roll.index); };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    });
 
     function updateRoll(dieType, value){
         let temp = {...roll};
@@ -83,52 +73,48 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null}){
     };
 
     return (
-        <div id="dice-roller" className="box roll-box" style={styles.fixedCard}>
-            <button className="remove-button" onClick={e =>update.removeRoll(roll.index)}>X</button>
-            <div className="box-header">
-                <input className="roll-title" type="text" value={roll.name} onChange={e => update.updateName(roll.index, e.target.value)}></input>
-            </div>  
+        <>
+        {fixedCard ? <div className="roll-backdrop" onClick={() => update.removeRoll(roll.index)}></div> : null}
+        <section id="dice-roller" className={`sheet roll-box ${fixedCard ? "roll-popup" : ""}`}>
+            <div className="sheet-cap">
+                <input className="roll-title" type="text" aria-label="Name of this roll" value={roll.name} onChange={e => update.updateName(roll.index, e.target.value)}/>
+                <button className="close-button" aria-label="Remove this roll" onClick={e => update.removeRoll(roll.index)}>✕</button>
+            </div>
             <div className="input-box">
                 <div className="input-column">
-                    <h4>Proficiency: <input className="proficiency" type="number" value={roll.proficiency} min="0" onChange={e => updateRoll("proficiency", e.target.value)}/></h4>
-                    <h4>Ability: <input className="ability" type="number" value={roll.ability} min="0" onChange={e => updateRoll("ability", e.target.value)}/></h4>
-                    <h4>Boost: <input className="boost" type="number" value={roll.boost} min="0" onChange={e => updateRoll("boost", e.target.value)}/></h4>
-                    <h4>Upgrade Ability: <input className="upgrade-abil" type="number" value={roll.upgradeAbility} min="0" onChange={e => updateRoll("upgradeAbility", e.target.value)}/></h4>
+                    <DieInput label="Proficiency" picture="ProficiencyBlank" className="proficiency" value={roll.proficiency} onChange={value => updateRoll("proficiency", value)}/>
+                    <DieInput label="Ability" picture="AbilityBlank" className="ability" value={roll.ability} onChange={value => updateRoll("ability", value)}/>
+                    <DieInput label="Boost" picture="BoostBlank" className="boost" value={roll.boost} onChange={value => updateRoll("boost", value)}/>
+                    <DieInput label="Upgrade Ability" className="upgrade-abil" value={roll.upgradeAbility} onChange={value => updateRoll("upgradeAbility", value)}/>
                 </div>
                 <div className="input-column">
-                    <h4>Challenge: <input className="challenge" type="number" value={roll.challenge} min="0" onChange={e => updateRoll("challenge", e.target.value)}/></h4>
-                    <h4>Difficulty: <input className="difficulty" type="number" value={roll.difficulty} min="0" onChange={e => updateRoll("difficulty", e.target.value)}/></h4>
-                    <h4>Penalty: <input className="penalty" type="number" value={roll.penalty} min="0" onChange={e => updateRoll("penalty", e.target.value)}/></h4>
-                    <h4>Upgrade Difficulty: <input className="upgrade-diff" type="number" value={roll.upgradeDifficulty} min="0" onChange={e => updateRoll("upgradeDifficulty", e.target.value)}/></h4>
+                    <DieInput label="Challenge" picture="ChallengeBlank" className="challenge" value={roll.challenge} onChange={value => updateRoll("challenge", value)}/>
+                    <DieInput label="Difficulty" picture="DifficultyBlank" className="difficulty" value={roll.difficulty} onChange={value => updateRoll("difficulty", value)}/>
+                    <DieInput label="Penalty" picture="PenaltyBlank" className="penalty" value={roll.penalty} onChange={value => updateRoll("penalty", value)}/>
+                    <DieInput label="Upgrade Difficulty" className="upgrade-diff" value={roll.upgradeDifficulty} onChange={value => updateRoll("upgradeDifficulty", value)}/>
                 </div>
-                <div className="input-column">
-                    <h4>Automatic Successes: <input className="auto-success" type="number" value={roll.autoSuccess} onChange={e => updateRoll("autoSuccess", e.target.value)}/></h4>
-                    <h4>Automatic Advantage: <input className="auto-advantage" type="number" value={roll.autoAdvantage} onChange={e => updateRoll("autoAdvantage", e.target.value)}/></h4>
-                    <h4>Roll d10: <button className='small-button d10-button' onClick={rolld10}>{d10val}</button></h4>
-                    {initStuff != null?
-                        <h4>Use for Initiative: <button className={`checkbox ${useForInit ? "show-check" : ""}`} onClick={evt => toggleInit(evt)}>{"✔"}</button></h4> 
-                        : null
-                    }
+                <div className="input-column plain">
+                    <DieInput label="Automatic Successes" className="auto-success" min={null} value={roll.autoSuccess} onChange={value => updateRoll("autoSuccess", value)}/>
+                    <DieInput label="Automatic Advantage" className="auto-advantage" min={null} value={roll.autoAdvantage} onChange={value => updateRoll("autoAdvantage", value)}/>
+                    <div className="die-input">
+                        <span>Roll d10</span>
+                        <button className="small-button d10-button" onClick={rolld10}>{d10val}</button>
+                    </div>
+                    {initStuff != null
+                    ? <div className="die-input">
+                        <span>Use for Initiative</span>
+                        <button className={`checkbox ${useForInit ? "show-check" : ""}`} aria-label="Use for Initiative" aria-pressed={useForInit} onClick={evt => toggleInit(evt)}>{"✔"}</button>
+                    </div>
+                    : null}
                 </div>
             </div>
             <div className="button-box">
-                <button className="dice-button can-point clear" onClick={clearRoll}>Clear</button>
-                <button className="dice-button apply-upgrades" onClick={applyUpgrades}>Apply Upgrades</button>
-                <button className="dice-button roll-dice" onClick={performRoll}>Roll Dice</button>
+                <button className="btn btn-quiet clear" onClick={clearRoll}>Clear</button>
+                <button className="btn btn-quiet apply-upgrades" onClick={applyUpgrades}>Apply Upgrades</button>
+                <button className="btn btn-main roll-dice" onClick={performRoll}>Roll Dice</button>
             </div>
-            <h4 className="card-banner">Results</h4>
-            <div className="results-holder">
-                {results.resultDice.map((output, index) => {
-                    return <ResultDie squareDie={output.squareDie} dieName={output.dieName} key={index}/>
-                })}
-            </div>
-            <h4 className="card-banner">Totals</h4>
-            <div className="output-box">
-                <RollerResult result={results.conquests} label="Conquests: "/>
-                <RollerResult result={results.calamities} label="Calamities: "/>
-                <RollerResult result={results.successes} label="Successes: "/>
-                <RollerResult result={results.advantage} label="Advantage: "/>
-            </div>
-        </div>
+            <RollResults results={results}/>
+        </section>
+        </>
     )
 }

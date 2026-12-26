@@ -1,5 +1,5 @@
 import StaticHeader from "../../components/headerComponents/staticHeader";
-import {useState, useEffect} from 'react';
+import {useState} from 'react';
 import Auth from '../../utils/auth';
 import getUrl from "../../utils/getUrl";
 import './login.css';
@@ -75,30 +75,26 @@ export default function Login(){
         }
     }
 
+    const title = signUp ? "Sign Up" : "Log In";
+
     return (
         <main id="login">
             <StaticHeader></StaticHeader>
-            <form className="box card" onSubmit={evt => Submit(evt)}>
-                <div className="box-header">{signUp ? "Sign Up" : "Log In"}</div>
+            <form className="sheet login-sheet" onSubmit={evt => Submit(evt)}>
+                <div className="sheet-cap"><h1>{title}</h1></div>
                 {signUp ? 
-                <div className="login-field">
-                    <label>Email: </label>
-                    <input type="text" value={email} onChange={evt => setEmail(evt.target.value)}></input>
-                </div>
+                <label>Email
+                    <input type="text" inputMode="email" autoComplete="email" value={email} onChange={evt => setEmail(evt.target.value)}/>
+                </label>
                 :null}
-                <div className="login-field">
-                    <label>Username: </label>
-                    <input type="text" value={username} onChange={evt => setUsername(evt.target.value)}></input>
-                </div>
-                <div className="login-field">
-                    <label>Password: </label>
-                    <input type="password" value={password} onChange={evt => setPassword(evt.target.value)}></input>
-                </div>
-                <button className="small-button">{signUp ? "Sign Up" : "Log In"}</button>
-                {signUp ?
-                <p>Already have an account? Log in <span onClick={() => setSignUp(!signUp)} className="sign-up">here</span></p>
-                :<p>Don't have an account yet? Sign up <span onClick={() => setSignUp(!signUp)} className="sign-up">here</span></p>
-                }
+                <label>Username
+                    <input type="text" autoComplete="username" value={username} onChange={evt => setUsername(evt.target.value)}/>
+                </label>
+                <label>Password
+                    <input type="password" autoComplete={signUp ? "new-password" : "current-password"} value={password} onChange={evt => setPassword(evt.target.value)}/>
+                </label>
+                <button className="btn btn-main">{title}</button>
+                <p>{signUp ? "Already have an account?" : "Don't have an account yet?"} <button type="button" className="switch-form" onClick={() => setSignUp(!signUp)}>{signUp ? "Log in" : "Sign up"}</button></p>
             </form>
         </main>
     )

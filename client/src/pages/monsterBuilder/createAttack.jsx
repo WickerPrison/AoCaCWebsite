@@ -1,7 +1,7 @@
-import './monsterBuilder.css';
-import { useEffect, useState, useRef } from 'react';
+import { useState } from 'react';
 import SubmitAttack from './submitAttack';
 import EditAttack from './editAttack';
+import FormSection from './formSection';
 
 export default function CreateAttack(){
     const [name, setName] = useState("");
@@ -42,10 +42,13 @@ export default function CreateAttack(){
     }
 
     return (
-        <form id="create-attack" className='card box'>
-            <div className='box-header'>New Attack</div>
-            <EditAttack getStates={getStates}/>
-            <button className='small-button button-margin' onClick={e => SubmitAttack(e, "POST", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, finesse, halfAttribute, properties, makePublic, official, resetStates)}>Submit</button>
+        <form id="create-attack" onSubmit={e => e.preventDefault()}>
+            <FormSection title="New Attack">
+                <EditAttack getStates={getStates}/>
+                <div className="form-actions">
+                    <button type="button" className="btn btn-main" onClick={e => SubmitAttack(e, "POST", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, finesse, halfAttribute, properties, makePublic, official, resetStates)}>Submit</button>
+                </div>
+            </FormSection>
         </form>
     )
 }

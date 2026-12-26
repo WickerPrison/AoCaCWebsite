@@ -1,5 +1,5 @@
-import { useCallback, useEffect } from "react";
-import "./monsterBuilder.css";
+import { useEffect } from "react";
+import DieInput from "../../components/dieInput";
 import {combatSkills,
     generalSkills,
     fabricationSkills,
@@ -7,6 +7,16 @@ import {combatSkills,
     magicSkills, 
     speechSkills,
     stealthSkills} from "../../js/skills";
+
+const skillGroups = [
+    ["Combat", combatSkills],
+    ["General", generalSkills],
+    ["Fabrication", fabricationSkills],
+    ["Knowledge", knowledgeSkills],
+    ["Magic", magicSkills],
+    ["Speech", speechSkills],
+    ["Stealth", stealthSkills]
+];
 
 export default function Skills({skills, setSkills, tier, hp}){
 
@@ -58,90 +68,13 @@ export default function Skills({skills, setSkills, tier, hp}){
     }
     
     return(
-        <div className="stats-grid">
-            <div>Combat Skills: </div>
-            <div className="flex-grid-entries">
-                {combatSkills.map((skill, index) => {
-                    return(
-                        <div className="skill" key={skill[0]}>
-                            <label>{skill[0] + " (" + skill[1] + "): " }</label>
-                            <input type="number" value={getSkillValue(skill[0])} onChange={e => setSkill(skill[0], e.target.value)} min="0"></input>
-                        </div>
-                    )
-                })}
-            </div>
-            <div className="line"></div>
-            <div>General Skills: </div>
-            <div className="flex-grid-entries">
-                {generalSkills.map((skill, index) => {
-                    return(
-                        <div className="skill" key={skill[0]}>
-                            <label>{skill[0] + " (" + skill[1] + "): " }</label>
-                            <input type="number" value={getSkillValue(skill[0])} onChange={e => setSkill(skill[0], e.target.value)} min="0"></input>
-                        </div>
-                    )
-                })}
-            </div>
-            <div className="line"></div>
-            <div>Fabrication Skills: </div>
-            <div className="flex-grid-entries">
-                {fabricationSkills.map((skill, index) => {
-                    return(
-                        <div className="skill" key={skill[0]}>
-                            <label>{skill[0] + " (" + skill[1] + "): " }</label>
-                            <input type="number" value={getSkillValue(skill[0])} onChange={e => setSkill(skill[0], e.target.value)} min="0"></input>
-                        </div>
-                    )
-                })}
-            </div>
-            <div className="line"></div>
-            <div>Knowledge Skills: </div>
-            <div className="flex-grid-entries">
-                {knowledgeSkills.map((skill, index) => {
-                    return(
-                        <div className="skill" key={skill[0]}>
-                            <label>{skill[0] + " (" + skill[1] + "): " }</label>
-                            <input type="number" value={getSkillValue(skill[0])} onChange={e => setSkill(skill[0], e.target.value)} min="0"></input>
-                        </div>
-                    )
-                })}
-            </div>
-            <div className="line"></div>
-            <div>Magic Skills: </div>
-            <div className="flex-grid-entries">
-                {magicSkills.map((skill, index) => {
-                    return(
-                        <div className="skill" key={skill[0]}>
-                            <label>{skill[0] + " (" + skill[1] + "): " }</label>
-                            <input type="number" value={getSkillValue(skill[0])} onChange={e => setSkill(skill[0], e.target.value)} min="0"></input>
-                        </div>
-                    )
-                })}
-            </div>
-            <div className="line"></div>
-            <div>Speech Skills: </div>
-            <div className="flex-grid-entries">
-                {speechSkills.map((skill, index) => {
-                    return(
-                        <div className="skill" key={skill[0]}>
-                            <label>{skill[0] + " (" + skill[1] + "): " }</label>
-                            <input type="number" value={getSkillValue(skill[0])} onChange={e => setSkill(skill[0], e.target.value)} min="0"></input>
-                        </div>
-                    )
-                })}
-            </div>
-            <div className="line"></div>
-            <div>Stealth Skills: </div>
-            <div className="flex-grid-entries">
-                {stealthSkills.map((skill, index) => {
-                    return(
-                        <div className="skill" key={skill[0]}>
-                            <label>{skill[0] + " (" + skill[1] + "): " }</label>
-                            <input type="number" value={getSkillValue(skill[0])} onChange={e => setSkill(skill[0], e.target.value)} min="0"></input>
-                        </div>
-                    )
-                })}
-            </div>
+        <div className="skill-groups">
+            {skillGroups.map(([title, group]) => (
+                <div className="skill-group" key={title}>
+                    <h3>{title}</h3>
+                    {group.map(([name, attribute]) => <DieInput key={name} label={`${name} (${attribute})`} value={getSkillValue(name)} onChange={value => setSkill(name, value)}/>)}
+                </div>
+            ))}
         </div>
     )
 }

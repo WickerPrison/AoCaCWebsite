@@ -1,177 +1,81 @@
-#dice-roller{
-    --outputDice: 3em;
+.roll-box{
+    padding-bottom: 1.25rem;
 }
 
-#dice-roller .box-holder{
-    padding: 0;
+.roll-box .roll-title{
+    flex: 1;
+    min-width: 0;
+    margin: -.2rem 2.5rem -.2rem -.6rem;
+    border-color: transparent;
+    background: transparent;
+    color: var(--cap-ink);
+    font: 400 1.4rem/1.25 var(--title);
 }
 
-#dice-roller{
-    position: relative;
-    width: 90%;
-    max-width: 90%; 
+.roll-box .roll-title:hover, .roll-box .roll-title:focus{
+    border-color: var(--cap-soft);
 }
 
-#dice-roller input[type='text']{
-    font-size: calc(var(--size2));
-    width: 50%;
-    text-align: center;
-    font-weight: bold;
-    background-color: var(--green);
-    margin: 0;
-    border: none;
-    outline: none;
+.roll-box .d10-button{
+    min-width: 8rem;
 }
 
-#dice-roller input[type="text"]:focus-visible, #dice-roller input[type="text"]:hover{
-    outline: white dashed 1px;
-}
-
-#dice-roller .d10-button{
-    width: calc(var(--baseTextSize) * 2.5 + 0.4em);
-    padding: 0.1em 0;
-    pointer-events: auto;
-}
-
-#dice-roller .checkbox{
-    pointer-events:  auto;
-    margin: 0 1.1rem;
-}
-
-#dice-roller .remove-button{
-    color: white;
-    font-size: calc(var(--baseTextSize) * 0.8);
-    font-family: sans-serif;
-    background-color: var(--green2);
-    border-radius: var(--cardCorner);
-    padding: 0.3em 0.9em;
-    box-shadow: 0 0 5px .2px black;
-    position: absolute;
-    z-index: 3;
-    left: 1em;
-    top: 0.7em;
-}
-
-#dice-roller .remove-button:hover{
-    color: black;
-    cursor: pointer;
-}
-
-#dice-roller .input-box{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-}
-
-#dice-roller .input-box input{
-    pointer-events: all;
-}
-
-#dice-roller .input-column{
-    text-align: right;
-}
-
-#dice-roller .button-box{
-    display: flex;
-    justify-content: space-around;
-    width: 60%;
-    margin: 1em auto 1.5em;
-}
-
-#dice-roller .dice-button{
-    width: 20%;
-    font-size: var(--baseTextSize);
-    background-color: var(--green);
-    border-radius: var(--cardCorner);
-    padding: 0.4em;
-    box-shadow: 0 0 5px .2px black;
-}
-
-#dice-roller .dice-button:hover{
-    color: var(--green3);
-    cursor: pointer;
-}
-
-#dice-roller .apply-upgrades{
-    width: 35%;
-}
-
-#dice-roller .card-banner{
-    background-color: var(--green);
-    width: 100%;
-    position: relative;
-    font-size: var(--size2);
-    padding: 0.3em 0;
-    margin: 0.3em 0;
-}
-
-#dice-roller .results-holder{
-    display: flex;
-    position: relative;
-    flex-wrap: wrap;
-    min-height: 5em;
-    background-color: var(--grey);
-    margin: -0.5em 0;
-}
-
-#dice-roller .results-holder .square-die{
-    height: 3.2em;
-    margin-top: auto;
-    margin-bottom: auto;
-}
-
-#dice-roller .results-holder img{
-    height: 4em;
-    margin: 0.5em 0.4em;
-}
-
-#dice-roller{
-    display: block;
-    margin-bottom: 2em;
-}
-
-#dice-roller .output-box{
+.roll-box .button-box{
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-around;
-    width: 95%;
-    margin: 0.5em auto;
-    min-height: var(--outputDice);
+    justify-content: flex-end;
+    gap: .75rem;
+    padding: 0 1.25rem 1.1rem;
 }
 
-@media screen and (max-width: 768px){
-    
-    #dice-roller .button-box{
-        width: 90%;
+.roll-box .roll-dice{
+    min-width: 11rem;
+    font-size: 1.0625rem;
+}
+
+.roll-box .clear{
+    margin-right: auto;
+}
+
+/* opened from a monster's stat block, over the page */
+.roll-box.roll-popup{
+    position: fixed;
+    inset: calc(var(--bar-h) + 1.5rem) 0 auto;
+    z-index: 25;
+    width: min(100% - 2 * var(--gutter), 74rem);
+    max-height: calc(100dvh - var(--bar-h) - 3rem);
+    margin: 0 auto;
+    overflow: auto;
+    box-shadow: 0 20px 50px rgb(0 0 0 / .5);
+}
+
+/* dims the page behind the popup, and a click on it closes the popup */
+.roll-backdrop{
+    position: fixed;
+    inset: 0;
+    z-index: 24;
+    background: rgb(0 0 0 / .55);
+}
+
+@media (max-width: 768px){
+    .roll-box .input-column.plain .die-input > button{
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        min-width: 0;
     }
 
-    #dice-roller .remove-button{
-        left: 0.6em;
-        top: 0.6em;
-        font-size: var(--baseTextSize);
+    .roll-box .input-column.plain .die-input > .checkbox{
+        justify-self: start;
     }
 
-    #dice-roller input[type='text']{
-        width: 50%;
-        margin-left: 0.9em;
+    .roll-box .button-box .clear, .roll-box .button-box .apply-upgrades{
+        flex: 1;
+        margin: 0;
+        padding-inline: .6rem;
     }
 
-    #dice-roller .results-holder{
-        min-height: 4em;
-    }
-    
-    #dice-roller .results-holder .square-die{
-        height: 3em;
-    }
-    
-    #dice-roller .results-holder img{
-        height: 4em;
-        margin: 0 0.4em;
-    }
-
-    #dice-roller .checkbox{
-        pointer-events:  auto;
-        margin: 0 0.55rem;
+    .roll-box .button-box .roll-dice{
+        flex: 1 0 100%;
+        min-height: 3rem;
     }
 }

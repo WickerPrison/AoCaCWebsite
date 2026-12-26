@@ -98,25 +98,21 @@ export default function TalentList(){
                 <FixedHeader/>
                 <PageHeading title="Talent List"/>
                 <Filters filterArray={filterArray} input={talentList} setOutput={setDisplayList} title="Filter"/>
-                <div className="table">
-                    <div className="band"></div>
-                    <div className="table-header talent-header">
-                        <div className='header-element'>Talent</div>
-                        <div className='header-element'>XP Cost</div>
-                        <div className='header-element'>Stacks</div>
-                        <div className='description-header header-element'>Description</div>
-                    </div>
-                    {displayList.map((talent, index) => {
-                        return <div className='table-row' key={index}>
-                                <div className="entry">{talent.Name}</div>
-                                <div className='entry center-text'>{getXPcost(talent)}</div>
-                                <div className='entry center-text'>{talent.Stacks ? talent.Stacks : "-"}</div>
-                                <div className="talent-description">{setUpDescription(talent)}</div>
-                                {index + 1 < displayList.length? <div className="line"></div> :null}
-                            </div>
-                    })}
-                    
-                </div>
+                <section className="sheet data-table talent-table">
+                    <table>
+                        <thead><tr><th scope="col">Talent</th><th scope="col">XP Cost</th><th scope="col" className="number">Stacks</th><th scope="col">Description</th></tr></thead>
+                        <tbody>
+                            {displayList.map((talent, index) => (
+                                <tr key={index}>
+                                    <th scope="row">{talent.Name}</th>
+                                    <td data-label="XP Cost" className="nowrap">{getXPcost(talent)}</td>
+                                    <td data-label="Stacks" className="number">{talent.Stacks ? talent.Stacks : "–"}</td>
+                                    <td className="description">{setUpDescription(talent)}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </section>
             </main>
         )
     }

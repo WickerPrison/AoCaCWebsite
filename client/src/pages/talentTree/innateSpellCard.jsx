@@ -1,11 +1,11 @@
 export default function InnateSpellCard({spell}){
     return (
-        <div className="spell-card">
-            <h4 className="spell-name card-element">{spell.Name}</h4>
-            <h4 className="card-element">Tier: {spell.Tier}</h4>
-            <h4 className="card-element">Stamina: {spell.Stamina}</h4>
-            <div className="card-line card-element"></div>
-            <h4 className="card-element">{spell.Description}</h4>
-        </div>
+        <article className="sheet innate-card">
+            <div className="sheet-cap">
+                <h3>{spell.Name}</h3>
+                <span className="cap-note">Stamina: {spell.Stamina}</span>
+            </div>
+            <p>{spell.Description}</p>
+        </article>
     )
 }

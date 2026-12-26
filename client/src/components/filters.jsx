@@ -96,8 +96,7 @@ export default function Filters({filterArray, setOutput, input, sortArray, title
     }
 
     return(
-        <section className="filters box card">
-            <div className="box-header">{title}</div>
+        <section className="filters sheet" aria-label={title}>
             {filterArray.map((entry, index) => {
                 return (
                     <FilterOptions key={index} data={entry} index={index} filterOptions={filterOptions} setFilterOptions={setFilterOptions}/>

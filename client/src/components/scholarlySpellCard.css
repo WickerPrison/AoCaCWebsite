@@ -1,0 +1,78 @@
+.spell-card.scholarly{
+    margin: 0;
+}
+
+.scholarly .spell-name:has(+ .close-button){
+    padding-right: 3rem;
+}
+
+.scholarly .close-button{
+    top: .3rem;
+}
+
+.scholarly .spell-facts{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.75rem;
+    margin: 0 0 .7rem;
+    padding-bottom: .7rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: .9375rem;
+}
+
+.scholarly dt{
+    color: var(--ink-soft);
+    font-size: .8125rem;
+    line-height: 1.3;
+}
+
+.scholarly dd{
+    margin: 0;
+    line-height: 1.4;
+}
+
+.scholarly .spell-description{
+    margin: 0;
+    font-size: .9375rem;
+}
+
+.scholarly .spell-controls{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1.75rem;
+    margin-bottom: .75rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+/* here the label sits above its buttons, without a die */
+.scholarly .die-input{
+    display: grid;
+    grid-template-columns: auto;
+    justify-content: start;
+    gap: .2rem;
+    min-height: 0;
+}
+
+.scholarly .die-input .die-picture{
+    display: none;
+}
+
+.scholarly .die-input .stepper{
+    grid-column: 1;
+}
+
+.scholarly .die-input > label, .scholarly .spell-choice{
+    color: var(--ink-soft);
+    font-size: .875rem;
+}
+
+.scholarly .spell-choice{
+    display: grid;
+    align-content: start;
+    gap: .2rem;
+}
+
+.scholarly .spell-choice select{
+    min-height: 2.4rem;
+}

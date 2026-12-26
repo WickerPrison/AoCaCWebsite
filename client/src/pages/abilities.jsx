@@ -13,7 +13,7 @@ export default function Abilities(){
         <main>
             <FixedHeader/>
             <PageHeading title={"Abilities"}/>
-            <Table tableData={tableData} contentData={abilities} options={{nameBasis: "20%"}}/>
+            <Table showTitle={false} tableData={tableData} contentData={abilities}/>
         </main>
     )
 }

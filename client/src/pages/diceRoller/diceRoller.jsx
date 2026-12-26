@@ -1,4 +1,3 @@
-import './diceRoller.css';
 import { useEffect, useState, useRef } from 'react';
 import FixedHeader from '../../components/headerComponents/fixedHeader';
 import PageHeading from '../../components/headerComponents/pageHeading';
@@ -11,6 +10,15 @@ export default function DiceRoller() {
     let [rolls, setRolls] = useState([]);
 
     let hasLoaded = useRef(false);
+    let rollsHolder = useRef(null);
+    let addedRoll = useRef(false);
+
+    // A new roll goes to the end of the list, which can be off the screen
+    useEffect(() => {
+        if(!addedRoll.current) return;
+        addedRoll.current = false;
+        rollsHolder.current.lastElementChild.scrollIntoView({block: "nearest"});
+    }, [rolls])
 
     useEffect(() => {
         async function getData(){
@@ -58,6 +66,7 @@ export default function DiceRoller() {
         let newRoll = new RollData()
         newRoll.name = "New Roll";
         newRoll.index = rolls.length;
+        addedRoll.current = true;
         setRolls([...rolls, newRoll]);
     }
 
@@ -102,20 +111,15 @@ export default function DiceRoller() {
             <FixedHeader/>
             <PageHeading title="Dice Roller"/>
 
-            {auth.loggedIn()
-            ? <button id="save" className="small-button" onClick={saveRolls}>Save Rolls</button>
-            :null}
+            <div className="page-actions">
+                <button id="new-roll" className="btn btn-main" onClick={createRollFromButton}>+ New Roll</button>
+                {auth.loggedIn() ? <button id="save" className="btn" onClick={saveRolls}>Save Rolls</button> : null}
+                {rolls.length > 0 ? <button id="clear-all" className="btn btn-page" onClick={() => setRolls([])}>Clear All</button> : null}
+            </div>
 
-            {(rolls.length > 0) 
-            ? <button id="clear-all" className="small-button" onClick={() => setRolls([])}>Clear All</button>
-            :null}
-
-            <section id="rolls-holder" className="box-holder">
-                {rolls.map((roller, index) => {
-                    return <Roll roll={roller} update={updateMethods} key={index}/>
-                })}
+            <section id="rolls-holder" ref={rollsHolder}>
+                {rolls.map((roller, index) => <Roll roll={roller} update={updateMethods} key={index}/>)}
             </section>
-            <button id="new-roll" className="small-button" onClick={createRollFromButton}>+ New Roll</button>
         </main>
     );
 }

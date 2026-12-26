@@ -21,6 +21,7 @@ const headerEntries = [
 ];
 
 const weaponData = {
+    sameForAll: ["Skill"],
     column1: ["Skill", "Damage", "Range", "Critical"],
     column2: ["Parts", "Encumbrance", "Material", "Price", "Rarity"],
     description: "Properties"

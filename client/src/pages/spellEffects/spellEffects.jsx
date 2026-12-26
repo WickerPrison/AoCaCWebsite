@@ -1,7 +1,7 @@
 import './spellEffects.css';
 import FixedHeader from '../../components/headerComponents/fixedHeader';
 import PageHeading from '../../components/headerComponents/pageHeading';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import ScholarlySpellCard from '../../components/scholarlySpellCard';
 import Loading from '../../components/loading';
 import Filters from '../../components/filters';
@@ -71,21 +71,13 @@ export default function SpellEffects() {
                 <Filters input={spellList} setOutput={setSpellDisplay} filterArray={filterArray} title="Filter"/>
                 <section id="effects-table">
                     {spellDisplay.map((spell, index) => {
-                        if(index == 0){
-                            return (<div key={index} id={spell.Tier}>
-                                <h3 className="tier-heading">{spell.Tier}</h3>
-                                <ScholarlySpellCard key={spell.Name} spell={spell}/>
-                            </div>)
-                        }
-
-                        if(spell.Tier != spellDisplay[index - 1].Tier){
-                            return (<div key={index} id={spell.Tier}>
-                                <h3 className="tier-heading">{spell.Tier}</h3>
-                                <ScholarlySpellCard key={spell.Name} spell={spell}/>
-                            </div>)
-                        }
-
-                        return <ScholarlySpellCard key={spell.Name} spell={spell}/>
+                        const startsTier = index == 0 || spell.Tier != spellDisplay[index - 1].Tier;
+                        return (
+                            <Fragment key={spell.Name}>
+                                {startsTier ? <h2 className="tier-heading" id={spell.Tier}>{spell.Tier}</h2> : null}
+                                <ScholarlySpellCard spell={spell}/>
+                            </Fragment>
+                        )
                     })}
 
                         {/* <h3 className="tier-heading" id="metamagics">Metamagics</h3>

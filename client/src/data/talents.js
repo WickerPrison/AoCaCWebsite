@@ -692,11 +692,11 @@ export const talents = [
 	},
 	{
 		"Name": "Genteel",
-		"XP": "20",
+		"XP": "20-25",
 		"Stacks": "1",
 		"Description": "When making a Charm, Coercion, Insight, or Negotiation check you may make a Society check instead.",
 		"XPmin": "20",
-		"XPmax": "",
+		"XPmax": "25",
 		"tags": []
 	},
 	{

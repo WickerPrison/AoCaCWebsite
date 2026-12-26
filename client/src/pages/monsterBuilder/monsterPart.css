@@ -1,50 +1,39 @@
 .monster-part{
-    border-color: var(--green);
-    border-style:solid;
-    border-radius: 1rem;
-    margin: 1rem;
-}
-
-.part-stats{
     display: grid;
-    grid-template-columns: 16.7% 16.7% 16.7% 16.7% 16.7% 16.7%;
-    /* grid-template-columns: 30% 30% 30%; */
-    text-align: right;
-    row-gap: 1rem;
-    margin: 1rem 1rem 1rem 0.2rem;
-    align-items: center;
-    padding: 0 0.5rem;
+    gap: 1.1rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--chip-rule);
+    border-radius: 5px;
 }
 
-.monster-part .part-name{
+.monster-part .part-head{
     display: flex;
-    grid-column: 1 / 6;
+    align-items: end;
+    gap: .75rem;
 }
 
-.monster-part label{
-    grid-column: 1 / 2;
-    text-align: left;
+.monster-part .part-head .field{
+    flex: 1;
 }
 
-.part-stats .full-width-input{
-    grid-column: 2 / 7;
-    text-align: left;
-    width: 90%;
-    margin-left: 1rem;
+.monster-part h3{
+    margin: .3rem 0 -.3rem;
+    padding-bottom: .3rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--heading);
+    font-size: 1.25rem;
 }
 
-.monster-part .special-features-label{
-    text-align: right;
-}
+@media (max-width: 768px){
+    .monster-part{
+        padding: .8rem .8rem .9rem;
+    }
 
-.monster-part .part-res-weak-imm{
-    grid-column: 1 / 6;
-}
+    .monster-part .part-head{
+        flex-wrap: wrap;
+    }
 
-.monster-part .close-button{
-    position: relative;
-    top: 0;
-    left: 0;
-    width: 0.5rem;
-    margin-left: auto;
+    .monster-part .part-head .field{
+        flex-basis: 100%;
+    }
 }

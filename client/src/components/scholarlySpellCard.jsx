@@ -1,4 +1,6 @@
-import {useState, useEffect} from 'react';
+import './scholarlySpellCard.css';
+import {useEffect} from 'react';
+import DieInput from './dieInput';
 
 export default function ScholarlySpellCard({spell, index, updateMethods}){
 
@@ -16,64 +18,63 @@ export default function ScholarlySpellCard({spell, index, updateMethods}){
         }
     }, [])
 
+    const updateSpecial = value => updateMethods.updateEffect(index, "special", value);
+
     function edgeCaseElements(){
-        if(!updateMethods) return;
         switch(spell.SpecialModifier){
             case "lock":
-                return (
-                    <h4 className="card-element">Difficulty of Lock: <input 
-                    type="number" 
-                    min="0" 
-                    value={spell.special} 
-                    onChange={ e => updateMethods.updateEffect(index, "special", e.target.value)}/></h4>
-                )
+                return <DieInput label="Difficulty of Lock" value={spell.special} onChange={updateSpecial}/>
             case "languages":
                 return (
-                    <>
-                    <label className="card-element">Language Rarity: </label>
-                    <select value={spell.special} onChange={ e => updateMethods.updateEffect(index, "special", e.target.value)}>  
-                        <option value={2}>Common</option>
-                        <option value={4}>Rare</option>
-                    </select>
-                    </>
+                    <label className="spell-choice">Language Rarity
+                        <select value={spell.special} onChange={e => updateSpecial(e.target.value)}>
+                            <option value={2}>Common</option>
+                            <option value={4}>Rare</option>
+                        </select>
+                    </label>
                 )
             case "enemyType":
                 return (
-                    <>
-                    <label className="card-element">Enemy Type: </label>
-                    <select value={spell.special} onChange={ e => updateMethods.updateEffect(index, "special", e.target.value)}>  
-                        <option value={0}>Minion</option>
-                        <option value={2}>Rival</option>
-                        <option value={4}>Nemesis</option>
-                    </select>
-                    </>
+                    <label className="spell-choice">Enemy Type
+                        <select value={spell.special} onChange={e => updateSpecial(e.target.value)}>
+                            <option value={0}>Minion</option>
+                            <option value={2}>Rival</option>
+                            <option value={4}>Nemesis</option>
+                        </select>
+                    </label>
                 )
             case "unwillingTarget":
-                return (
-                    <h4 className="card-element">Unwilling Targets: <input 
-                    type="number" 
-                    min="0" 
-                    value={spell.special} 
-                    onChange={ e => updateMethods.updateEffect(index, "special", e.target.value)}/></h4>
-                )
+                return <DieInput label="Unwilling Targets" value={spell.special} onChange={updateSpecial}/>
         }
     }
-    
+
     return (
-        <div className="spell-card">
-            <h4 className="spell-name card-element">{spell.Name}</h4>
+        <article className="spell-card scholarly">
+            <h4 className="spell-name">{spell.Name}</h4>
             {updateMethods ? (
-                <button className="remove-effect" onClick={() => updateMethods.removeEffect(index)}>x</button>
+                <>
+                <button className="close-button" aria-label={`Remove ${spell.Name}`} onClick={() => updateMethods.removeEffect(index)}>✕</button>
+                <div className="spell-controls">
+                    <DieInput label="Number of Nodes" className="node-num" min={1} value={spell.nodes} onChange={value => updateMethods.updateEffect(index, "nodes", value)}/>
+                    {edgeCaseElements()}
+                </div>
+                </>
             ):null}
-            {spell.nodes ? (
-                <h4 className="card-element">Number of Nodes: <input className="node-num" type="number" value={spell.nodes} min="1" onChange={e => {updateMethods.updateEffect(index, "nodes", e.target.value)}}/></h4>
-            ):null}
-            <h4 className="card-element">Tier: {spell.Tier}</h4>
-            <h4 className="card-element">Duration: {spell.Duration}</h4>
-            <h4 className="card-element">Difficulty Modifier: {spell.Modifier}</h4>
-            {spell.SpecialModifier !== "" ? edgeCaseElements():null}
-            <div className="card-line card-element"></div>
-            <h4 className="card-element">{spell.Description}</h4>
-        </div>
+            <dl className="spell-facts">
+                <div>
+                    <dt>Tier</dt>
+                    <dd>{spell.Tier}</dd>
+                </div>
+                <div>
+                    <dt>Duration</dt>
+                    <dd>{spell.Duration}</dd>
+                </div>
+                <div>
+                    <dt>Difficulty Modifier</dt>
+                    <dd>{spell.Modifier}</dd>
+                </div>
+            </dl>
+            <p className="spell-description">{spell.Description}</p>
+        </article>
     )
 }

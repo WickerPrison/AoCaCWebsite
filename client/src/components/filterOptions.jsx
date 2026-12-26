@@ -5,7 +5,7 @@ export default function FilterOptions({data, index, filterOptions, setFilterOpti
 
 
     function isSelected(option){
-        if(filterOptions[index].options.includes("All") || filterOptions[index].options.includes(option)){
+        if(filterOptions[index].options.includes(option)){
             return "selected";
         }
         else return "";
@@ -37,19 +37,19 @@ export default function FilterOptions({data, index, filterOptions, setFilterOpti
     
     return (
         <div className="options-holder">
-            <div className="options-label">{data.displayName != null ? data.displayName: data.category}:</div>
-            <div onClick={setToAll} className={`option ${isSelected("All")}`}>All</div>
+            <div className="options-label">{data.displayName != null ? data.displayName: data.category}</div>
+            <button type="button" aria-pressed={!!isSelected("All")} onClick={setToAll} className={`option ${isSelected("All")}`}>All</button>
             {showExpandedOptions
                 ? data.expandedOptions.map((option) => {
-                    return <div onClick={() => selectOption(option)} className={`option ${isSelected(option)}`} key={option}>{option}</div>
+                    return <button type="button" aria-pressed={!!isSelected(option)} onClick={() => selectOption(option)} className={`option ${isSelected(option)}`} key={option}>{option}</button>
                 })
                 :data.options.map((option) => {
-                    return <div onClick={() => selectOption(option)} className={`option ${isSelected(option)}`} key={option}>{option}</div>
+                    return <button type="button" aria-pressed={!!isSelected(option)} onClick={() => selectOption(option)} className={`option ${isSelected(option)}`} key={option}>{option}</button>
                 })
             }
 
             {data.expandedOptions != null 
-                ? <div className="more-less" onClick={(e) => setShowExpandedOptions(!showExpandedOptions)}>{showExpandedOptions ? "Show less" : "Show more"}</div>
+                ? <button type="button" className="more-less" onClick={(e) => setShowExpandedOptions(!showExpandedOptions)}>{showExpandedOptions ? "Show less" : "Show more"}</button>
                 :null
             }
             

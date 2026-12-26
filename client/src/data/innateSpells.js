@@ -198,7 +198,7 @@ export const innateSpells = [
 	{
 		"Name": "Divination",
 		"Tier": "Mastered",
-		"Classes": "Village Elder",
+		"Classes": "Sage",
 		"Description": "As an Action, make a Difficulty 3 Innate check. If successful, assemble a Divination dice pool consisting of 2 Challenge dice and 2 Proficiency dice. For each 2 uncancelled Successes you may add an additional Ability or Difficulty die to this pool. For each Conquest you may upgrade a Difficulty or Ability die in the Divination dice pool, or add a Boost or Penalty die. For each 2 uncancelled Advantage, add a Boost or Penalty die. When you are done assembling it, roll the Divination dice pool. For the next 24 hours, whenever a creature within Long range makes a skill check, you may remove up to 2 of these dice from the Divination dice pool and add them to the result of the creature's roll. If you cast this spell while you still have dice remaining in your Divination dice pool, they are replaced by the new Divination dice pool.",
 		"Stamina": "4"
 	},

@@ -1,296 +1,174 @@
+/* ---------- Color roles. Light and dark mode only swap this block; index.html sets data-mode on <html>. ---------- */
 :root{
-    --silver: #C0C5C1;
-    --grey: #8B94A3;
+    --title: 'Quintessential', 'Palatino Linotype', Georgia, serif;
+    --text: 'Merriweather', Georgia, 'Times New Roman', serif;
 
-    --brown: #AB4D36;
-    --sage: #C7CB85;
-    --lightGreen: #7EA172;
-    --green: #053B06;
-    --green2: #0A710C;
-    --green3: #43EF46;
-    --blue: #39A9F9;
-    --purple:#5A2768;
-    --purple2: #9A43B1;
-    --red: #660A00;
-    --red2: #A31000;
-    --yellow: #D7BF1D;
-    --yellow2: #7E6F11;
-    /* --silver: #C7CB85; */
+    --bar-h: 3.5rem;
+    --nav-h: 0rem;
+    --gutter: clamp(1rem, 3vw, 2.5rem);
+    --page: 80rem;
 
-    --headerFont: 'Quintessential', serif;
-    --bodyFont: 'Merriweather', serif;
-    --baseTextSize: 1.2rem;
-    --size2: calc(1rem * 1.62);
-    --size3: calc(var(--size2) * 1.62);
-    --size4: calc(var(--size3) * 1.62);
-    --smallFont: calc(var(--baseTextSize) / 1.62);
-    --leftMargin: 1.17em;
-
-    --cardCorner: 1.5rem;
-    --boxCorner: 12px;
-
-    --diceSize: 9vh;
+    /* the same in both modes */
+    --primary: #d7bf1d;
+    --primary-hover: #e8d23c;
+    --primary-ink: #231d00;
+    --focus: #2b8cf0;
 }
 
-header{
-    display: flex; 
-    align-items: center;
-    justify-content: start;
-    text-align: center;
-    color: white;
-    position: fixed;
-    top: -100px;
-    left: 0px;
-    background-color: var(--green);
-    margin: 0px auto;
-    width: 100%;
-    font-family: var(--headerFont);
-    z-index: 10;
+/* light mode: pale sheets on dark green */
+:root{
+    color-scheme: light;
+    --ground: #0c2f18;
+    --glow: #1a5230;
+    --ground-rule: #2c5a3a;
+    --bar: #06200f;
+    --bar-ink: #f0f4ea;
+    --on-ground: #f0f4ea;
+    --on-ground-soft: #bccdb5;
+    --sheet: #f6f7f0;
+    --inset: #e8ede1;
+    --ink: #17221a;
+    --ink-soft: #536150;
+    --rule: #d0d9c9;
+    --cap: #0a5f12;
+    --cap-ink: #ffffff;
+    --cap-soft: #cfe3cb;
+    --heading: #0a5f12;
+    --link: #0a5f12;
+    --strong: #0a5f12;
+    --strong-hover: #0a710c;
+    --strong-ink: #ffffff;
+    --field: #ffffff;
+    --field-ink: #17221a;
+    --field-rule: #8b9b86;
+    --chip-rule: #aebca6;
+    --danger: #a31000;
+    --felt: #0b3a1b;
+    --felt-ink: #cfe0ca;
+    --pop: #ffffff;
+    --pop-ink: #17221a;
+    --lift: 0 1px 2px rgb(0 0 0 / .3), 0 10px 24px rgb(0 0 0 / .22);
 }
 
-#HomeButton{
-    color: white;
+/* dark mode: all dark green */
+:root[data-mode="dark"]{
+    color-scheme: dark;
+    --ground: #07190d;
+    --glow: #113620;
+    --ground-rule: #21452c;
+    --bar: #040f07;
+    --bar-ink: #ecf3e7;
+    --on-ground: #ecf3e7;
+    --on-ground-soft: #a9bea3;
+    --sheet: #122f1c;
+    --inset: #0b2313;
+    --ink: #e8f0e3;
+    --ink-soft: #abbea6;
+    --rule: #2b5637;
+    --cap: #1a512b;
+    --cap-ink: #f4eab0;
+    --cap-soft: #bcd3b6;
+    --heading: #e6d364;
+    --link: #a2dfa6;
+    --strong: #23733c;
+    --strong-hover: #298245;
+    --strong-ink: #ffffff;
+    --field: #081c0f;
+    --field-ink: #ecf3e7;
+    --field-rule: #4d7e5b;
+    --chip-rule: #44734f;
+    --danger: #ff9a8a;
+    --felt: #051109;
+    --felt-ink: #a9bea3;
+    --pop: #1d482b;
+    --pop-ink: #eef5ea;
+    --lift: 0 1px 2px rgb(0 0 0 / .5), 0 10px 26px rgb(0 0 0 / .4);
 }
 
-#HomeButton:hover{
-    color: var(--green3);
+/* Monster stat blocks are purple, the color of the Difficulty die. Everything around them is green like the other pages.
+   The dice pictures themselves are never recolored. */
+.monster-card{
+    --cap: #5a2768;
+    --cap-soft: #e6d5ea;
+    --heading: #5a2768;
+    --link: #5a2768;
+    --strong: #5a2768;
+    --strong-hover: #7a3590;
+}
+
+:root[data-mode="dark"] .monster-card{
+    --cap: #542463;
+    --heading: #dcb8e8;
+    --link: #dcb8e8;
+    --strong: #7a3590;
+    --strong-hover: #9a43b1;
+}
+
+/* ---------- Page ---------- */
+*{
+    box-sizing: border-box;
+}
+
+html{
+    scroll-padding-top: calc(var(--bar-h) + var(--nav-h) + 1rem);
 }
 
 body{
-    width: 100%;
-    background-color: var(--silver);
-    font-family: var(--bodyFont);
     margin: 0;
+    background: var(--ground) radial-gradient(ellipse 75rem 38rem at 50% 0, var(--glow), transparent) no-repeat;
+    color: var(--on-ground);
+    font: 400 1rem/1.6 var(--text);
+    -webkit-text-size-adjust: 100%;
 }
 
 main{
-    width:100%;
-    position: absolute;
-    top: 100px;
-    left: 0;
+    display: grid;
+    grid-template-columns: [full-start] minmax(var(--gutter), 1fr) [page-start] minmax(0, var(--page)) [page-end] minmax(var(--gutter), 1fr) [full-end];
+    align-content: start;
+    min-height: 100dvh;
+    padding-top: calc(var(--bar-h) + var(--nav-h));
+    padding-bottom: 4rem;
 }
 
-#page-title{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    margin: -9px auto 40px;
+:root:has(.section-nav){
+    --nav-h: 2.75rem;
 }
 
-#page-title img{
-    height: var(--diceSize);
-    margin: 1%;
-    position: relative;
+main > *{
+    grid-column: page;
+    min-width: 0;
 }
 
-#page-title .square-die {
-    height: calc(var(--diceSize) * 0.75);
-}
-
-h2:has(+ #page-title){
-    font-weight: bold;
-    color: var(--green);
-    font-size: var(--size4);
-    text-shadow: 0 0 3px var(--green2);
-    margin-bottom: 0;
-    margin-top: 10px;
-    z-index: 2;
-    position: relative;
-}
-
-h1{
-    color: white;
-    font-weight: normal;
-    font-size: var(--size2);
-    background-color: var(--green);
-    font-family: var(--headerFont);
-    padding: 0 5px;
+h1, h2, h3{
+    margin: 0;
+    font-family: var(--title);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
 }
 
 h2{
-    font-size: var(--size3);
-    font-family: var(--headerFont);
-    margin: 0;
+    font-size: 1.5rem;
 }
 
 h3{
-    font-size: var(--size2);
-    font-family: var(--headerFont);
-    margin-top: 0;
-    margin-bottom: 0;
-    margin-left: var(--leftMargin);
-    width: 100%;
-    background-color: var(--green);
-    color: white;
-    padding: 1% 0;
-}
-
-h3{
-    font-size: var(--size3);
-    font-weight: bold;
-    text-align: center;
-    margin-top: 1em;
-}
-
-.heading-band{
-    margin-bottom: 0;
-    margin-left: 0;
-    width: 100%;
+    font-size: 1.5rem;
+    color: var(--on-ground);
+    margin: 2.5rem 0 1rem;
 }
 
 h4{
-    font-size: calc(var(--baseTextSize));
-}
-
-#page-heading{
-    /* min-width: var(--minScreenWidth); */
-    /* margin: calc(var(--baseTextSize) * 4 + 28px ) auto 0 auto; */
-    text-align: center;
-    font-size: var(--size4);
-    font-family: 'Quintessential', serif;
-}
-
-.box{
-    position: relative;
-    background-color: var(--green2);
-    border: none;
-    padding-top: 0;
-    color: white;
-    border-radius: var(--boxCorner);
-    text-align: center;
-    margin: 0 auto;
-    font-size: var(--baseTextSize);
-    max-width: 30%;
-}
-
-.box p, .box h4{
-    pointer-events: none;
-}
-
-.box h4{
-    font-weight: normal;
-    font-family: var(--bodyFont);
-}
-
-.box p{
-    font-size: var(--baseTextSize);
-    font-family: var(--bodyFont);
-}
-
-.line{
-    border-bottom: .2em var(--green) solid;
-}
-
-.box-header{
-    position: relative;
-    background-color: var(--green);
-    padding-bottom: 0.4em;
-    padding-top: 0.4em;
-    width: 100%;
-    max-width: 100%;
-    left: 0;
-    font-size: var(--size2);
-    margin-bottom: 0.4em;
-    margin-top: 0;
-    border-radius: var(--boxCorner) var(--boxCorner) 0 0;
-}
-
-.box-banner{
-    position: relative;
-    background-color: var(--green);
-    padding-bottom: 0.4em;
-    padding-top: 0.4em;
-    width: 100%;
-    max-width: 100%;
-    left: 0;
-    font-size: var(--size2);
-    margin-bottom: 0.4em;
-    margin-top: 0;
-}
-
-.box-holder{
-    display: flex;
-    flex-direction: column;
-    left: 0;
     margin: 0;
-    padding: 1em;
+    font-size: 1rem;
 }
 
-.box-holder > p{
-    display: block;
-    font-size: var(--baseTextSize);
-    margin: 1em 1.21em;
-}
-
-button{
-    border: 0;
-    color: white;
-    font-family: var(--bodyFont);
-}
-
-button:hover{
-    cursor: pointer;
-    color: var(--green3);
-}
-
-.small-button{
-    background-color: var(--green);
-    border-radius: var(--cardCorner);
-    padding: 0.5em 1em;
-    box-shadow: 0 0 5px .2px black;
-    font-size: var(--baseTextSize);
-}
-
-.spell-card{
-    background-color: var(--green2);
-    box-sizing: border-box;
-    width: 90%;
-    margin: 1% auto;
-    padding: 1%;
-    padding-top: 0;
-    /* border: .2em var(--green) solid; */
-    border-radius: var(--cardCorner);
-    overflow: hidden;
-    position: relative;
-}
-
-.card-element{
-    margin: 5px;
-    margin-top: 5px;
-    background-color: var(--green2);
-    color: white;
-    font-size: var(--baseTextSize);
-    font-weight: normal;
-}
-
-.card-line{
-    border: .11em var(--green) solid;
-    position: relative;
-    width: 150%;
-    left: -25%;
-    margin: 10px;
-}
-
-.spell-name{
-    position: relative;
-    left: -25%;
-    text-align: center;
-    font-size: var(--size2);
-    background-color: var(--green);
-    width: 150%;
-    left: -25%;
-    margin: 0;
-    padding: 1%;
+p{
+    margin: 0 0 1em;
 }
 
 ul{
     margin: 0;
-}
-
-ul h3{
-    margin-left: 0;
+    padding: 0;
 }
 
 li{
@@ -298,167 +176,277 @@ li{
 }
 
 a{
+    color: var(--link);
     text-decoration: none;
-    color: black;
 }
 
 a:hover{
-    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
-select{
-    font-size: var(--baseTextSize);
+:focus-visible{
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
 }
 
-input{
-    width: calc(var(--baseTextSize) * 2.5);
-    vertical-align: 2px;
+.page-heading{
+    padding: 1.75rem 0 1.25rem;
 }
 
-input[type='text'],
-input[type="number"],
-input[type="password"],
-input[type="email"],
-.checkbox,
-.large-text-input{
-    resize: none;
-    display: inline;
-    font-size: var(--baseTextSize);
-    background-color: var(--green2);
-    color: white;
-    border: none;
-    border-radius: 0.3rem;
-    outline: white dashed 1px;
-    font-family: var(--bodyFont);
-    vertical-align: 0;
-    padding: 0 0 0 0.4em;
+.page-heading h1{
+    font-size: clamp(2.1rem, 4.5vw, 3rem);
+    color: var(--on-ground);
 }
 
-.checkbox{
-    padding: 0;
-    width: 1.2rem;
-    height: 1.2rem;
-    text-align: center;
-    align-items: center;
-    font-size: calc(var(--baseTextSize) * 0.7);
-    color: var(--green2);
+/* ---------- Sheets: the one surface that everything readable sits on ---------- */
+.sheet, .spell-card{
+    position: relative;
+    background: var(--sheet);
+    color: var(--ink);
+    border-radius: 5px;
+    box-shadow: var(--lift);
 }
 
-.show-check{
-    color: white;
-}
-
-.checkbox:hover{
-    outline-color: var(--green3);
-    color: var(--green2);
-}
-
-.show-check:hover{
-    color: white;
-}
-
-.can-point{
-    pointer-events: all;
-}
-
-footer{
-    width: 90%;
-    min-height: 100px;
-}
-
-.card{
-    width: 90%;
-    display: block;
-    max-width: 90%;
-    box-sizing: border-box;
-}
-
-select{
-    border-radius: 0.3rem;
-    background-color: var(--green2);
-    color: white;
-    outline: white dashed 1px;
-    font-size: var(--baseTextSize);
-    font-family: var(--bodyFont);
-}
-
-.popup{
-    position: absolute;
-    z-index: 6;
-    top:0;
-    left: 0;
+.sheet{
     width: 100%;
+    max-width: 100%;
+    margin: 0 0 1.5rem;
+}
+
+/* the cap's color runs under its corners, so no pale hairline shows there */
+.sheet:has(> .sheet-cap:first-child){
+    background: linear-gradient(var(--sheet) 0 0) 0 1.4rem / 100% 100% no-repeat, var(--cap);
+}
+
+@supports (corner-shape: bevel){
+    .sheet, .spell-card{
+        border-radius: 10px;
+        corner-shape: bevel;
+    }
+
+    .sheet-cap, .spell-card .spell-name{
+        corner-shape: inherit;
+    }
+}
+
+.sheet-cap{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin: 0;
+    padding: .55rem 1.25rem;
+    background: var(--cap);
+    color: var(--cap-ink);
+    border-radius: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    font: 400 1.4rem/1.25 var(--title);
+}
+
+.sheet-cap h2, .sheet-cap h3{
+    font-size: inherit;
+    color: inherit;
+    margin: 0;
+}
+
+.cap-note{
+    font: 400 .875rem/1.4 var(--text);
+    color: var(--cap-soft);
+}
+
+/* ---------- Buttons ---------- */
+button{
+    font-family: var(--text);
+    color: inherit;
+}
+
+button, .small-button, .chip{
+    cursor: pointer;
+}
+
+.btn, .small-button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+    padding: .45rem 1.1rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--strong);
+    color: var(--strong-ink);
+    font: 700 1rem/1.3 var(--text);
+    text-decoration: none;
+}
+
+.btn:hover, .small-button:hover{
+    background: var(--strong-hover);
+    color: var(--strong-ink);
+    text-decoration: none;
+}
+
+.btn-main{
+    background: var(--primary);
+    color: var(--primary-ink);
+}
+
+.btn-main:hover{
+    background: var(--primary-hover);
+    color: var(--primary-ink);
+}
+
+.btn-quiet{
+    background: transparent;
+    color: var(--link);
+    box-shadow: inset 0 0 0 1px var(--chip-rule);
+}
+
+.btn-quiet:hover{
+    background: var(--inset);
+    color: var(--link);
+}
+
+@supports (corner-shape: bevel){
+    .btn, .small-button, .chip, .filters .option, .link-rows a{
+        border-radius: 8px;
+        corner-shape: bevel;
+    }
+}
+
+.close-button{
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: 700 1rem/1 var(--text);
+    cursor: pointer;
 }
 
 .close-button{
     position: absolute;
-    font-size: calc(var(--baseTextSize) * 0.8);
-    top: 0.8em;
-    left: 1em;
-    background-color: var(--green2);
-    border-radius: var(--cardCorner);
-    padding: 0.3em 0.6em;
-    box-shadow: 0 0 5px 0.2px black;
-    font-family: sans-serif;
+    top: .55rem;
+    right: .6rem;
+    color: var(--cap-ink);
 }
 
 .close-button:hover{
-    color:black;
+    background: rgb(127 127 127 / .3);
+}
+
+/* ---------- Fields ---------- */
+input, select, textarea{
+    font: 400 1rem/1.4 var(--text);
+}
+
+input[type='text'], input[type='number'], input[type='password'], input[type='email'],
+select, .large-text-input{
+    min-height: 2.25rem;
+    padding: .25rem .6rem;
+    border: 1px solid var(--field-rule);
+    border-radius: 4px;
+    background: var(--field);
+    color: var(--field-ink);
+    resize: none;
+}
+
+input[type='number']{
+    width: 4.5rem;
+}
+
+.checkbox{
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 1px solid var(--field-rule);
+    border-radius: 4px;
+    background: var(--field);
+    color: transparent;
+    font: 700 .9rem/1 var(--text);
+}
+
+.show-check{
+    background: var(--strong);
+    color: var(--strong-ink);
+    border-color: var(--strong);
+}
+
+.check-field{
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: .6rem;
     cursor: pointer;
 }
 
-@media screen and (min-width: 3000px) {
-    :root{
-        --baseTextSize:1.75em;
-    }
+.check-field .checkbox{
+    flex: none;
+}
 
-    main{
-        top: 170px;
+/* ---------- Spell cards ---------- */
+.spell-card{
+    width: 100%;
+    margin: 0 0 1.25rem;
+    padding: 0 1.25rem 1rem;
+    text-align: left;
+}
+
+.spell-card .spell-name{
+    margin: 0 -1.25rem .75rem;
+    padding: .5rem 1.25rem;
+    background: var(--cap);
+    color: var(--cap-ink);
+    border-radius: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    font: 400 1.3rem/1.25 var(--title);
+}
+
+footer{
+    min-height: 2rem;
+}
+
+@media (min-width: 3000px){
+    html{
+        font-size: 1.6rem;
     }
 }
 
-@media screen and (max-width: 768px){
-    :root{
-        --baseTextSize: .7rem;
-        --size2: calc(0.7rem * 1.62);
-        --size3: calc(var(--size2) * 1.62);
-        --diceSize: 6vh;
-    }
+.official-icon{
+    height: 1.35em;
+    margin-right: .1em;
+    vertical-align: -.3em;
+}
 
-    main{
-        top: 70px;
-    }
+.loading{
+    font: 400 1.5rem var(--title);
+    text-align: center;
+    padding: 3rem 0;
+}
 
-    header{
-        top: -70px;
-    }
+/* a row of actions that belongs to the page rather than to a sheet */
+.page-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+}
 
-    #page-title{
-        margin: -4px auto 30px;
-    }
+.btn-page{
+    background: transparent;
+    color: var(--on-ground);
+    box-shadow: inset 0 0 0 1px var(--on-ground-soft);
+}
 
-    h2:has(+ #page-title){
-        font-size: var(--size3);
-    }
-
-    .spell-card{
-        width: 95%;
-    }
-
-    .dice-holder h4{
-        line-height: 2.1em;
-    }
-
-    .output-element{
-        flex-basis: 50%;
-    }
-
-    .checkbox{
-        width: 0.9rem;
-        height: 0.9rem;
-    }
-
-    .close-button{
-        font-size: var(--baseTextSize);
-    }
+.btn-page:hover{
+    background: rgb(127 127 127 / .22);
+    color: var(--on-ground);
 }

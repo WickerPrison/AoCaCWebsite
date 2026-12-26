@@ -1,8 +1,4 @@
-import GreyOut from '../../components/greyOut';
-import './monsterBuilder.css';
-import { useEffect, useState, useRef } from 'react';
-import getUrl from '../../utils/getUrl';
-import TooltipText from '../../components/tooltips/tooltipText';
+import CheckField from '../../components/checkField';
 import MonsterPart from './monsterPart';
 
 // Parts from the database need a tempId and the field names that the form uses
@@ -32,43 +28,24 @@ function Part(){
 
 export default function MultiPartSection({multiPart, setMultiPart, parts, setParts}){
 
-    function toggleMultiPart(evt){
-        evt.preventDefault(); 
-        setMultiPart(!multiPart);
-    }
-
-    function addNewPart(evt){
-        evt.preventDefault();
+    function addNewPart(){
         let newPart = new Part();
         let temp = parts.slice();
         temp.push(newPart);
         setParts(temp);
     }
 
-    if(!multiPart){
-        return (
-            <div>
-                <div className='spacer'></div>
-                <label>Multi Part: </label>
-                <button className={`checkbox ${multiPart ? "show-check" : ""}`} onClick={evt => toggleMultiPart(evt)}>{"✔"}</button>
-                <div className='spacer'></div>
-            </div>
-        )
-    }
-    else{
-        return (
-            <div>
-                <div className='spacer'></div>
-                <label>Multi Part: </label>
-                <button className={`checkbox ${multiPart ? "show-check" : ""}`} onClick={evt => toggleMultiPart(evt)}>{"✔"}</button>
-                <div className='spacer'></div>
-
-                {parts.map(part => {
-                    return <MonsterPart key={part.tempId} setParts={setParts} thisPart={part}></MonsterPart>
-                })}
-
-                <button className="small-button button-margin" onClick={evt => addNewPart(evt)}>Add Part</button>
-            </div>
-        )
-    }
+    return (
+        <>
+            <CheckField label="Multi Part" checked={multiPart} onChange={() => setMultiPart(!multiPart)}/>
+            {multiPart ? (
+                <>
+                    {parts.map(part => <MonsterPart key={part.tempId} setParts={setParts} thisPart={part}/>)}
+                    <div className="form-actions">
+                        <button type="button" className="btn" onClick={addNewPart}>+ Add Part</button>
+                    </div>
+                </>
+            ) : null}
+        </>
+    )
 }

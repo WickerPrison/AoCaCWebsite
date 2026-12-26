@@ -1,13 +1,8 @@
-import GreyOut from '../../components/greyOut';
-import './monsterBuilder.css';
 import './monsterPart.css';
-import { useEffect, useState, useRef } from 'react';
-import getUrl from '../../utils/getUrl';
-import TooltipText from '../../components/tooltips/tooltipText';
+import DieInput from '../../components/dieInput';
 import FlexibleTextarea from '../../components/flexibleTextarea';
 import ResWeakImm from './resWeakImm';
-import AddAttacks from './addAttacks';
-import AttackDisplay from './attackDisplay';
+import AttackList from './attackList';
 
 export default function MonsterPart({setParts, thisPart}){
 
@@ -21,32 +16,22 @@ export default function MonsterPart({setParts, thisPart}){
 
     return(
         <div className="monster-part">
-            <div className="part-stats">
-                <div className="part-name">
-                    <label>Name: </label>
-                    <input className="full-width-input" type="text" value={thisPart.name} onChange={e => updatePart("name", e.target.value)}></input>
-                </div>
-                <div className="close-button" onClick={removePart}>X</div>
-                <div className="stat">
-                    <label>HP: </label>
-                    <input type="number" value={thisPart.hp} onChange={e => updatePart("hp", e.target.value)} min="0"></input>
-                </div>
-                <div className="stat">
-                    <label>DR: </label>
-                    <input type="number" value={thisPart.damageReduction} onChange={e => updatePart("damageReduction", e.target.value)} min="0"></input>
-                </div>
-                <div className="stat">
-                    <label>Melee Def:  </label>
-                    <input type="number" value={thisPart.meleeDefense} onChange={e => updatePart("meleeDefense", e.target.value)} min="0"></input>
-                </div>
-                <div className="stat">
-                    <label>Ranged Def:  </label>
-                    <input type="number" value={thisPart.rangedDefense} onChange={e => updatePart("rangedDefense", e.target.value)} min="0"></input>
-                </div>
-                <label className='special-features-label'>Special Features: </label>
-                <FlexibleTextarea classNames={"full-width-input"} input={thisPart.specialFeatures} setOutput={output => updatePart("specialFeatures", output)}/>
+            <div className="part-head">
+                <label className="field">Part Name
+                    <input type="text" value={thisPart.name} onChange={e => updatePart("name", e.target.value)}/>
+                </label>
+                <button type="button" className="btn btn-quiet" onClick={removePart}>Remove Part</button>
             </div>
-            <div>Resistances, Weaknesses, and Immunities</div>
+            <div className="field-grid">
+                <DieInput label="HP" value={thisPart.hp} onChange={value => updatePart("hp", value)}/>
+                <DieInput label="DR" value={thisPart.damageReduction} onChange={value => updatePart("damageReduction", value)}/>
+                <DieInput label="Melee Def" value={thisPart.meleeDefense} onChange={value => updatePart("meleeDefense", value)}/>
+                <DieInput label="Ranged Def" value={thisPart.rangedDefense} onChange={value => updatePart("rangedDefense", value)}/>
+            </div>
+            <label className="field">Special Features
+                <FlexibleTextarea input={thisPart.specialFeatures} setOutput={output => updatePart("specialFeatures", output)}/>
+            </label>
+            <h3>Resistances, Weaknesses, and Immunities</h3>
             <ResWeakImm 
                 // conditionImmunities={thisPart.conditionImmunities} 
                 // setConditionImmunities={output => updatePart("conditionImmunities", output)} 
@@ -57,17 +42,8 @@ export default function MonsterPart({setParts, thisPart}){
                 weakResist={thisPart.weakResist} 
                 setWeakResist={output => updatePart("weakResist", output)}
             />
-            <div>Attacks</div>
-            {thisPart.attacks.map((attack, index) => {
-                return(
-                    <div key={attack.name}>
-                        <AttackDisplay attack={attack} addedAttacks={thisPart.attacks} setAddedAttacks={output => updatePart("attacks", output)} showToggle={false}/>
-                        {index < thisPart.attacks.length - 1 ? <div className="line"></div>:null }
-                    </div>
-                )
-            })}
-            <AddAttacks attacks={thisPart.attacks} setAttacks={output => updatePart("attacks", output)}/>
-            
+            <h3>Attacks</h3>
+            <AttackList attacks={thisPart.attacks} setAttacks={output => updatePart("attacks", output)}/>
         </div>
     )
 }

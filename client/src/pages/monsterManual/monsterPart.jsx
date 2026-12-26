@@ -1,6 +1,6 @@
-import './monsterPartDisplay.css';
 import {useState} from 'react';
 import MonsterAttack from "./monsterAttack";
+import Vital from "./vital";
 
 
 export default function MonsterPart({part, monster, monsterData, updateMethods}){
@@ -13,47 +13,22 @@ export default function MonsterPart({part, monster, monsterData, updateMethods})
         updateMethods.updateMonster(monsterData);
     }
 
-    function setResistances(){
-        return (<>
-            {part.damageImmunities.length > 0 ? <><strong>Immunities:</strong> {part.damageImmunities.join(", ")} </> :null}
-            {part.resistances ? <><strong>Resistances:</strong> {part.resistances} </> :null}
-            {part.weaknesses ? <><strong>Weaknesses:</strong> {part.weaknesses} </> :null}
-        </>);
-    }
-
     return (
         <div className="monster-part-display">
             <div className="part-name">{part.name}</div>
-            <div className="stat-block-section">
-                <div className="stat-numbers">
-                    <div className="labels">
-                        <div>HP: </div>
-                        <div>DR:</div>
-                        <div>Def (M|R):</div>
-                    </div>
-                    <div className="monster-column1">
-                        {monsterPartData ? 
-                        (<div className="hp">
-                            <input className="stat-field" type="number" min={0} value={monsterPartData.hp} onChange={(e) => updatePartStat("hp", e.target.value)}/>
-                            <div className="stat-max">/{part.hp}</div>
-                        </div>)
-                        :<div className="hp">{part.hp}</div>}
-                        <div className="damage-reduction">{part.damageReduction}</div>
-                        <div className="defense">{part.meleeDefense}|{part.rangedDefense}</div>
-                    </div>
-                </div>
-                <div className="stat-text">
-                    <div className="immunities">{setResistances()}</div>
-
-                    {part.specialFeatures 
-                    ? (<div className="special-features"><strong>Special Features: </strong>{part.specialFeatures}</div>)
-                    :(null)}
-                </div>
+            <div className="vitals">
+                <Vital label="HP" value={part.hp} current={monsterPartData?.hp} onChange={value => updatePartStat("hp", value)}/>
+                <Vital label="DR" value={part.damageReduction}/>
+                <Vital label="Def (M|R)" value={`${part.meleeDefense} | ${part.rangedDefense}`}/>
             </div>
-            <div className="part-attacks">
-                {part.attacks.map((attack, index) => {
-                    return <MonsterAttack key={index} attack={attack} monster={monster} setRoll={updateMethods.setRoll} setShowRoll={updateMethods.setShowRoll} monsterData={monsterData}/>
-                })}
+            <div className="monster-body">
+                {part.damageImmunities.length > 0 ? <div className="monster-line"><strong>Immunities</strong> {part.damageImmunities.join(", ")}</div> :null}
+                {part.resistances ? <div className="monster-line"><strong>Resistances</strong> {part.resistances}</div> :null}
+                {part.weaknesses ? <div className="monster-line"><strong>Weaknesses</strong> {part.weaknesses}</div> :null}
+                {part.specialFeatures ? <div className="monster-line special-features"><strong>Special Features</strong> {part.specialFeatures}</div> : null}
+            </div>
+            <div className="attacks">
+                {part.attacks.map((attack, index) => <MonsterAttack key={index} attack={attack} monster={monster} setRoll={updateMethods.setRoll} setShowRoll={updateMethods.setShowRoll} monsterData={monsterData}/>)}
             </div>
         </div>
     )

@@ -1,159 +1,59 @@
-import ClassList from './classList';
-import HomePageSection from './homePageSection';
-import PageHeading from '../../components/headerComponents/pageHeading';
 import './home.css';
-import SignInButton from '../../components/headerComponents/signInButton';
-import StaticHeader from '../../components/headerComponents/staticHeader';
+import FixedHeader from '../../components/headerComponents/fixedHeader';
+import PageLink from '../../components/pageLink';
+import ClassLink from '../../components/classLink';
+import {resources, characterCreation, equipment, scholarly, classes} from './siteMap';
 
-const resources = [
-    {
-        link: "DiceRoller",
-        label: "Dice Roller"
-    },
-    {
-        link: "MonsterManual",
-        label: "Monster Manual"
-    },
-    {
-        link: "EncounterBuilder",
-        label: "Encounter Builder"
-    },
-    {
-        link:"CriticalInjuries",
-        label:"Critical Injuries"
-    },
-    {
-        link:"MonsterBuilder",
-        label:"Monster Builder",
-        loggedIn: true
-    }
+// Shown exactly as drawn, each die in its real color
+const dice = [
+    {name: "BoostAdv", square: true},
+    {name: "AbilitySuc"},
+    {name: "ProficiencyConquest", large: true},
+    {name: "ChallengeCalamity", large: true},
+    {name: "DifficultyFail"},
+    {name: "PenaltyDis", square: true}
 ];
 
-const characterCreation = [
-    {
-        link: "Races",
-        label: "Races"
-    },
-    {
-        link: "Abilities",
-        label: "Abilities"
-    },
-    {
-        link:"TalentList",
-        label: "Talent List"
-    },
-];
-
-const classes = [
-    {
-        fieldName: "Combat",
-        classes: [
-            "Archer",
-            "Assassin",
-            "Barbarian",
-            "Duelist",
-            "Soldier"
-        ]
-    },
-    {
-        fieldName: "Utility",
-        classes:[
-            "Beastmaster",
-            "Field Medic",
-            "Inquisitor",
-            "Monster Hunter",
-            "Ranger"
-        ]
-    },
-    {
-        fieldName: "Innate",
-        classes:[
-            "Channeler",
-            "Druid",
-            "Sage",
-            "Shapeshifter",
-            "Fundamentalist"
-        ]
-    },
-    {
-        fieldName: "Scholarly",
-        classes:[
-            "Bard",
-            "Battlemage",
-            "Necromancer",
-            "Researcher",
-            "Wizard"
-        ]
-    },
-    {
-        fieldName: "Speech",
-        classes:[
-            "Charlatan",
-            "Commander",
-            "Drunken Master",
-            "Merchant",
-            "Performer"
-        ]
-    }
-];
-
-const equipment = [
-    {
-        link: "GeneralEquipment",
-        label: "General"
-    },
-    {
-        link: "ConsumableItems",
-        label: "Consumables"
-    },
-    {
-        link: "Weapons",
-        label: "Weapons"
-    },
-    {
-        link: "Armor",
-        label: "Armor"
-    },
-    {
-        link: "MagicItems",
-        label: "Magic Items"
-    }
-];
-
-const scholarly = [
-    {
-        link: "SpellEffects",
-        label: "Spell Effects"
-    },
-    {
-        link: "SpellBuilder",
-        label: "Spell Builder"
-    }
+const lists = [
+    {title: "Character Creation", entries: characterCreation},
+    {title: "Equipment", entries: equipment},
+    {title: "Scholarly Magic", entries: scholarly}
 ];
 
 export default function Home() {
     return (
         <main id="home">
-            <header>
+            <FixedHeader/>
+            <section className="hero">
                 <h1>Age of Conquest and Calamity</h1>
-                <SignInButton></SignInButton>
-            </header>
-            <PageHeading title="Age of Conquest and Calamity"/>
-            <h3 className="heading-band">Resources</h3>
-            <HomePageSection data={resources}/>
-            <h3 className="heading-band">Character Creation</h3>
-            <HomePageSection data={characterCreation}/>
-            <h3 className="heading-band">Classes</h3>
-            <section id="home-page-section">
-                {classes.map((result) => {
-                    return <ClassList key={result.fieldName} fieldName={result.fieldName} classes={result.classes}/>
-                })}
+                <div className="hero-dice">
+                    {dice.map(die => <img key={die.name} className={`${die.large ? "large" : ""} ${die.square ? "square" : ""}`} src={`/Dice/${die.name}.png`} alt=""/>)}
+                </div>
             </section>
-            <h3 className="heading-band">Equipment</h3>
-            <HomePageSection data={equipment}/>
-            <h3 className="heading-band">Scholarly Magic</h3>
-            <HomePageSection data={scholarly}/>
-            <footer></footer>
+
+            <h2>Resources</h2>
+            <ul className="tiles">
+                {resources.map(entry => <li key={entry.label}><PageLink entry={entry} className="sheet tile"/></li>)}
+            </ul>
+
+            <dl className="sheet link-rows">
+                {lists.map(list => (
+                    <div key={list.title}>
+                        <dt>{list.title}</dt>
+                        <dd>{list.entries.map(entry => <PageLink key={entry.label} entry={entry}/>)}</dd>
+                    </div>
+                ))}
+            </dl>
+
+            <h2>Classes</h2>
+            <div className="class-lists">
+                {classes.map(field => (
+                    <section key={field.fieldName} className="sheet link-list">
+                        <div className="sheet-cap"><h3>{field.fieldName}</h3></div>
+                        <ul>{field.classes.map(name => <li key={name}><ClassLink name={name}/></li>)}</ul>
+                    </section>
+                ))}
+            </div>
         </main>
     );
-  }
+}
