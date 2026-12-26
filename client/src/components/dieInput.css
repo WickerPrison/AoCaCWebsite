@@ -13,14 +13,9 @@
 
 .die-input{
     display: grid;
-    grid-template-columns: 2.4rem 1fr auto;
     align-items: center;
     gap: .75rem;
     min-height: 2.6rem;
-}
-
-.input-column.plain .die-input{
-    grid-template-columns: 1fr auto;
 }
 
 .input-column.plain .die-picture{
@@ -81,6 +76,21 @@
 .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button{
     appearance: none;
     margin: 0;
+}
+
+/* The number comes first, then its die and name, so it can't be mistaken for part of the next column */
+@media (min-width: 769px){
+    .input-column .die-input{
+        grid-template-columns: auto 2.4rem 1fr;
+    }
+
+    .input-column.plain .die-input{
+        grid-template-columns: auto 1fr;
+    }
+
+    .input-column .die-input > :is(.stepper, button){
+        order: -1;
+    }
 }
 
 @media (max-width: 1000px){
