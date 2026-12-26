@@ -12,7 +12,8 @@ const editableFields = [
     "customName", "customValue", "customMax",
     "skills", "otherSkill",
     "conditionImmunities", "damageImmunities", "customImmunities", "resistWeakArray",
-    "attacks"
+    "attacks",
+    "criticalInjuries", "conditions"
 ];
 
 // Only the editable fields that were sent. The sheet sends just the ones that changed.
@@ -108,4 +109,4 @@ router.delete('/:id', authMiddleware, requireLogin, async (req, res) => {
     }
 });
 
-module.exports = router;
+module.exports = router;

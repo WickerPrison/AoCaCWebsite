@@ -1,8 +1,9 @@
-import {useState} from 'react';
 import Field from './field';
 import LongText from './longText';
 import RowList from './rowList';
 import {criticalInjuries} from '../../../data/criticalInjuries';
+
+const injuryNames = criticalInjuries.map(injury => injury.Name);
 
 // Only the name is kept, because the severity and effects always come from the table
 const blankInjury = {name: ""};
@@ -15,10 +16,30 @@ function getInjury(name){
     return {severity: entry?.Severity || "–", effects: entry?.Effect.trim() ?? "–"};
 }
 
-// What is wrong with the character at the moment
-export default function Conditions(){
-    const [injuries, setInjuries] = useState([{...blankInjury, id: 1}]);
-    const [conditions, setConditions] = useState([{...blankCondition, id: 1}]);
+// Keeps a saved injury in the dropdown even if the table has renamed it since
+function getOptions(name){
+    return !name || injuryNames.includes(name) ? injuryNames : [name, ...injuryNames];
+}
+
+// RowList needs an id on each line, but the character is saved without them, so a line's place in the list is its id.
+// An empty list shows one blank line to fill in.
+function toRows(list, blankRow){
+    return (list.length > 0 ? list : [blankRow]).map((row, id) => ({...row, id}));
+}
+
+// What is wrong with the character at the moment. Everything here is saved.
+export default function Conditions({character, changeCharacter}){
+    // The character has only the names of the injuries, such as ["Crippled"]
+    const injuries = toRows(character.criticalInjuries.map(name => ({name})), blankInjury);
+    const conditions = toRows(character.conditions, blankCondition);
+
+    function setInjuries(rows){
+        changeCharacter({criticalInjuries: rows.map(({name}) => name)});
+    }
+
+    function setConditions(rows){
+        changeCharacter({conditions: rows.map(({duration, description}) => ({duration, description}))});
+    }
 
     return (
         <div className="conditions">
@@ -28,7 +49,7 @@ export default function Conditions(){
                         <Field label="Name">
                             <select value={injury.name} onChange={evt => changeInjury({name: evt.target.value})}>
                                 <option value=""></option>
-                                {criticalInjuries.map(({Name}) => <option key={Name}>{Name}</option>)}
+                                {getOptions(injury.name).map(name => <option key={name}>{name}</option>)}
                             </select>
                         </Field>
                         <Field label="Severity"><output className="injury-severity">{getInjury(injury.name).severity}</output></Field>

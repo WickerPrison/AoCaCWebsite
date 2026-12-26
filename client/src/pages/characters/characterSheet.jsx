@@ -42,6 +42,9 @@ export default function CharacterSheet(){
         const toSave = {...changes};
         // Lines where no class was chosen stay on the page but aren't saved
         if(toSave.classes) toSave.classes = toSave.classes.filter(Boolean);
+        // Blank injury and condition lines stay on the page in the same way
+        if(toSave.criticalInjuries) toSave.criticalInjuries = toSave.criticalInjuries.filter(Boolean);
+        if(toSave.conditions) toSave.conditions = toSave.conditions.filter(({duration, description}) => duration || description);
         // A character always has a name, so a blank one isn't saved
         if(toSave.name?.trim() === "") toSave.name = undefined;
         if(toSave.resistWeakArray) toSave.resistWeakArray = cleanResistances(toSave.resistWeakArray);
@@ -77,7 +80,7 @@ export default function CharacterSheet(){
                         ))}
                     </div>
                     {tab === tabOptions.CHARACTER ? <CharacterTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
-                    {tab === tabOptions.EQUIPMENT ? <EquipmentTab/> : null}
+                    {tab === tabOptions.EQUIPMENT ? <EquipmentTab character={character} changeCharacter={changeCharacter}/> : null}
                     <div className={`save-status ${problem ? "save-problem" : ""}`}>
                         <p role="status">{problem || progress}</p>
                         {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}

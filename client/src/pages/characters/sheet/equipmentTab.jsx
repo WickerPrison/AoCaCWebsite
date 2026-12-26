@@ -6,8 +6,8 @@ import Notes from './notes';
 import Items, {blankItem} from './items';
 import './equipmentTab.css';
 
-// Page 2 of the character sheet. Only the look for now: nothing typed here is saved.
-export default function EquipmentTab(){
+// Page 2 of the character sheet. Only the injuries and conditions are saved so far.
+export default function EquipmentTab({character, changeCharacter}){
     // Kept here because three parts of the page use the items: the list, Worn Items and the total encumbrance
     const [items, setItems] = useState([{...blankItem, id: 1}]);
     // The places that the player added to the items' Location dropdown
@@ -17,7 +17,7 @@ export default function EquipmentTab(){
         <>
             <div className="equipment-top">
                 <WornItems items={items}/>
-                <Conditions/>
+                <Conditions character={character} changeCharacter={changeCharacter}/>
             </div>
             <Totals items={items}/>
             <Items items={items} setItems={setItems} customLocations={customLocations} setCustomLocations={setCustomLocations}/>
