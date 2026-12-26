@@ -4,8 +4,8 @@ export const fundamentalistSpells = [
 		"Tier": "Law",
 		"Stamina": "0",
 		"Polarization": "1",
-		"Positive": "As an Action, make a Difficulty 1 Innate check. If successful, choose a point within Long range and create any sound from that point. This sound can have a volume from a whisper to a shout and can last for rounds equal to uncancelled successes.",
-		"Negative": "As an Action, make a Difficulty 2 Innate check on a creature within Medium range. If successful, sound made by the target is quieted, and all Perception checks made to hear them add 2 Penalty dice for rounds equal to uncancelled success."
+		"Positive": "As an Action, make a Difficulty 1 Innate check. If successful, choose a point within Long range and create any sound from that point. This sound can have a volume from a whisper to a shout and can last for turns equal to uncancelled successes.",
+		"Negative": "As an Action, make a Difficulty 2 Innate check on a creature within Medium range. If successful, sound made by the target is quieted, and all Perception checks made to hear them add 2 Penalty dice for turns equal to uncancelled success."
 	},
 	{
 		"Name": "Temperature Manipulation",
@@ -20,8 +20,8 @@ export const fundamentalistSpells = [
 		"Tier": "Law",
 		"Stamina": "0",
 		"Polarization": "1",
-		"Positive": "As an Action, make a Difficulty 2 Innate check. If successful, you gain the Climber Ability for rounds equal to uncancelled Successes.",
-		"Negative": "Make a Difficulty 2 Innate Magic check. If the check is successful, select a point within Medium range. Whenever a creature attempts to take an Incidental, Maneuver, Action, or Reaction within Extended range of this point, or when they move within Extended range of this point, they must make a Difficulty 3 Coordination check. If they fail this check their attempted Incidental, Maneuver, Action, or Reaction fails and they will either fall prone or drop an item they are holding, at GM's discretion. This effect is easily visible and lasts for rounds equal to uncanceled successes."
+		"Positive": "As an Action, make a Difficulty 2 Innate check. If successful, you gain the Climber Ability for turns equal to uncancelled Successes.",
+		"Negative": "Make a Difficulty 2 Innate Magic check. If the check is successful, select a point within Medium range. Whenever a creature attempts to take an Incidental, Maneuver, Action, or Reaction within Extended range of this point, or when they move within Extended range of this point, they must make a Difficulty 3 Coordination check. If they fail this check their attempted Incidental, Maneuver, Action, or Reaction fails and they will either fall prone or drop an item they are holding, at GM's discretion. This effect is easily visible and lasts for turns equal to uncanceled successes."
 	},
 	{
 		"Name": "Kinetic Energy Manipulation",
@@ -53,6 +53,6 @@ export const fundamentalistSpells = [
 		"Stamina": "4",
 		"Polarization": "3",
 		"Positive": "As an Action, make a Difficulty 2 Innate check. If successful, a number of creatures up to the number of uncancelled Successes within Short range may spend 2 Stamina on their next turn to gain an extra Action.",
-		"Negative": "As an Action, make a Difficulty 3 Innate check. If successful, all enemies within Medium range lose their free Maneuver each turn and cannot take more than one Maneuver each turn for rounds equal to uncancelled Successes. These effects persist even if the enemies move outside of Medium range."
+		"Negative": "As an Action, make a Difficulty 3 Innate check. If successful, all enemies within Medium range lose their free Maneuver each turn and cannot take more than one Maneuver each turn for turns equal to uncancelled Successes. These effects persist even if the enemies move outside of Medium range."
 	}
 ]

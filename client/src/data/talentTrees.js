@@ -29,7 +29,7 @@ export const talentTrees = [
 	},
 	{
 		"Name": "Assassin",
-		"ClassSkills": "Deception, Skullduggery, Stealth, Streetwise",
+		"ClassSkills": "Deception, Skulduggery, Stealth, Streetwise",
 		"Field": "Combat",
 		"FieldSkills": "Athletics, Brawl, Coordination, Discipline, Heavy Weapons, Light Weapons, Ranged, Resilience",
 		"Talents": [
@@ -113,7 +113,7 @@ export const talentTrees = [
 	},
 	{
 		"Name": "Soldier",
-		"ClassSkills": "Athletics, Discipline, Heavy Weapons, Vigilance",
+		"ClassSkills": "Athletics, Discipline, Light Weapons, Vigilance",
 		"Field": "Combat",
 		"FieldSkills": "Athletics, Brawl, Coordination, Discipline, Heavy Weapons, Light Weapons, Ranged, Resilience",
 		"Talents": [
@@ -197,7 +197,7 @@ export const talentTrees = [
 	},
 	{
 		"Name": "Inquisitor",
-		"ClassSkills": "Insight, Light Weapons, Perception, Streetwise",
+		"ClassSkills": "Coercion, Insight, Society, Streetwise",
 		"Field": "Utility",
 		"FieldSkills": "Athletics, Insight, Nature, Light Weapons, Perception, Resilience, Survival, Vigilance",
 		"Talents": [
@@ -309,7 +309,7 @@ export const talentTrees = [
 	},
 	{
 		"Name": "Druid",
-		"ClassSkills": "Animal Handling, Insight, Nature, Innate Magic",
+		"ClassSkills": "Insight, Nature, Innate Magic, Survival",
 		"Field": "Innate Magic",
 		"FieldSkills": "Insight, Nature, Innate Magic, Medicine, Perception, Resilience, Survival, Vigilance",
 		"Talents": [
@@ -449,11 +449,11 @@ export const talentTrees = [
 	},
 	{
 		"Name": "Battlemage",
-		"ClassSkills": "Discipline, Scholarly Magic, Heavy Weapons, Light Weapons",
+		"ClassSkills": "Cool, Discipline, Scholarly Magic, Perception",
 		"Field": "Scholarly Magic",
 		"FieldSkills": "Cool, Discipline, Insight, Arcana, Linguistics, Lore, Society, Scholarly Magic",
 		"Talents": [
-			"Skill Proficiency: Scholarly",
+			"Skill Proficiency: Scholarly Magic",
 			"Grit",
 			"Spellcasting: Initiate",
 			"Grit",
@@ -483,7 +483,7 @@ export const talentTrees = [
 		"Talents": [
 			"Grit",
 			"Spellcasting: Initiate",
-			"Skill Proficiency: Scholarly",
+			"Skill Proficiency: Scholarly Magic",
 			"Grit",
 			"Disease Immunity",
 			"Grit",
@@ -538,7 +538,7 @@ export const talentTrees = [
 		"FieldSkills": "Cool, Discipline, Insight, Arcana, Linguistics, Lore, Society, Scholarly Magic",
 		"Talents": [
 			"Spellcasting: Initiate",
-			"Skill Proficiency: Scholarly",
+			"Skill Proficiency: Scholarly Magic",
 			"Metamagician",
 			"Grit",
 			"Slippery Minded",
@@ -561,7 +561,7 @@ export const talentTrees = [
 	},
 	{
 		"Name": "Charlatan",
-		"ClassSkills": "Charm, Deception, Discipline, Performance",
+		"ClassSkills": "Deception, Discipline, Performance, Society",
 		"Field": "Speech",
 		"FieldSkills": "Charm, Coercion, Cool, Deception, Insight, Linguistics, Society, Negotiation",
 		"Talents": [
@@ -655,25 +655,25 @@ export const talentTrees = [
 			"Wheel and Deal",
 			"Utility Belt",
 			"Smooth Talker",
-			"In the Know",
+			"Wheel and Deal",
 			"Street Vendor",
-			"Nobody's Fool",
+			"Smooth Talker",
 			"Well Rounded",
 			"Greased Palms",
-			"Wheel and Deal",
-			"De-escalation Technique",
 			"Nobody's Fool",
+			"De-escalation Technique",
 			"Dodge",
-			"Smooth Talker",
+			"Travelwise",
+			"Specialist",
 			"Aggressive Negotiations",
 			"Rare Weapon",
 			"Dedication",
-			"Traveling Merchant"
+			"Extraplanar Mercenary"
 		]
 	},
 	{
 		"Name": "Performer",
-		"ClassSkills": "Charm, Cool, Coordination, Performance",
+		"ClassSkills": "Light Weapons, Cool, Coordination, Performance",
 		"Field": "Speech",
 		"FieldSkills": "Charm, Coercion, Cool, Deception, Insight, Linguistics, Society, Negotiation",
 		"Talents": [

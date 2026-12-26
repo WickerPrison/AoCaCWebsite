@@ -41,7 +41,7 @@ export const weaponProperties = [
 	},
 	{
 		"Name": "First Strike",
-		"Description": "When a creature moves within the range of this weapon, you may make an attack against them with this weapon as a Reaction. Upgrade the Difficulty of this attack 3 times. You may not make this attack against a creature that has taken a Defensive Stance this turn."
+		"Description": "When a creature moves within the range of this weapon, you may make an attack against them with this weapon as a Reaction. Upgrade the Difficulty of this attack 3 times. You may not make this attack against a creature that is currently in a Defensive Stance."
 	},
 	{
 		"Name": "Grapple",
@@ -90,5 +90,9 @@ export const weaponProperties = [
 	{
 		"Name": "Vicious X",
 		"Description": "Add 10 to the d100 roll for Critical Injuries inflicted with this weapon per point of Vicious."
+	},
+	{
+		"Name": "Inaccurate X",
+		"Description": "Add X Penalty dice to attacks with this weapon."
 	}
 ]

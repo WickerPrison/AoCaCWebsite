@@ -85,10 +85,14 @@ export const abilities = [
 	},
 	{
 		"Name": "Truesight",
-		"Description": "Treat all light levels as Normal Light. You may see Invisible creatures and automatically see through illusions. You are immune to the Blinded Condition."
+		"Description": "Treat all light levels as Normal Light. You may see Invisible creatures and automatically see through illusions. You ignore the effects of the Blinded Condition."
 	},
 	{
 		"Name": "Improved Special Proficiency",
 		"Description": "Gain the benefits of Special Proficiency. You also gain the specified skill as a Class skill."
+	},
+	{
+		"Name": "Spellblock X",
+		"Description": "When you would be affected by any spell, roll a d10. If the result is equal to or less than X, the spell has no effect on you. If you have gained Spellblock from multiple sources, only the highest value is applied."
 	}
 ]

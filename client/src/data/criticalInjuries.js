@@ -39,14 +39,14 @@ export const criticalInjuries = [
 		"d100max": "30",
 		"Severity": "3",
 		"Name": "Scattered Senses",
-		"Effect": "The target removes all Boost dice from their skill checks for 1 minute (6 rounds in combat)."
+		"Effect": "The target removes all Boost dice from their skill checks for 1 minute."
 	},
 	{
 		"d100min": "31",
 		"d100max": "35",
 		"Severity": "3",
 		"Name": "Compromised",
-		"Effect": "The target loses the benefit of their Melee and Ranged Defense for 1 minute (6 rounds in combat)."
+		"Effect": "The target loses the benefit of their Melee and Ranged Defense for 1 minute."
 	},
 	{
 		"d100min": "36",
@@ -67,21 +67,21 @@ export const criticalInjuries = [
 		"d100max": "50",
 		"Severity": "4",
 		"Name": "Head Ringer",
-		"Effect": "The target increases the Difficulty of all Cunning and Intellect checks by 1 for 1 minute (6 rounds in combat)."
+		"Effect": "The target increases the Difficulty of all Cunning and Intellect checks by 1 for 1 minute."
 	},
 	{
 		"d100min": "51",
 		"d100max": "55",
 		"Severity": "4",
 		"Name": "Fearsome Wound",
-		"Effect": "The target increases the Difficulty of all Agility and Brawn checks by 1 for 1 minute (6 rounds in combat)."
+		"Effect": "The target increases the Difficulty of all Agility and Brawn checks by 1 for 1 minute."
 	},
 	{
 		"d100min": "56",
 		"d100max": "60",
 		"Severity": "4",
 		"Name": "Distracting Wound",
-		"Effect": "The target increases the Difficulty of all Presence and Willpower checks by 1 for 1 minute (6 rounds in combat)."
+		"Effect": "The target increases the Difficulty of all Presence and Willpower checks by 1 for 1 minute."
 	},
 	{
 		"d100min": "61",
@@ -102,7 +102,7 @@ export const criticalInjuries = [
 		"d100max": "75",
 		"Severity": "4",
 		"Name": "Hamstrung",
-		"Effect": "The target loses their Free Maneuver for 1 minute (6 rounds in combat)."
+		"Effect": "The target loses their Free Maneuver for 1 minute."
 	},
 	{
 		"d100min": "76",
@@ -116,7 +116,7 @@ export const criticalInjuries = [
 		"d100max": "85",
 		"Severity": "5",
 		"Name": "Temporarily Lame",
-		"Effect": "The target cannot perform more than one Maneuver during their turn for 1 minute (6 rounds in combat)."
+		"Effect": "The target cannot perform more than one Maneuver during their turn for 1 minute."
 	},
 	{
 		"d100min": "86",
@@ -144,7 +144,7 @@ export const criticalInjuries = [
 		"d100max": "105",
 		"Severity": "5",
 		"Name": "At the Brink",
-		"Effect": "The target suffers 1 Stamina each time they perform an Action or take a Maneuver during the next 1 minute (6 rounds in combat)."
+		"Effect": "The target suffers 1 Stamina each time they perform an Action or take a Maneuver during the next 1 minute."
 	},
 	{
 		"d100min": "106",
@@ -186,14 +186,14 @@ export const criticalInjuries = [
 		"d100max": "140",
 		"Severity": "6",
 		"Name": "Hemorrhaging",
-		"Effect": "The target loses 1 HP and 1 Stamina at the beginning of their turn for the next 5 minutes (30 rounds in combat). This damage bypsses temporary Hit Points."
+		"Effect": "The target loses 1 HP and 1 Stamina at the beginning of their turn for the next 5 minutes. This damage bypsses temporary Hit Points."
 	},
 	{
 		"d100min": "141",
 		"d100max": "150",
 		"Severity": "6",
 		"Name": "The End is Nigh",
-		"Effect": "You will die after the last initiative slot during the next round."
+		"Effect": "You will die at the end of your next turn."
 	},
 	{
 		"d100min": "151",

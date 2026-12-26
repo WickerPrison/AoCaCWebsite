@@ -30,7 +30,7 @@ export const talents = [
 		"Name": "Alert",
 		"XP": "15-20",
 		"Stacks": "1",
-		"Description": "Each round you may take a second Reaction. This Reaction costs 1 Stamina.",
+		"Description": "You may take a second Reaction by spending 1 Stamina.",
 		"XPmin": "15",
 		"XPmax": "20",
 		"tags": []
@@ -111,7 +111,7 @@ export const talents = [
 		"Name": "Assassination",
 		"XP": "25",
 		"Stacks": "1",
-		"Description": "Whenever you deal damage with an attack to a creature that has not yet taken a turn during this combat, gain Vicious +3 to your attack. Once per day, if your target has not taken a turn yet this combat, add damage to your attack equal to your ranks in Stealth.",
+		"Description": "Whenever you deal damage with an attack to a creature that has not yet taken a turn during this combat, gain Vicious +3 on that attack. Once per day, if your target has not taken a turn yet this combat, add damage to your attack equal to your ranks in Stealth.",
 		"XPmin": "25",
 		"XPmax": "",
 		"tags": []
@@ -138,7 +138,7 @@ export const talents = [
 		"Name": "Battle Plan",
 		"XP": "25",
 		"Stacks": "1",
-		"Description": "As an Action, spend two Stamina and all friendly creatures (including yourself) within Long Range Boost all Combat, Engineering, and Magic skill checks 2 times and Upgrade the Ability of all Discipline checks 2 times. This effect lasts for a number of rounds equal to your ranks in Leadership.",
+		"Description": "As an Action, spend two Stamina and all friendly creatures (including yourself) within Long Range Boost all Combat, Engineering, and Magic skill checks 2 times and Upgrade the Ability of all Discipline checks 2 times. This effect lasts for a number of turns equal to your ranks in Leadership.",
 		"XPmin": "25",
 		"XPmax": "",
 		"tags": []
@@ -183,7 +183,7 @@ export const talents = [
 		"Name": "Challenging Shout",
 		"XP": "20",
 		"Stacks": "1",
-		"Description": "As an Action, choose one target within Medium range and make a Coercion check opposed by the target's Discipline. If you succeed, for a number of rounds equal to your ranks in Coercion, the target must Upgrade the Difficulty of all skill checks 2 times that target any creatures other than you or themself. A target of this talent, regardless of whether they were affected or not, cannot be targeted by this talent again until after they take a Long Rest.",
+		"Description": "As an Action, choose one target within Medium range and make a Coercion check opposed by the target's Discipline. If you succeed, for a number of turns equal to your ranks in Coercion, the target Upgrades the Difficulty of all skill checks 2 times that target any creatures other than you or themself. A target of this talent, regardless of whether they were affected or not, cannot be targeted by this talent again until after they take a Long Rest.",
 		"XPmin": "20",
 		"XPmax": "",
 		"tags": []
@@ -251,7 +251,7 @@ export const talents = [
 		"Name": "Coordinated Assault",
 		"XP": "15-20",
 		"Stacks": "3",
-		"Description": "Once per round you may spend a Maneuver to give a number of allies up to your ranks in Leadership and within Short range of you, 1 Boost die on all Combat and Engineering checks they make until the beginning of your next turn. The range of this Maneuver increases by one band per additional rank of this talent.",
+		"Description": "Once per turn, you may spend a Maneuver to give a number of allies up to your ranks in Leadership and within Short range of you, 1 Boost die on all Combat and Engineering checks they make until the beginning of your next turn. The range of this Maneuver increases by one band per additional rank of this talent.",
 		"XPmin": "15",
 		"XPmax": "20",
 		"tags": []
@@ -296,7 +296,7 @@ export const talents = [
 		"Name": "De-escalation Technique",
 		"XP": "20",
 		"Stacks": "1",
-		"Description": "On your first turn of combat, as a Maneuver, you may make a Negotiation check against one target within Medium range opposed by their Discipline. If you succeed, inflict the Staggered Condition on the target for one round, and inflict the Disoriented 1 Condition on all allies of the target within Short range of the target. You cannot use this talent against targets you cannot communicate with.",
+		"Description": "On your first turn of combat, as a Maneuver, you may make a Negotiation check against one target within Medium range opposed by their Discipline. If you succeed, inflict the Staggered Condition on the target, and inflict the Disoriented 1 Condition on all allies of the target within Short range of the target. You cannot use this talent against targets you cannot communicate with.",
 		"XPmin": "20",
 		"XPmax": "",
 		"tags": []
@@ -305,7 +305,7 @@ export const talents = [
 		"Name": "Deadeye",
 		"XP": "20",
 		"Stacks": "1",
-		"Description": "When you score a Critical Hit on a target, roll on the Crit Table twice and choose one of the results to inflict",
+		"Description": "When you score a Critical Hit on a target, roll on the Crit Table twice and choose one of the results to inflict.",
 		"XPmin": "20",
 		"XPmax": "",
 		"tags": []
@@ -323,7 +323,7 @@ export const talents = [
 		"Name": "Death's Friend",
 		"XP": "20",
 		"Stacks": "1",
-		"Description": "Whenever you take damage that would reduce your Hit Points to less than 1, you remain at 1 Hit Point and take 2 levels of Exhaustion instead.",
+		"Description": "Whenever you take damage that would reduce your Hit Points to less than 1, you may remain at 1 Hit Point and take 2 levels of Exhaustion instead.",
 		"XPmin": "20",
 		"XPmax": "",
 		"tags": []
@@ -332,7 +332,7 @@ export const talents = [
 		"Name": "Deceptive Strike",
 		"XP": "20",
 		"Stacks": "1",
-		"Description": "As a Maneuver, you may spend 1 Stamina to make a Deception check opposed by the Insight check of an enemy within Short range. If you succeed, upgrade your next Brawl or Light Weapons check within 1 round against this target 3 times.",
+		"Description": "As a Maneuver, you may spend 1 Stamina to make a Deception check opposed by the Insight check of an enemy within Short range. If you succeed, upgrade the Ability of your next Brawl or Light Weapons check made against this target before the end of your next turn 3 times.",
 		"XPmin": "20",
 		"XPmax": "",
 		"tags": []
@@ -359,7 +359,7 @@ export const talents = [
 		"Name": "Deft Defense",
 		"XP": "10-15",
 		"Stacks": "3",
-		"Description": "Once per round, as a Maneuver, spend Stamina up to ranks in this talent to increase the Difficulty of incoming attacks a number of times equal to the Stamina spent, until the beginning of your next turn.",
+		"Description": "Once per turn, as a Maneuver, spend Stamina up to ranks in this talent to increase the Difficulty of incoming attacks a number of times equal to the Stamina spent, until the beginning of your next turn.",
 		"XPmin": "10",
 		"XPmax": "15",
 		"tags": []
@@ -395,7 +395,7 @@ export const talents = [
 		"Name": "Distraction",
 		"XP": "25",
 		"Stacks": "1",
-		"Description": "As an Action, choose a number of targets up to your ranks in Performance that are within Short range; make a Performance check opposed individually by the Discipline of each target. For each target that fails, they add two Penalty dice on Perception and Vigilance checks until the end of your next turn. Each round, for up to a minute, you may use a Maneuver to continue this effect for an additional turn affecting the same targets that failed as long as they are within Long range and can see or hear you. A target of this talent, regardless of whether they were affected or not, cannot be targeted by this talent again until after they take a Long Rest.",
+		"Description": "As an Action, choose a number of targets up to your ranks in Performance that are within Short range; make a Performance check opposed individually by the Discipline of each target. For each target that fails, they add two Penalty dice on Perception and Vigilance checks until the end of your next turn. Each turn, for up to a minute, you may use a Maneuver to continue this effect for an additional turn affecting the same targets that failed as long as they are within Long range and can see or hear you. A target of this talent, regardless of whether they were affected or not, cannot be targeted by this talent again until after they take a Long Rest.",
 		"XPmin": "25",
 		"XPmax": "",
 		"tags": []
@@ -481,7 +481,7 @@ export const talents = [
 		"Name": "Executioner",
 		"XP": "25",
 		"Stacks": "1",
-		"Description": "When attacking an enemy that is Blinded, Paralyzed, Prone, or Staggered, you gain 2 automatic Successes and Vicious +2.",
+		"Description": "When attacking an enemy that is Paralyzed, Prone, or Staggered, or suffering the effects of the Blinded condition, you gain 2 automatic Successes and Vicious +2.",
 		"XPmin": "25",
 		"XPmax": "",
 		"tags": []
@@ -581,7 +581,7 @@ export const talents = [
 		"Name": "Field Commander",
 		"XP": "20",
 		"Stacks": "1",
-		"Description": "As an Action during combat, choose any number of creatures within Medium range of you, including yourself; make a Leadership check with Difficulty equal to the number of chosen creatures. If you succeed, each chosen creature may perform 1 Maneuver as a Reaction.",
+		"Description": "As an Action during combat, choose any number of creatures within Medium range of you, including yourself; make a Leadership check with Difficulty equal to the number of chosen creatures. If you succeed, each chosen creature may immediately perform 1 Maneuver as a Reaction.",
 		"XPmin": "20",
 		"XPmax": "",
 		"tags": []
@@ -820,7 +820,7 @@ export const talents = [
 		"Name": "Imbue Element",
 		"XP": "20",
 		"Stacks": "1",
-		"Description": "When you make a successful Brawl, Heavy Weapons, or Light Weapons attack, you may spend 2 Advantage to add 1 damage of any Elemental Damage type to the attack. This talent may be used multiple times on the same attack. You do not need a free hand to use this talent.",
+		"Description": "Whenever you make a successful Brawl, Heavy Weapons, or Light Weapons attack, you may spend 2 Advantage to add 1 damage of any Elemental Damage type to the attack. This talent may be used multiple times on the same attack. You do not need a free hand to use this talent.",
 		"XPmin": "20",
 		"XPmax": "",
 		"tags": []
@@ -856,7 +856,7 @@ export const talents = [
 		"Name": "Indomitable Rage",
 		"XP": "25",
 		"Stacks": "1",
-		"Description": "Once per day as an Incidental, enter a rage that lasts for 5 rounds. For the duration, ignore all negative effects of the Exhausted Condition and gain +1 Damage Reduction and +1 damage on all Brawl, Heavy Weapons, and Light Weapons attacks. At the beginning of each of your subsequent turns, if you have been attacked or made a Brawl, Heavy Weapons, or Light Weapons attack since the beginning of your last turn, add 1 damage to your first attack this round. This additional damage stacks for consecutive rounds, but resets to +1 if the conditions are not met.",
+		"Description": "Once per day as an Incidental, enter a rage that lasts for 5 turns. For the duration, ignore all negative effects of the Exhausted Condition and gain +1 Damage Reduction and +1 damage on all Brawl, Heavy Weapons, and Light Weapons attacks. At the beginning of each of your subsequent turns, if you have been attacked or made a Brawl, Heavy Weapons, or Light Weapons attack since the beginning of your last turn, add 1 damage to your first attack made before the start of your next turn. This additional damage stacks for consecutive turns, but resets to +1 if the conditions are not met.",
 		"XPmin": "25",
 		"XPmax": "",
 		"tags": []
@@ -897,7 +897,7 @@ export const talents = [
 		"Name": "Inspiring Rhetoric (Supreme)",
 		"XP": "20",
 		"Stacks": "1",
-		"Description": "For rounds equal to your ranks in Leadership, all creatures that regained Stamina from Inspiring Rhetoric or Inspiring Rhetoric (Improved) spend 1 fewer Stamina, to a minimum of 1, whenever they voluntarily spend Stamina.",
+		"Description": "For turns equal to your ranks in Leadership, all creatures that regained Stamina from Inspiring Rhetoric or Inspiring Rhetoric (Improved) spend 1 fewer Stamina, to a minimum of 1, whenever they voluntarily spend Stamina.",
 		"XPmin": "20",
 		"XPmax": "",
 		"tags": [
@@ -1245,7 +1245,7 @@ export const talents = [
 		"Name": "On the Hunt",
 		"XP": "25",
 		"Stacks": "1",
-		"Description": "Once per day as an Incidental, choose a target within Long range. For 8 rounds, you and your Pet increase your Movement Points by 5, and add 2 Boost dice to Combat checks against this target. Additionally, whenever you inflict a Critical Injury on this target, after rolling on the Critical Injury table you may replace the result with Crippled. You may change your target to another creature within Long range as an Incidental.",
+		"Description": "Once per day as an Incidental, choose a target within Long range. For 8 turns, you and your Pet increase your Movement Points by 5, and add 2 Boost dice to Combat checks against this target. Additionally, whenever you inflict a Critical Injury on this target, after rolling on the Critical Injury table you may replace the result with Crippled. You may change your target to another creature within Long range as an Incidental.",
 		"XPmin": "25",
 		"XPmax": "",
 		"tags": []
@@ -1354,7 +1354,7 @@ export const talents = [
 		"Name": "Quick Draw",
 		"XP": "5-10",
 		"Stacks": "3",
-		"Description": "Once per round, draw or stow a weapon or item as an Incidental instead of a Maneuver, or for free instead of as an Incidental.",
+		"Description": "Once per turn, draw or stow a weapon or item as an Incidental instead of a Maneuver, or for free instead of as an Incidental.",
 		"XPmin": "5",
 		"XPmax": "10",
 		"tags": []
@@ -1718,7 +1718,7 @@ export const talents = [
 		"Name": "Spirit Transformation",
 		"XP": "25",
 		"Stacks": "1",
-		"Description": "Using an Action and a Maneuver in the same turn, you may spend 4 Stamina to transform into an animal from the Spirit Transformation Table. You remain in this form until you enter the Unconscious State, you spend a Maneuver to end the transformation, you transform into a different animal, or 8 hours have elapsed since transforming. While transformed, you cannot use weapons or armor or equipment, cast spells, or ride Mounts. You cannot speak with others (such as attempting Charm, Deception, Leadership or Negotiation checks nor talk about party decisions in game) unless they pass a Difficulty 4 Animal Handling check to understand you. They Upgrade the Ability of their check a number of times equal to your ranks in Performance. You may speak with other animals of your same species.",
+		"Description": "As an Action, you may spend 4 Stamina to transform into an animal from the Spirit Transformation Table. You remain in this form until you enter the Unconscious State, you spend a Maneuver to end the transformation, you transform into a different animal, or 8 hours have elapsed since transforming. While transformed, you cannot use weapons or armor or equipment, cast spells, or ride Mounts. You cannot speak with others (such as attempting Charm, Deception, Leadership or Negotiation checks nor talk about party decisions in game) unless they pass a Difficulty 4 Animal Handling check to understand you. They Upgrade the Ability of their check a number of times equal to your ranks in Performance. You may speak with other animals of your same species.",
 		"XPmin": "25",
 		"XPmax": "",
 		"tags": [
@@ -2052,5 +2052,56 @@ export const talents = [
 		"XPmin": "15",
 		"XPmax": "",
 		"tags": []
+	},
+	{
+		"Name": "Lightfoot",
+		"XP": "5",
+		"Stacks": "1",
+		"Description": "Once per round for free you may stand up from Prone or pick up an item from the ground within Engaged range.",
+		"XPmin": "5",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Travelwise",
+		"XP": "20",
+		"Stacks": "1",
+		"Description": "Gain Special Proficiency in a number of skills equal to 1 plus your ranks in Streetwise. Whenever you gain a rank in Streetwise, you gain Special Proficiency in another skill.",
+		"XPmin": "20",
+		"XPmax": "",
+		"tags": [
+			{
+				"type": "Abilities",
+				"name": "Special Proficiency"
+			}
+		]
+	},
+	{
+		"Name": "Specialist",
+		"XP": "20",
+		"Stacks": "1",
+		"Description": "Whenever you gain a 5th rank in a skill, you also gain a 6th rank in that skill if you have Special Proficiency. This applies retroactively.",
+		"XPmin": "20",
+		"XPmax": "",
+		"tags": [
+			{
+				"type": "Abilities",
+				"name": "Special Proficiency"
+			}
+		]
+	},
+	{
+		"Name": "Extraplanar Mercenary",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "As an Action, spend 3 Stamina to summon an Extraplanar Mercenary to an unoccupied space you can see within 10 cm of you. If you are summoning a new Extraplanar Mercenary, you must spend 10 minutes and pass a Difficulty 3 Negotiation check to have it become your mercenary. If your previous mercenary was killed, after a successful negotiation to get a new mercenary you must spend 500 gold per the number of times a mercenary has been killed in your employ. The mercenary fills 2 permanent follower slots. After it has been summoned, you may spend an Incidental during combat to immediately give your mercenary a turn. The mercenary follows the commands of its summoner, and is controlled by the player, but ridiculous, demeaning, or self-destructive commands could cause it ignore orders, or even to turn on the merchant, at DM discretion. The mercenary remains until you have not been in combat for at least 10 minutes. You may also dismiss it as an Incidental while it is summoned. Any weapons, armor, or items given to the mercenary disappear with it when the summoning ends, and reappear with it the next time it is summoned. It heals all damage after you take a long rest. If the mercenary dies, all weapons, armor, or other items given to it will remain where it died.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": [
+			{
+				"type": "Talents",
+				"name": "Extraplanar Mercenary"
+			}
+		]
 	}
 ]

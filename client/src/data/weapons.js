@@ -159,7 +159,7 @@ export const weapons = {
 			"Material": "Wood",
 			"Price": "2",
 			"Rarity": "1",
-			"Properties": "Disorient 1, Nimble.",
+			"Properties": "Disorient 1, Nimble",
 			"Attribute": "Brawn",
 			"Finesse": false,
 			"Accurate": ""
@@ -339,6 +339,38 @@ export const weapons = {
 			"Attribute": "Brawn",
 			"Finesse": false,
 			"Accurate": ""
+		},
+		{
+			"Name": "Mace",
+			"Skill": "Light Weapons",
+			"Damage": "2",
+			"Range": "Engaged",
+			"Critical": "5",
+			"Parts": "Head, Grip",
+			"Encumbrance": "2",
+			"Material": "Metal",
+			"Price": "26",
+			"Rarity": "2",
+			"Properties": "Disorient 1, Nimble",
+			"Attribute": "Brawn",
+			"Finesse": false,
+			"Accurate": ""
+		},
+		{
+			"Name": "Whip",
+			"Skill": "Light Weapons",
+			"Damage": "0",
+			"Range": "Extended",
+			"Critical": "5",
+			"Parts": "Grip",
+			"Encumbrance": "1",
+			"Material": "Hide",
+			"Price": "20",
+			"Rarity": "4",
+			"Properties": "Disarm, Finesse, First Strike",
+			"Attribute": "Brawn",
+			"Finesse": true,
+			"Accurate": ""
 		}
 	],
 	"heavy": [
@@ -433,7 +465,7 @@ export const weapons = {
 			"Material": "Wood",
 			"Price": "43",
 			"Rarity": "4",
-			"Properties": "Cumbersome 4, Inaccurate 2, Mounted, Pierce 1, Special (when Mounted, this weapon is used in only 1 hand, and loses its Cumbersome and Inaccurate properties. If your mount has moved at least 10 cm in a straight line towards the enemy during your turn, you may declare a Mounted Charge attack, adding your Mount's Brawn to your damage. This attack reduces the condition of the lance by 1 stage.)",
+			"Properties": "Cumbersome 4, Inaccurate 2, Mounted, Pierce 1, Special (when Mounted, this weapon is used in only 1 hand, and loses its Cumbersome and Inaccurate properties. If your mount has moved at least 10 cm in a straight line towards the enemy during your turn, you may declare a Mounted Charge attack, adding your Mount's Brawn to your damage. This attack reduces the Quality of the lance by 1 stage.)",
 			"Attribute": "Brawn",
 			"Finesse": false,
 			"Accurate": ""

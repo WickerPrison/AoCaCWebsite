@@ -8,7 +8,7 @@ export const equipment = {
 			"Encumbrance": "2",
 			"Price": "24",
 			"Rarity": "2",
-			"Description": "Increases wearer's carrying capacity by 4. Counts as Encumbrance 0 when worn. Restricting 1"
+			"Description": "Increases wearer's carrying capacity by 6. Counts as Encumbrance 0 when worn. Restricting 1"
 		},
 		{
 			"Category": "General",
@@ -28,7 +28,7 @@ export const equipment = {
 			"Encumbrance": "0",
 			"Price": "50",
 			"Rarity": "5",
-			"Description": "Can call your Mount to you from Extreme Range."
+			"Description": "Can call your Mount to you from Extreme range."
 		},
 		{
 			"Category": "General",
@@ -58,7 +58,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "5",
 			"Rarity": "3",
-			"Description": "Can be thrown to Extended Range, and extends to Engaged Range from target location. Requires a Difficulty 3 Perception check to see them. The area covered by the caltrops becomes difficult terrain and any creature that moves through the area takes 1 damage ignoring soak per Maneuver spent moving through the area. Retrieving the caltrops requires three Maneuvers."
+			"Description": "Can be thrown to Extended range, and extends to Engaged range from target location. Requires a Difficulty 3 Perception check to see them. The area covered by the caltrops becomes difficult terrain and any creature that moves through the area takes 1 damage ignoring soak per Maneuver spent moving through the area. Retrieving the caltrops requires three Maneuvers."
 		},
 		{
 			"Category": "General",
@@ -78,7 +78,7 @@ export const equipment = {
 			"Encumbrance": "0",
 			"Price": "4",
 			"Rarity": "1",
-			"Description": "Increase the Light Level by 1 (to a maximum of Low Light) within Extended Range. Lasts 2 hour(s)."
+			"Description": "Increase the Light Level by 1 (to a maximum of Low Light) within Extended range. Lasts 2 hour(s)."
 		},
 		{
 			"Category": "General",
@@ -138,7 +138,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "60",
 			"Rarity": "4",
-			"Description": "Add 1 Boost die to Charm, Deception, Leadership, and Negotiation checks when worn. Counts as Encumbrance 0 when worn. This effect does not apply if wearing armor."
+			"Description": "Add 1 Boost die to Charm, Deception, Leadership, and Negotiation checks when worn. Counts as Encumbrance 0 when worn. This effect does not apply if wearing armor. Takes up the Torso slot."
 		},
 		{
 			"Category": "General",
@@ -148,7 +148,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "300",
 			"Rarity": "7",
-			"Description": "Add 3 Boost dice to Charm, Deception, Leadership, and Negotiation checks when worn. Counts as Encumbrance 0 when worn. This effect does not apply if wearing armor."
+			"Description": "Add 3 Boost dice to Charm, Deception, Leadership, and Negotiation checks when worn. Counts as Encumbrance 0 when worn. This effect does not apply if wearing armor. Takes up the Torso slot."
 		},
 		{
 			"Category": "General",
@@ -158,7 +158,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "30",
 			"Rarity": "4",
-			"Description": "Upgrade Performance checks 2 times. Counts as Encumbrance 0 when worn. This effect does not apply if wearing armor."
+			"Description": "Upgrade Performance checks 2 times. Counts as Encumbrance 0 when worn. This effect does not apply if wearing armor. Takes up the Torso slot."
 		},
 		{
 			"Category": "General",
@@ -168,17 +168,17 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "100",
 			"Rarity": "4",
-			"Description": "Upgrade Stealth checks 2 times. Counts as Encumbrance 0 when worn. This effect does not apply if wearing armor."
+			"Description": "Upgrade Stealth checks 2 times. Counts as Encumbrance 0 when worn. This effect does not apply if wearing armor. Takes up the Torso slot."
 		},
 		{
 			"Category": "General",
-			"Name": "Cold Weather Gear",
+			"Name": "Clothes (Insulated)",
 			"Material": "Cloth/Hide",
 			"BaseItem": "",
 			"Encumbrance": "4",
 			"Price": "50",
 			"Rarity": "3",
-			"Description": "Negates the effects of the Extreme Cold Natural Effect. Grants 1 Damage Reduction and counts as Encumbrance 2 when worn. Counts as clothing; it cannot be worn with armor; you treat normal temperatures as Extreme Heat when worn."
+			"Description": "Negates the effects of the Extreme Cold Natural Effect. Grants 1 Damage Reduction and counts as Encumbrance 2 when worn. Takes up the Head, Neck, Torso, Hands, and Feet slots. Treat normal temperatures as Extreme Heat when worn."
 		},
 		{
 			"Category": "General",
@@ -222,13 +222,13 @@ export const equipment = {
 		},
 		{
 			"Category": "General",
-			"Name": "Fabrication Tools",
+			"Name": "Crafting Tools",
 			"Material": "Metal",
 			"BaseItem": "",
 			"Encumbrance": "3",
 			"Price": "48",
 			"Rarity": "5",
-			"Description": "Is required to make Fabrication checks to make items. Cannot be used to craft Metal items unless at a forge."
+			"Description": "Is required to make Crafting checks to make items. Cannot be used to craft Metal items unless at a forge."
 		},
 		{
 			"Category": "General",
@@ -268,7 +268,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "45",
 			"Rarity": "4",
-			"Description": "Can be attached to a length of rope and thrown to any point within Short Range. Make a Difficulty 3 Athletics check to get the grappling hook to hold in place on an object at that point."
+			"Description": "Can be attached to a length of rope and thrown to any point within Short range. Make a Difficulty 3 Athletics check to get the grappling hook to hold in place on an object at that point."
 		},
 		{
 			"Category": "General",
@@ -318,7 +318,7 @@ export const equipment = {
 			"Encumbrance": "2",
 			"Price": "60",
 			"Rarity": "2",
-			"Description": "Increase the Light Level to Normal Light within Short Range or to Low Light within Medium Range. You may spend a Maneuver to shutter the lantern, removing all light effects. Lasts 4 hours per Oil Flask."
+			"Description": "Increase the Light Level to Normal Light within Short range or to Low Light within Medium range. You may spend a Maneuver to shutter the lantern, removing all light effects. Lasts 4 hours per Oil Flask."
 		},
 		{
 			"Category": "General",
@@ -338,7 +338,7 @@ export const equipment = {
 			"Encumbrance": "0",
 			"Price": "18",
 			"Rarity": "4",
-			"Description": "As an Action, you may make a Difficulty 2 Skulduggery check to pick the lock. If you fail with 3 Disadvantage or 1 Calamity the lock is broken and cannot be picked or opened. If you succeed with 3 Disadvantage or 1 Calamity the lock is opened but is also broken. You may spend 1 Conquest to prevent the lock from breaking."
+			"Description": "As an Action, you may make a Skulduggery check of Difficulty 2, Upgraded 2 times to pick the lock. If you fail with 3 Disadvantage or 1 Calamity the lock is broken and cannot be picked or opened. If you succeed with 3 Disadvantage or 1 Calamity the lock is opened but is also broken. You may spend 1 Conquest to prevent the lock from breaking."
 		},
 		{
 			"Category": "General",
@@ -358,7 +358,7 @@ export const equipment = {
 			"Encumbrance": "0",
 			"Price": "100",
 			"Rarity": "5",
-			"Description": "Upgrade your Perception checks 2 times when examining something within Engaged Range. Does not stack with itself."
+			"Description": "Upgrade your Perception checks 2 times when examining something within Engaged range. Does not stack with itself."
 		},
 		{
 			"Category": "General",
@@ -428,7 +428,7 @@ export const equipment = {
 			"Encumbrance": "2",
 			"Price": "27",
 			"Rarity": "3",
-			"Description": "Make an Athletics or Coordination check against one Silhouette 2 or smaller creature within Extended Range, opposed by the target's Coordination. If you succeed, the target is grappled by the net. They may end this grapple by passing a Difficulty 4 Athletics or Coordination check as an Action, or by reducing the net to 0 Hit Points. The net has 10 Hit Points, 0 Damage Reduction, and no Defense."
+			"Description": "Make an Athletics or Coordination check against one Silhouette 2 or smaller creature within Extended range, opposed by the target's Coordination. If you succeed, the target is grappled by the net. They may end this grapple by passing a Difficulty 4 Athletics or Coordination check as an Action, or by reducing the net to 0 Hit Points. The net has 10 Hit Points, 0 Damage Reduction, and no Defense."
 		},
 		{
 			"Category": "General",
@@ -458,7 +458,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "30",
 			"Rarity": "3",
-			"Description": "Characters can climb up or down if they pass a Difficulty 1 Athletics check. Can be cut at any point along its length if dealt 10 damage. Can hold up to 20 Encumbrance in tension."
+			"Description": "Characters can attempt to climb up or down by making a Difficulty 1 Athletics check. If they pass, they can move up or down by Climbing. If they fail this check and roll 3 net Disadvantage or a Calamity, they fall off the rope. If they fail this check but do not fall, they do not move up or down the rope. Can be cut at any point along its length if dealt 10 damage. Can hold up to 20 Encumbrance in tension."
 		},
 		{
 			"Category": "General",
@@ -468,7 +468,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "10",
 			"Rarity": "2",
-			"Description": "Characters can climb up or down if they pass a Difficulty 3 Athletics check. Can be cut at any point along its length if dealt 15 damage. Can hold up to 30 Encumbrance in tension."
+			"Description": "Characters can attempt to climb up or down by making a Difficulty 3 Athletics check. If they pass, they can move up or down by Climbing. If they fail this check and roll 3 net Disadvantage or a Calamity, they fall off the rope. If they fail this check but do not fall, they do not move up or down the rope. Can be cut at any point along its length if dealt 15 damage. Can hold up to 30 Encumbrance in tension."
 		},
 		{
 			"Category": "General",
@@ -498,7 +498,7 @@ export const equipment = {
 			"Encumbrance": "3",
 			"Price": "15",
 			"Rarity": "1",
-			"Description": "Can dig a hole large enough to provide Partial Cover within 10 mins, and to provide Extensive cover within 30 minutes.."
+			"Description": "Can dig a hole large enough to provide Partial Cover within 10 mins, and to provide Extensive cover within 30 minutes."
 		},
 		{
 			"Category": "General",
@@ -508,7 +508,7 @@ export const equipment = {
 			"Encumbrance": "0",
 			"Price": "49",
 			"Rarity": "4",
-			"Description": "Loud whistle sound that can be heard to Ballistic Range."
+			"Description": "Loud whistle sound that can be heard to Ballistic range."
 		},
 		{
 			"Category": "General",
@@ -538,7 +538,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "120",
 			"Rarity": "6",
-			"Description": "Upgrade your Perception checks 2 times when examining something at Long Range or longer."
+			"Description": "Upgrade your Perception checks 2 times when examining something at Long range or longer."
 		},
 		{
 			"Category": "General",
@@ -588,7 +588,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "6",
 			"Rarity": "2",
-			"Description": "Increase the Light Level to Normal Light within Extended Range or to Low Light within Short Range. Lasts 2 hours."
+			"Description": "Increase the Light Level to Normal Light within Extended range or to Low Light within Short range. Lasts 2 hours."
 		},
 		{
 			"Category": "General",
@@ -712,7 +712,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "20",
 			"Rarity": "2",
-			"Description": "Can be consumed as a Maneuver. For the next 6 turns (1 minute), add 2 automatic Successes to all Resilience checks to overcome the effects of the Poisoned Condition or any specific poison."
+			"Description": "Can be consumed as a Maneuver. For the next minute, add 2 automatic Successes to all Resilience checks to overcome the effects of the Poisoned Condition or any specific poison."
 		},
 		{
 			"Category": "Medicinal",
@@ -722,7 +722,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "50",
 			"Rarity": "5",
-			"Description": "Can be consumed as a Maneuver. For the next 6 turns (1 minute), add 5 automatic Successes to all Resilience checks to overcome the effects of the Poisoned Condition or any specific poison."
+			"Description": "Can be consumed as a Maneuver. For the next minute, add 5 automatic Successes to all Resilience checks to overcome the effects of the Poisoned Condition or any specific poison."
 		},
 		{
 			"Category": "Medicinal",
@@ -752,7 +752,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "15",
 			"Rarity": "3",
-			"Description": "Can be consumed as a Maneuver. Heals 5 Hit Points the first time one is consumed, with subsequent potions healing 1 Hit Point less per potion consumed, resetting after a Long Rest."
+			"Description": "Can be consumed as a Maneuver. Heals 5 Hit Points the first time one is consumed. Increase your Healing Resistance by 1."
 		},
 		{
 			"Category": "Medicinal",
@@ -761,8 +761,8 @@ export const equipment = {
 			"BaseItem": "",
 			"Encumbrance": "1",
 			"Price": "60",
-			"Rarity": "5",
-			"Description": "Can be consumed as a Maneuver. Gain the effects as if you had consumed 5 Minor Potions of Healing sequentially."
+			"Rarity": "4",
+			"Description": "Can be consumed as a Maneuver. Heals 8 Hit Points the first time one is consumed. Increase your Healing Resistance by 1."
 		},
 		{
 			"Category": "Medicinal",
@@ -783,6 +783,16 @@ export const equipment = {
 			"Price": "100",
 			"Rarity": "6",
 			"Description": "Can be consumed as a Maneuver. Gain 5 temporary Hit Points. These Hit Points are refreshed at the beginning of each of your turns for 1 minute. These temporary Hit Points expire after 1 minute if unused."
+		},
+		{
+			"Category": "Medicinal",
+			"Name": "Extreme Potion of Healing",
+			"Material": "Raw Ingredients",
+			"BaseItem": "",
+			"Encumbrance": "1",
+			"Price": "150",
+			"Rarity": "5",
+			"Description": "Can be consumed as a Maneuver. Heals 12 Hit Points the first time one is consumed. Increase your Healing Resistance by 1."
 		}
 	],
 	"potion": [
@@ -792,7 +802,7 @@ export const equipment = {
 			"Material": "Raw Ingredients",
 			"BaseItem": "",
 			"Encumbrance": "1",
-			"Price": "90",
+			"Price": "100",
 			"Rarity": "6",
 			"Description": "Increase an attribute by 1 (to a maximum of 7) for 1 hour. Multiple uses of this potion do not stack."
 		},
@@ -829,11 +839,11 @@ export const equipment = {
 		{
 			"Category": "Potion",
 			"Name": "Potion of Supreme ____ Resistance",
-			"Material": "Magical Essence",
+			"Material": "Raw Ingredients",
 			"BaseItem": "",
 			"Encumbrance": "1",
 			"Price": "1000",
-			"Rarity": "7",
+			"Rarity": "6",
 			"Description": "Choose an Elemental or Extraplanar damage type when purchased. Gain Resist 6 to the chosen damage type for 1 hour."
 		},
 		{
@@ -859,7 +869,7 @@ export const equipment = {
 		{
 			"Category": "Potion",
 			"Name": "Potion of Supreme Spellblock",
-			"Material": "Magical Essence",
+			"Material": "Raw Ingredients",
 			"BaseItem": "",
 			"Encumbrance": "1",
 			"Price": "2000",
@@ -948,7 +958,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "275",
 			"Rarity": "5",
-			"Description": "Can hold up to 10 Encumbrance worth of items, none of which can be greater than 2 Encumbrance individually. Retrieving an item from this bag requires a Maneuver."
+			"Description": "Can hold up to 10 Encumbrance worth of items, none of which can be greater than 2 Encumbrance individually. Retrieving an item from this bag requires a Maneuver. The Bag of Holding's Encumbrance does not change based on its contents."
 		},
 		{
 			"Category": "Wondrous",
@@ -958,7 +968,7 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "70",
 			"Rarity": "3",
-			"Description": "Once per day you may reach into this bag and retrieve one item from the following list: Chalk, Candle, Caltrops, 10 cm of General Rope, Small Shovel, Hat. This item functions normally but has an obviously illusory appearance and disappears after 1 hour."
+			"Description": "Once per day you may reach into this bag and retrieve one item from the following list: Chalk, Candle, Caltrops, 20 ft (10 cm) of General Rope, Small Shovel, Hat. This item functions normally but has an obviously illusory appearance and disappears after 1 hour."
 		},
 		{
 			"Category": "Wondrous",
@@ -968,11 +978,11 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "3500",
 			"Rarity": "7",
-			"Description": "Each time you take a Long Rest, this flask refills itself with whatever liquid was most recently stored in it."
+			"Description": "Each time you take a long rest, this flask refills itself with whatever liquid was most recently stored in it."
 		},
 		{
 			"Category": "Wondrous",
-			"Name": "Cooling Rod",
+			"Name": "Rod of Chill",
 			"Material": "Magical Essence",
 			"BaseItem": "Torch",
 			"Encumbrance": "1",
@@ -998,7 +1008,7 @@ export const equipment = {
 			"Encumbrance": "0",
 			"Price": "50",
 			"Rarity": "3",
-			"Description": "As a Maneuver you may draw a card from the deck. An illusion of a random animal appears within Extended Range of you, roll on the Polymorph Table to determine what animal. The illusion behaves as that animal normally would. The illusion disappears after 1 hour, or if another card is drawn. Creatures may make a Difficulty 3 Perception check to recognize that the animal is an illusion."
+			"Description": "As a Maneuver you may draw a card from the deck. An illusion of a random animal appears within Extended range of you, roll on the Polymorph Table to determine what animal. The illusion behaves as that animal normally would. The illusion disappears after 1 hour, or if another card is drawn. Creatures may make a Difficulty 3 Perception check to recognize that the animal is an illusion."
 		},
 		{
 			"Category": "Wondrous",
@@ -1014,21 +1024,21 @@ export const equipment = {
 			"Category": "Wondrous",
 			"Name": "Dust of Dryness",
 			"Material": "Magical Essence",
-			"BaseItem": "Basic Crafting Goods",
+			"BaseItem": "Generic Goods",
 			"Encumbrance": "1",
 			"Price": "50",
 			"Rarity": "3",
-			"Description": "Sprinkle dust on water and up to 10 Encumbrance of water is absorbed, producing a bead. Smash bead to release water. Can be used up to 5 times."
+			"Description": "Sprinkle dust on water and up to 10 Encumbrance of water is absorbed, producing a bead. Smash bead to release water. Comes in a pouch with 5 uses."
 		},
 		{
 			"Category": "Wondrous",
 			"Name": "Elemental Gem",
 			"Material": "Magical Essence",
-			"BaseItem": "Advanced Crafting Goods",
+			"BaseItem": "Precious Metals",
 			"Encumbrance": "1",
 			"Price": "400",
 			"Rarity": "6",
-			"Description": "Break the gem to summon a Storm Elemental, Flame Elemental, Ice Elemental, or Earth Elemental as a Temporary Follower. After 1 hour the elemental disappears."
+			"Description": "As an Action, break the gem to summon a Storm Elemental, Flame Elemental, Ice Elemental, or Earth Elemental as a Temporary Follower. After 1 hour the elemental disappears."
 		},
 		{
 			"Category": "Wondrous",
@@ -1038,17 +1048,17 @@ export const equipment = {
 			"Encumbrance": "1",
 			"Price": "150",
 			"Rarity": "4",
-			"Description": "As an Action, make a cloud of smoke that extends to Extended Range of the bottle. Every character in the cloud has the Blinded condition, Perception checks made against those in or on the other side of the cloud count as being Blinded, and all attacks made into, within, through, or out of this smoke count the attacker as being Blinded. This smoke effect lasts until the bottle is stopped as a Maneuver."
+			"Description": "As an Action, make a cloud of smoke that extends to Extended range of the bottle. Every character in the cloud has the Blinded Condition, Perception checks made against those in or on the other side of the cloud count as being Blinded, and all attacks made into, within, through, or out of this smoke count the attacker as being Blinded. This smoke effect lasts until the bottle is stopped as a Maneuver."
 		},
 		{
 			"Category": "Wondrous",
 			"Name": "Greater Sending Stone",
 			"Material": "Magical Essence",
 			"BaseItem": "Rocks",
-			"Encumbrance": "0",
+			"Encumbrance": "1",
 			"Price": "1200",
 			"Rarity": "6",
-			"Description": "You may spend 10 minutes pairing this Sending Stone to another Sending Stone within Extended Range. If the Sending Stone is paired to at least 1 other Sending Stone you may activate it as an Incidental and speak into the Stone and your voice will be emitted from all paired Sending Stones within 100 miles as if you were speaking from that point."
+			"Description": "You may spend 10 minutes pairing this Sending Stone to another Sending Stone within Extended range. If the Sending Stone is paired to at least 1 other Sending Stone you may activate it as an Incidental and speak into the Stone and your voice will be emitted from all paired Sending Stones within 100 miles as if you were speaking from that point."
 		},
 		{
 			"Category": "Wondrous",
@@ -1058,7 +1068,7 @@ export const equipment = {
 			"Encumbrance": "0",
 			"Price": "75",
 			"Rarity": "4",
-			"Description": "You may spend 10 minutes pairing this Sending Stone to another Sending Stone within Extended Range. If the Sending Stone is paired to at least 1 other Sending Stone you may activate it as an Incidental and speak into the Stone and your voice will be emitted from all paired Sending Stones within Ballistic Range as if you were speaking from that point."
+			"Description": "You may spend 10 minutes pairing this Sending Stone to another Sending Stone within Extended range. If the Sending Stone is paired to at least 1 other Sending Stone you may activate it as an Incidental and speak into the Stone and your voice will be emitted from all paired Sending Stones within Ballistic range as if you were speaking from that point."
 		},
 		{
 			"Category": "Wondrous",
@@ -1082,13 +1092,23 @@ export const equipment = {
 		},
 		{
 			"Category": "Wondrous",
-			"Name": "Warming Rod",
+			"Name": "Rod of Warmth",
 			"Material": "Magical Essence",
 			"BaseItem": "Torch",
 			"Encumbrance": "1",
 			"Price": "45",
 			"Rarity": "3",
 			"Description": "A short rod that protects its bearer from Extreme Cold when held in at least one hand."
+		},
+		{
+			"Category": "Wondrous",
+			"Name": "Book of Unlimited Knowledge",
+			"Material": "Magical Essence",
+			"BaseItem": "Book",
+			"Encumbrance": "1",
+			"Price": "300",
+			"Rarity": "5",
+			"Description": "If you declare a specific area of knowledge, then spend 10 minutes reading this book, gain 2 automatic Successes on the next Knowledge check you make in the next hour relating to the topic you declared."
 		}
 	]
 }

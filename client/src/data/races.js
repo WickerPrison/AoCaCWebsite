@@ -18,7 +18,7 @@ export const races = [
 		"Intellect": "1",
 		"Presence": "2",
 		"Willpower": "1",
-		"Abilities": "HP +1, Stamina +1. Maximum Movement Points +5. Player weight = 9+Brawn, and carrying capacity is 9 + Brawn. Character armor must be purchased as if it were Barding for a horse. Increase the Difficulty by 1 for all Stealth checks and Athletics checks to climb or swim.",
+		"Abilities": "HP +1, Stamina +1. Maximum Movement Points +5. Player weight = 9+Brawn, and carrying capacity is 12 + Brawn. Character armor must be purchased as if it were Barding for a horse. Increase the Difficulty by 1 for all Stealth checks and Athletics checks to climb or swim.",
 		"tags": []
 	},
 	{

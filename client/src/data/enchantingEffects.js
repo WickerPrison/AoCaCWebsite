@@ -15,13 +15,13 @@ export const enchantingEffects = [
 		"Name": "Damage",
 		"Rarity": "5-8",
 		"Slots": "Hands, Head, Neck",
-		"Description": "When activated, choose any non-Physical, non-Silver damage type. Once per day you may cast the Damage spell effect with up to 6 nodes using a fixed dice pool. This dice pool uses 7 Proficiency dice for a rarity 8 item, 6 for a rarity 7, 5 for rarity 6, and 4 for rarity 5. You choose the targets and range of this spell normally, assembling the dice pool for the check as detailed in How to Cast a Scholarly Spell."
+		"Description": "When activated, choose any non-Physical, non-Silver damage type. Once per day you may cast the Damage spell of a desired magnitude (up to 6 times for 12 damage) using a fixed dice pool. This dice pool uses 7 Proficiency dice for a rarity 8 item, 6 for a rarity 7, 5 for rarity 6, and 4 for rarity 5. You choose the targets and range of this spell normally, assembling the dice pool for the check as detailed in How to Cast a Scholarly Spell."
 	},
 	{
 		"Name": "Resistance",
 		"Rarity": "6",
 		"Slots": "Hands, Head, Neck, Torso",
-		"Description": "Upon creation, choose any of the 6 non-Physical, non-Silver damage types. Gain Resist: 3 to that element, and the ability to reroll any check made to resist or overcome the condition associated with the chosen element: Blinded (Radiant), Burning (Fire), Frightened (Necrotic), Poisoned (Poison). The duration of the Disoriented and Sickened conditions are reduced by 1 round if you choose Lightning resistance. The duration of the Staggered condition is reduced by 1 round if you choose Cold. Multiple items of the same resistance type do not stack."
+		"Description": "Upon creation, choose any of the 6 non-Physical, non-Silver damage types. Gain Resist: 3 to that element, and the ability to reroll any check made to resist or overcome the Condition associated with the chosen element: Blinded (Radiant), Burning (Fire), Frightened (Necrotic), Poisoned (Poison), Sickened and reduce the value of Disoriented by 2 (Lightning), Staggered (Cold). Multiple items of the same resistance type do not stack."
 	},
 	{
 		"Name": "Caves",
@@ -33,7 +33,7 @@ export const enchantingEffects = [
 		"Name": "Distance",
 		"Rarity": "5",
 		"Slots": "Weapons",
-		"Description": "The maximum range band of the weapon is increased by one. This enchantment may only be added to ranged weapons."
+		"Description": "The maximum range increment of the weapon is increased by one. This enchantment may only be added to ranged weapons."
 	},
 	{
 		"Name": "Elvenkind",
@@ -57,7 +57,7 @@ export const enchantingEffects = [
 		"Name": "Flames",
 		"Rarity": "6",
 		"Slots": "Hands",
-		"Description": "Once per day you may deal 12 Fire damage to a creature within Engaged Range. Damage Reduction and Resistances still apply."
+		"Description": "Once per day you can make an attack using the ring with the following profile: Damage: 12, Range: Engaged, Crit: NA, Damage type: Fire. The attack hits automatically. Damage Reduction still applies."
 	},
 	{
 		"Name": "Forges",
@@ -69,19 +69,19 @@ export const enchantingEffects = [
 		"Name": "Frost Nova",
 		"Rarity": "6",
 		"Slots": "Hands",
-		"Description": "Once per day you may deal 6 Cold damage to all creatures within Extended Range. Damage Reduction and Resistances still apply."
+		"Description": "Once per day you can make an attack using the ring with the following profile: Damage: 6, Range: Extended, Crit: NA, Damage type: Cold. The attack automatically hits all creatures in range except the user, unless a creature is in full cover. Damage Reduction still applies."
 	},
 	{
 		"Name": "Guided Flight",
 		"Rarity": "5",
 		"Slots": "Hands, Neck",
-		"Description": "Once per day you can activate this ring to assist with a Ranged attack. The attack ignores all weather and lighting penalties (except Darkness), as well as those for Exhaustion, riding untrained on a mount, shooting at a Prone target, wearing heavy armor, having the Blinded, Deafened, Disoriented, or Frightened conditions, and a target being in cover (except full cover)."
+		"Description": "Once per day you can activate this ring to assist with a Ranged attack. The attack ignores all weather and lighting penalties (except Darkness), as well as those for Exhaustion, riding untrained on a mount, shooting at a Prone target, wearing heavy armor, having the Blinded, Deafened, Disoriented, or Frightened Conditions, and a target being in cover (except full cover)."
 	},
 	{
 		"Name": "Healing",
 		"Rarity": "5-8",
 		"Slots": "Hands, Neck",
-		"Description": "Once per day as a Maneuver, you may heal yourself or a creature within Short Range as if they had used a healing potion. This counts as having consumed a healing potion for purposes of diminishing returns. For each Rarity above 5, increase the number of times it may be used by one."
+		"Description": "Once per day as a Maneuver, a target creature within Short range of you regains 5 Hit Points and increases their Healing Resistance by 1. For each Rarity above 5, increase the Hit Points restored by 3."
 	},
 	{
 		"Name": "Hills",
@@ -105,7 +105,7 @@ export const enchantingEffects = [
 		"Name": "Lightning",
 		"Rarity": "6",
 		"Slots": "Hands",
-		"Description": "Once per day you may deal 8 Lightning damage to a creature within Medium Range. Damage Reduction and Resistances still apply."
+		"Description": "Once per day you can make an attack using the ring with the following profile: Damage: 8, Range: Medium, Crit: NA, Damage type: Lightning. The attack hits automatically unless the target is in full cover. Damage Reduction still applies."
 	},
 	{
 		"Name": "Missile Snaring",
@@ -117,19 +117,19 @@ export const enchantingEffects = [
 		"Name": "Poisons",
 		"Rarity": "5",
 		"Slots": "Hands",
-		"Description": "Once per day as an Action you can create a poison gas cloud at a point within Short Range of you that you can see. The gas cloud covers everything within Engaged Range of the chosen point with a green haze. Any creature that starts their turn in the cloud, or enters the cloud at any time, must make a Difficulty 4 Resilience save or gain the Poisoned condition. This cloud persists for 3 rounds."
+		"Description": "Once per day as an Action you can create a poison gas cloud at a point within Short range of you that you can see. The gas cloud covers everything within Engaged range of the chosen point with a green haze. Any creature that starts their turn in the cloud, or enters the cloud at any time, must make a Difficulty 4 Resilience save or gain the Poisoned Condition. This cloud persists for 3 rounds."
 	},
 	{
 		"Name": "Striding",
 		"Rarity": "5",
 		"Slots": "Feet",
-		"Description": "Ignore the movement penalties for Difficult Terrain and the Burdened condition. Jump 3x normal."
+		"Description": "Ignore the movement penalties for Difficult Terrain and the Burdened Condition. Jump 3x normal."
 	},
 	{
 		"Name": "the Manta Ray",
 		"Rarity": "5",
 		"Slots": "Head, Neck, Torso",
-		"Description": "You gain the Aquatic ability."
+		"Description": "You gain the Aquatic feature."
 	},
 	{
 		"Name": "the Winterlands",
@@ -147,13 +147,13 @@ export const enchantingEffects = [
 		"Name": "Arcane Infusion",
 		"Rarity": "5-8",
 		"Slots": "Weapons",
-		"Description": "On creation, choose one non-Physical, non-Silver damage type. This weapon now does 1 additional damage of that type. For each Rarity above 5 increase the damage by 1."
+		"Description": "On creation, choose one non-Physical, non-Silver damage type. This weapon now does an additional damage of that type. For each Rarity above 5 increase the damage by 1."
 	},
 	{
 		"Name": "Magic Resistance",
 		"Rarity": "5-8",
 		"Slots": "Torso",
-		"Description": "As a Reaction, when targeted by a spell, upgrade the difficulty of that spell once. For each rarity above 5, upgrade the Difficulty an additional time."
+		"Description": "As a Reaction, when targeted by a spell, upgrade the Difficulty of that spell once. For each rarity above 5, upgrade the Difficulty an additional time."
 	},
 	{
 		"Name": "The Elements",
@@ -171,7 +171,7 @@ export const enchantingEffects = [
 		"Name": "The Warmage",
 		"Rarity": "6",
 		"Slots": "Torso",
-		"Description": "Ignore the Penalty dice on Magic Skills checks imposed by Medium and Heavy Armors."
+		"Description": "Ignore the penalty for Magic checks imposed by medium and heavy armors."
 	},
 	{
 		"Name": "Chronomancy",
@@ -183,7 +183,7 @@ export const enchantingEffects = [
 		"Name": "Temporal Manipulation",
 		"Rarity": "8",
 		"Slots": "Hands",
-		"Description": "Once per day as an Incidental, choose a creature within Extreme Range. The next time they would take a turn, their turn is skipped. Any creatures that share an initiative slot with the target also have their turn skipped."
+		"Description": "Once per day as an Incidental, choose a creature within Extreme range. The next time they would take a turn, their turn is skipped. Any creatures that share an initiative slot with the target also have their turn skipped."
 	},
 	{
 		"Name": "Health",
@@ -201,7 +201,7 @@ export const enchantingEffects = [
 		"Name": "Life Drain",
 		"Rarity": "5-8",
 		"Slots": "Weapons",
-		"Description": "Whenever you damage a creature with a successful attack, gain 1 Hit Point. For each Rarity above 5, gain 1 additional Hit Point."
+		"Description": "Whenever you damage an enemy through a successful weapon attack, gain 1 Hit Point. For each Rarity above 5, gain 1 additional Hit Point."
 	},
 	{
 		"Name": "the Necromancer",
@@ -213,13 +213,13 @@ export const enchantingEffects = [
 		"Name": "Returning",
 		"Rarity": "5",
 		"Slots": "Weapons, Other",
-		"Description": "As a Maneuver, the enchanted item teleports from its current location to one of your free hands if it is within Medium Range."
+		"Description": "As a Maneuver, the enchanted item teleports from its current location to one of your free hands if it is within Medium range."
 	},
 	{
 		"Name": "Thorns",
 		"Rarity": "5-7",
 		"Slots": "Torso",
-		"Description": "Whenever you are hit by a melee attack from within Engaged Range, the attacker takes 1 damage, ignoring Damage Reduction. For each Rarity above 5 increase the damage by 1."
+		"Description": "Whenever you are hit by a melee attack from within Engaged range, the attacker takes 1 damage, ignoring Damage Reduction. For each Rarity above 5 increase the damage by 1."
 	},
 	{
 		"Name": "Spellblock",
@@ -231,19 +231,19 @@ export const enchantingEffects = [
 		"Name": "Darkvision",
 		"Rarity": "4",
 		"Slots": "Hands, Head, Neck",
-		"Description": "You gain the Darkvision Ability."
+		"Description": "You gain the Darkvision ability."
 	},
 	{
 		"Name": "Protection",
 		"Rarity": "4-8",
 		"Slots": "Hands, Neck, Torso",
-		"Description": "Once per day as an Incidental, gain 2 Temporary Hit Points. For each rarity above 4, gain an additional 2 Temporary Hit Points. These Temporary Hit Points last for 1 hour."
+		"Description": "Once per day as an Incidental, gain 2 Temporary Hit Points. For each rarity above 4, gain an additional 2 Temporary Hit Points."
 	},
 	{
 		"Name": "Luck",
 		"Rarity": "6",
 		"Slots": "Hands, Neck",
-		"Description": "Once per day, reroll any 1 check of a creature within Short Range of you (including yourself)."
+		"Description": "Once per day, reroll any 1 check of a creature within Short range of you (including yourself)."
 	},
 	{
 		"Name": "Spellstoring",
@@ -256,5 +256,23 @@ export const enchantingEffects = [
 		"Rarity": "6",
 		"Slots": "Hands, Neck",
 		"Description": "Upon creation, choose a creature type. Whenever another creature attempts to detect your creature type, such as with the Detect Creatures spell or the Sociologist talent, they always detect you as only the chosen creature type."
+	},
+	{
+		"Name": "Vermin Supremacy",
+		"Rarity": "10",
+		"Slots": "Feet, Head",
+		"Description": "Once per day you can summon a Rat follower as a Maneuver. This Rat takes up one follower slot. The Rat lasts until killed or dispelled as an Incidental."
+	},
+	{
+		"Name": "Repairing",
+		"Rarity": "5",
+		"Slots": "Feet, Hands, Head, Neck, Torso, Weapons, Other",
+		"Description": "At the start of each day, the quality of this item increases by 1 level, to a maximum of Good."
+	},
+	{
+		"Name": "Speed",
+		"Rarity": "4-6",
+		"Slots": "Feet",
+		"Description": "Increase your Maximum Movement Points by 2. For each Rarity above 4, gain an additional 2 Maximum Movement Points."
 	}
 ]

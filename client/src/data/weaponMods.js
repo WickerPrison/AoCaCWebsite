@@ -2,17 +2,17 @@ export const weaponMods = {
 	"regular": [
 		{
 			"Name": "",
-			"Parts": "Blade Boss Dart Frame Grip Head Point",
+			"Parts": "Blade Dart Frame Grip Head Point",
 			"Description": "Accurate +1"
 		},
 		{
 			"Name": "",
-			"Parts": "Blade Boss Dart Grip Head Point",
+			"Parts": "Blade Dart Grip Head Point",
 			"Description": "Generate 1 automatic Advantage on successful attacks"
 		},
 		{
 			"Name": "",
-			"Parts": "Blade Boss",
+			"Parts": "Blade",
 			"Description": "Vicious +1"
 		},
 		{
@@ -23,7 +23,7 @@ export const weaponMods = {
 		{
 			"Name": "",
 			"Parts": "Frame",
-			"Description": "Do not Increase the Difficulty 1 time of Combat Skills checks as a result of the Prone state."
+			"Description": "Remove penalty for attacking while prone"
 		},
 		{
 			"Name": "",
@@ -44,13 +44,28 @@ export const weaponMods = {
 			"Name": "",
 			"Parts": "Point",
 			"Description": "Pierce +1"
+		},
+		{
+			"Name": "",
+			"Parts": "Boss",
+			"Description": "Damage +1"
+		},
+		{
+			"Name": "",
+			"Parts": "Boss",
+			"Description": "Durable +1"
+		},
+		{
+			"Name": "",
+			"Parts": "Boss",
+			"Description": "Improved Defensive Stance (increase defense by 1|1 when you take a Defensive Stance)"
 		}
 	],
 	"masterwork": [
 		{
 			"Name": "Serrated Edge",
 			"Parts": "Blade or Point",
-			"Description": "Spend 2 Advantage when you damage a creature with a successful attack to inflict the Bleeding condition"
+			"Description": "Bleed (spend 2 Advantage to inflict Bleeding Condition)"
 		},
 		{
 			"Name": "Disorienting",
@@ -60,7 +75,7 @@ export const weaponMods = {
 		{
 			"Name": "Brutal",
 			"Parts": "Any",
-			"Description": "Vicious + 2"
+			"Description": "Vicious +2"
 		},
 		{
 			"Name": "Armor Piercing",
@@ -70,27 +85,27 @@ export const weaponMods = {
 		{
 			"Name": "Precise",
 			"Parts": "Any",
-			"Description": "Critical Rating -1 (to a minimum of 1)"
+			"Description": "Critical Rating -1 (to a minimum of 2)"
 		},
 		{
 			"Name": "Powerful",
 			"Parts": "Any",
-			"Description": "Base Damage +1"
+			"Description": "Damage +1"
 		},
 		{
-			"Name": "Nimble",
+			"Name": "Agile",
 			"Parts": "Any",
 			"Description": "Accurate +2"
 		},
 		{
-			"Name": "Well Balanced",
+			"Name": "Well-Balanced",
 			"Parts": "Any",
 			"Description": "Ignore up to 3 Penalty dice on your attacks regardless of source"
 		},
 		{
 			"Name": "Light Weight",
 			"Parts": "Any",
-			"Description": "Reduce Cumbersome and Encumbrance by 1"
+			"Description": "Reduce Cumbersome and Encumbrance both by 1"
 		},
 		{
 			"Name": "Silvered",

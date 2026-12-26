@@ -80,7 +80,7 @@ export const innateSpells = [
 		"Name": "Elemental Discharge",
 		"Tier": "Natural",
 		"Classes": "Channeler",
-		"Description": "As a Reaction, when hit by an attack from within Engaged range, make a Difficulty 0 Innate check. If successful, deal damage equal to uncancelled Successes of an Elemental Damage type of your choosing to the attacker.",
+		"Description": "As a Reaction, when hit by an attack from within Engaged range, you may spend 1 Stamina and make a Difficulty 0 Innate check. If you succeed, deal damage equal to uncancelled Successes of an Elemental Damage type of your choosing to the attacker.",
 		"Stamina": "1"
 	},
 	{
@@ -101,7 +101,7 @@ export const innateSpells = [
 		"Name": "Elemental Shroud",
 		"Tier": "Developed",
 		"Classes": "Channeler",
-		"Description": "As an Action, make a Difficulty 1 Innate check and choose an elemental damage type. For turns equal to uncancelled Successes, gain 1 Melee and 1 Ranged defense, and Resist 2 to the chosen elemental damage type. At the end of each of your turns, deal 3 damage of the chosen damage type to all creatures within Engaged range.",
+		"Description": "As an Action, make a Difficulty 1 Innate check and choose an elemental damage type. For turns equal to uncancelled Successes, gain 1 Melee and 1 Ranged defense, and Resist 2 to the chosen elemental damage type. At the end of each of your turns, deal 3 damage of the chosen damage type to all creatures other than yourself within Engaged range.",
 		"Stamina": "2"
 	},
 	{
@@ -129,7 +129,7 @@ export const innateSpells = [
 		"Name": "Enrage",
 		"Tier": "Developed",
 		"Classes": "Sage",
-		"Description": "As a Maneuver, make a Difficulty 0 Innate check. If successful, conjure a weapon of an elemental type of your choosing that lasts for turns equal to uncancelled successes. This weapon works exactly like a normal weapon of that type, but does elemental damage of the chosen type instead of physical damage.",
+		"Description": "As an Action, make a Difficulty 1 Innate check on a creature within Medium range. If the target is unwilling the check is opposed their Discipline. If you succeed, the target makes one weapon attack, using a weapon of your choosing, against a random creature within range. The target adds a number of Boost dice to their attack roll equal to half the number of uncancelled success rounded down.",
 		"Stamina": "2"
 	},
 	{
@@ -143,7 +143,7 @@ export const innateSpells = [
 		"Name": "Grasping Vines",
 		"Tier": "Developed",
 		"Classes": "Druid",
-		"Description": "As an Action, choose a point within Medium range. Make an Innate check as a grapple check against every creature within Engaged range of the point. Each creature that fails the grapple check is grappled by a vine. Creatures may attempt to end the grapple by making a grapple check on their turn, opposed by your Innate check. A creature may be freed from the grapple if the vine holding them takes 10 damage.",
+		"Description": "As an Action, choose a point within Medium range. Make an Innate check as a grapple check against every creature within Engaged range of the point. Each creature that fails the grapple check is grappled by a vine. Creatures may attempt to end the grapple by making a grapple check as an Action on their turn, opposed by your Innate check. A creature may be freed from the grapple if the vine holding them takes 10 damage.",
 		"Stamina": "2"
 	},
 	{
@@ -171,7 +171,7 @@ export const innateSpells = [
 		"Name": "Restoration",
 		"Tier": "Developed",
 		"Classes": "Sage",
-		"Description": "As an Action, make a Difficulty 3 Innate check on a creature within Medium range. If successful, the target regains Hit Points equal to 2 + the number of uncancelled Successses.",
+		"Description": "As an Action, make a Difficulty 2 Innate check on a creature within Medium range. If successful, the target regains Hit Points equal to 2 + the number of uncancelled Successses.",
 		"Stamina": "2"
 	},
 	{
@@ -192,7 +192,7 @@ export const innateSpells = [
 		"Name": "Elemental Nova",
 		"Tier": "Mastered",
 		"Classes": "Channeler",
-		"Description": "As an Action, make a Difficulty 2 Innate check and choose an Elemental Damage type. If successful, deal 8 damage of the chosen elemental damage type, plus 1 for each uncancelled success to all other creatures within Short range of yourself. All affected creatures also gain the following Conditions, depending on the damage type chosen. Fire: Burning Condition, Lighting: Blinded and Deafened Conditions, Cold: Sickened Condition and they lose thier free Maneuver for thier next 2 turns, Poison: Disoriented 3 and Poisoned Conditions.",
+		"Description": "As an Action, make a Difficulty 2 Innate check and choose an Elemental Damage type. If successful, deal 8 damage of the chosen elemental damage type, plus 1 for each uncancelled success to all other creatures within Short range of yourself. All affected creatures also gain the following Conditions, depending on the damage type chosen. Fire: Burning Condition, Lighting: Blinded and Deafened Conditions, Cold: Sickened Condition and they lose their free Maneuver for their next 2 turns, Poison: Disoriented 3 and Poisoned Conditions.",
 		"Stamina": "4"
 	},
 	{

@@ -63,7 +63,7 @@ export const spellEffects = {
 			"Upgrades": "2",
 			"Penalty": "0",
 			"SpecialModifier": "",
-			"Modifier": "Upgrade check 2 times",
+			"Modifier": "Upgrade Ability 2 times",
 			"Description": "Until the end of your next turn, upgrade the Difficulty of all skill checks by 2. This spell effect has no effect out of combat."
 		},
 		{
@@ -93,13 +93,13 @@ export const spellEffects = {
 		{
 			"Name": "Aid",
 			"Tier": "Initiate",
-			"Duration": "1 round",
+			"Duration": "1 turn",
 			"Difficulty": "1",
 			"Upgrades": "0",
 			"Penalty": "0",
 			"SpecialModifier": "",
-			"Modifier": "Increase Difficulty 1 time",
-			"Description": "The target may Upgrade the Ability of one check 2 times before the end of this effect's duration. Additional nodes of this effect increase the duration of this effect by 1 turn each."
+			"Modifier": "Increase Difficulty by 1",
+			"Description": "The target may Upgrade the Ability of one check 2 times before the end of this effect's duration. For each additional node of this spell, increase the duration by 1 turn."
 		},
 		{
 			"Name": "Animate Object",
@@ -132,7 +132,7 @@ export const spellEffects = {
 			"Penalty": "0",
 			"SpecialModifier": "",
 			"Modifier": "Increase Difficulty by 1",
-			"Description": "Upon acquiring, choose a non-Physical, non-Silver damage type to gain access to. When casting a spell with this mode, do 2 damage of the chosen type per spell point used. This damage ignores Defense, but does not ignore Damage Reduction or resistances."
+			"Description": "Choose a non-Physical, non-Silver damage type. Deal 2 damage of a type chosen this way. You may choose this spell effect more than once, choosing a different damage type each time."
 		},
 		{
 			"Name": "Darkvision",
@@ -153,7 +153,7 @@ export const spellEffects = {
 			"Upgrades": "0",
 			"Penalty": "0",
 			"SpecialModifier": "",
-			"Modifier": "Increase Difficulty of check by 2",
+			"Modifier": "Increase Difficulty by 2",
 			"Description": "You are able to see a slight magical aura around all magical items and spell-affected areas within Short range. While this spell is active, add 2 Boost dice to Arcana checks made to identify magical properties."
 		},
 		{
@@ -170,7 +170,7 @@ export const spellEffects = {
 		{
 			"Name": "Haste",
 			"Tier": "Initiate",
-			"Duration": "3 rounds",
+			"Duration": "3 turns",
 			"Difficulty": "1",
 			"Upgrades": "0",
 			"Penalty": "0",
@@ -182,23 +182,23 @@ export const spellEffects = {
 			"Name": "Heal",
 			"Tier": "Initiate",
 			"Duration": "Instantaneous",
-			"Difficulty": "2",
+			"Difficulty": "1",
 			"Upgrades": "1",
 			"Penalty": "0",
 			"SpecialModifier": "",
-			"Modifier": "Increase Difficulty by 2, upgrade Difficulty 1 time",
-			"Description": "Heal 2 Hit Points."
+			"Modifier": "Increase Difficulty by 1, Upgrade Difficulty 1 time",
+			"Description": "The target regains 2 Hit Points. A spell that causes the target to regain at least one Hit Point and includes at least 1 node of this effect increases the target's Healing Resistance by 1."
 		},
 		{
 			"Name": "Hinder",
 			"Tier": "Initiate",
-			"Duration": "1 round",
+			"Duration": "1 turn",
 			"Difficulty": "0",
 			"Upgrades": "1",
 			"Penalty": "0",
 			"SpecialModifier": "",
 			"Modifier": "Upgrade Difficulty 1 time",
-			"Description": "The target upgrades the Difficulty of all checks 1 time, until the end of their next turn."
+			"Description": "The target Upgrades the Difficulty of all checks 1 time, until the end of their next turn."
 		},
 		{
 			"Name": "Send Message",
@@ -255,7 +255,7 @@ export const spellEffects = {
 			"Penalty": "0",
 			"SpecialModifier": "",
 			"Modifier": "Increase Difficulty by 1, upgrade Difficulty of check 2 times",
-			"Description": "Target corpse of a humanoid (playable race, except Construct) is reanimated as your choice of Skeleton or Zombie. Each Skeleton or Zombie is a Temporary Follower, and takes up 1 follower slot. The Animated Corpse is immediately hostile to you if you pass the spell check and roll 1 or more Calamity, but you may spend 1 Conquest to negate this effect."
+			"Description": "Target corpse of a humanoid (playable race, except Construct) is reanimated as your choice of Skeleton or Zombie. Each Skeleton or Zombie is a Temporary Follower, and takes up 1 follower slot. The Animated Corpse is immediately hostile to you if you pass the spell check and roll 1 or more Calamity, but you may spend 1 Conquest to negate this effect. At the end of this spell's duration, a corpse animated by this spell crumbles to dust."
 		},
 		{
 			"Name": "Arcane Shield",
@@ -315,7 +315,7 @@ export const spellEffects = {
 		{
 			"Name": "Heat / Cool Object",
 			"Tier": "Adept",
-			"Duration": "5 rounds",
+			"Duration": "5 turns",
 			"Difficulty": "1",
 			"Upgrades": "1",
 			"Penalty": "0",
@@ -324,20 +324,9 @@ export const spellEffects = {
 			"Description": "This spell must target a piece of equipment made of metal. The creature wearing or holding it takes 1 damage (ignoring Damage Reduction) at the beginning of each of their turns (Fire if item is heated, Cold if item is cooled) they choose to hold or wear it. Add 1 Penalty die to all checks made that involve the item. Any given item an only be affected by one node of this spell effect at any time."
 		},
 		{
-			"Name": "Inflict Condition",
-			"Tier": "Adept",
-			"Duration": "Various",
-			"Difficulty": "0",
-			"Upgrades": "2",
-			"Penalty": "0",
-			"SpecialModifier": "",
-			"Modifier": "Upgrade Difficulty 2 times",
-			"Description": "When you cast this spell, choose one of the following Conditions: Bleeding, Burning, Poisoned, or Sickened. Target must make a Difficulty 3 Resilience check. If they fail, they gain the Condition. "
-		},
-		{
 			"Name": "Influence Emotions",
 			"Tier": "Adept",
-			"Duration": "2 rounds",
+			"Duration": "2 turns",
 			"Difficulty": "0",
 			"Upgrades": "1",
 			"Penalty": "0",
@@ -409,7 +398,7 @@ export const spellEffects = {
 			"Penalty": "0",
 			"SpecialModifier": "",
 			"Modifier": "Upgrade Difficulty 3 times",
-			"Description": "For each node, choose one of the following Conditions: Bleeding, Blinded, Burning, Charmed, Deafened, Disoriented, Frightened, Poisoned, or Sickened. This Condition is removed from all targets."
+			"Description": "For each node, choose one of the following Conditions: Bleeding, Blinded, Burning, Charmed, Deafened, Disoriented, Doomed, Frightened, Frostbitten, Poisoned, Shocked, Sickened, Silverblight, or Soul Burn. This Condition is removed from all targets."
 		},
 		{
 			"Name": "Silent Steps",
@@ -442,7 +431,7 @@ export const spellEffects = {
 			"Penalty": "0",
 			"SpecialModifier": "",
 			"Modifier": "Increase Difficulty by 1",
-			"Description": "As long as you aren't wearing armor, you gain 1 temporary Damage Reduction, plus one for each node of this effect in your spell. Each time you are successfully hit, reduce this Damage Reduction by 1, regardless of the damage done. If another spell including Stoneskin is cast on the same target while this effect is active, the new casting replaces the current one if the target is willing."
+			"Description": "Target gains 1 temporary Damage Reduction, plus one for each node of this effect in your spell. Each time the target is successfully hit, reduce this Damage Reduction by 1, regardless of the damage done. If another spell including Stoneskin is cast on the same target while this effect is active, the new casting replaces the current one if the target is willing. This spell effect does not work while the target is wearing armor."
 		},
 		{
 			"Name": "Sunder Object",
@@ -570,12 +559,12 @@ export const spellEffects = {
 		{
 			"Name": "Gaseous Form",
 			"Tier": "Magister",
-			"Duration": "2 rounds",
+			"Duration": "2 turns",
 			"Difficulty": "1",
 			"Upgrades": "2",
 			"Penalty": "0",
 			"SpecialModifier": "",
-			"Modifier": "Increase Difficulty by 1, upgrade Difficulty 2 times",
+			"Modifier": "Increase Difficulty by 1, Upgrade Difficulty 2 times",
 			"Description": "You can squeeze through very small places (under doors, through prison bars, down chimneys, etc.), though not through solid walls. Take half damage (round up) from all sources, calculated after Damage Reduction and Resistances. You can still interract with things normally. Reduce target's Movement Point Max by 10 (to a minimum 1). For each additional node of this spell, increase the duration by 1 turn."
 		},
 		{
@@ -590,9 +579,20 @@ export const spellEffects = {
 			"Description": "Take on a ghostly appearance, counting as being in Extensive Cover. Additionally, roll a d100 every time you make a skill check, a skill check is made against you (including attacks), or you would take damage from falling or Conditions; there is a 30% chance, plus 10% for each additional node of this spell effect, that the skill check fails or that you don't take damage. Either caster or target can end this effect as an Incidental."
 		},
 		{
+			"Name": "Inflict Condition",
+			"Tier": "Magister",
+			"Duration": "Various",
+			"Difficulty": "0",
+			"Upgrades": "2",
+			"Penalty": "0",
+			"SpecialModifier": "",
+			"Modifier": "Upgrade Difficulty 2 times",
+			"Description": "For each node of this effect, the target gains one of the following conditions: Bleeding 2, Sickened, or Charmed, or for two nodes, the target gains one of the following conditions: Blinded or Deafened."
+		},
+		{
 			"Name": "Paralyzing Fear",
 			"Tier": "Magister",
-			"Duration": "3 rounds",
+			"Duration": "3 turns",
 			"Difficulty": "2",
 			"Upgrades": "2",
 			"Penalty": "0",
@@ -603,7 +603,7 @@ export const spellEffects = {
 		{
 			"Name": "Slow",
 			"Tier": "Magister",
-			"Duration": "3 rounds",
+			"Duration": "3 turns",
 			"Difficulty": "1",
 			"Upgrades": "1",
 			"Penalty": "0",
@@ -644,12 +644,12 @@ export const spellEffects = {
 			"Penalty": "0",
 			"SpecialModifier": "",
 			"Modifier": "Upgrade Difficulty 2 times",
-			"Description": "After 1 hour of uninterupted concentration, summon followers from the undead followers list. The total follower points of these followers cannot exceed the number of corpses targeted. If the spell is successful the corpses are consumed."
+			"Description": "After 1 hour of uninterupted concentration, summon followers from the undead followers list. The total follower points of these followers cannot exceed the number of corpses targeted. If the spell is successful the corpses are consumed and the chosen undead become permanent followers. If a follower summoned by this spell dies it crumbles to dust."
 		},
 		{
 			"Name": "Impede Movement",
 			"Tier": "Arcanist",
-			"Duration": "3 rounds",
+			"Duration": "3 turns",
 			"Difficulty": "1",
 			"Upgrades": "0",
 			"Penalty": "1",
@@ -660,7 +660,7 @@ export const spellEffects = {
 		{
 			"Name": "Inflict Weakness",
 			"Tier": "Arcanist",
-			"Duration": "5 rounds",
+			"Duration": "5 turns",
 			"Difficulty": "1",
 			"Upgrades": "1",
 			"Penalty": "1",
