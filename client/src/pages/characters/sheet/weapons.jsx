@@ -1,0 +1,43 @@
+import {useState} from 'react';
+import Picker from '../../../components/checklist/picker';
+import AddAttacks from '../../monsterBuilder/addAttacks';
+import AttackDisplay from '../../monsterBuilder/attackDisplay';
+import EditAttack from '../../monsterBuilder/editAttack';
+import useAttackFields from '../../monsterBuilder/useAttackFields';
+import '../../../components/formFields.css';
+
+// The attacks this character uses, picked from the database or created here
+export default function Weapons(){
+    const [attacks, setAttacks] = useState([]);
+    const [creating, setCreating] = useState(false);
+
+    function addCreated(attack){
+        setAttacks(current => [...current, attack]);
+        setCreating(false);
+    }
+
+    return (
+        <section className="sheet weapons">
+            <h2 className="sheet-cap">Weapons</h2>
+            {attacks.map(attack => <AttackDisplay key={attack._id} attack={attack} showToggle={false}/>)}
+            <div className="weapon-actions">
+                <AddAttacks attacks={attacks} setAttacks={setAttacks}/>
+                <button type="button" className="btn btn-quiet" onClick={() => setCreating(true)}>Create Custom Attack</button>
+            </div>
+            {creating ? <NewAttack onCreated={addCreated} onClose={() => setCreating(false)}/> : null}
+        </section>
+    );
+}
+
+// The Monster Builder's attack form in a popup. A character's own attack starts out private.
+function NewAttack({onCreated, onClose}){
+    const {getStates, createAttack} = useAttackFields(false);
+
+    return (
+        <Picker title="New Attack" onClose={onClose} actions={<button type="button" className="btn btn-main" onClick={evt => createAttack(evt, onCreated)}>Create and Add</button>}>
+            <div className="form-fields">
+                <EditAttack getStates={getStates}/>
+            </div>
+        </Picker>
+    );
+}

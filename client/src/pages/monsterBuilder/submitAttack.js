@@ -44,7 +44,7 @@ export default async function SubmitAttack(evt, method, name, skill, specialAttr
         console.log(res);
         if(res._id != null){
             console.log("success");
-            callback();
+            callback(res);
         }
         else if(res == "Attack name taken"){
             alert("Error. This attack name is already in use.")
