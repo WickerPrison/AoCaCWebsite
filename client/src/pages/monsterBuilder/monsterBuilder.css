@@ -1,17 +1,4 @@
 /* The fields themselves are styled in components/formFields.css */
-#monster-builder #tabs{
-    display: flex;
-    flex-wrap: wrap;
-    gap: .6rem;
-    margin-bottom: 1.5rem;
-}
-
-#monster-builder #tabs .selected{
-    background: var(--strong);
-    box-shadow: inset 0 0 0 2px var(--on-ground);
-    color: var(--strong-ink);
-}
-
 #monster-builder .form-section{
     display: grid;
     gap: 1.1rem;
@@ -131,15 +118,6 @@
 }
 
 @media (max-width: 768px){
-    #monster-builder #tabs{
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    #monster-builder #tabs .btn{
-        padding-inline: .4rem;
-    }
-
     #monster-builder .basic-info{
         grid-template-columns: 1fr 1fr;
     }
