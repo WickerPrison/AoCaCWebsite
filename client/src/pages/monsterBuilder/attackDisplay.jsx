@@ -5,11 +5,11 @@ import OfficialIcon from '../../components/officialIcon';
 export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, showToggle=true, editButton=false, setEdit}){
 
     function isAdded(){
-        return addedAttacks.findIndex(x => x.name == attack.name) >= 0
+        return addedAttacks.findIndex(x => x._id == attack._id) >= 0
     }
 
     function toggleAttack(){
-        let index = addedAttacks.findIndex(x => x.name == attack.name);
+        let index = addedAttacks.findIndex(x => x._id == attack._id);
         let temp = addedAttacks.slice();
         if(index >= 0){
             temp.splice(index, 1);

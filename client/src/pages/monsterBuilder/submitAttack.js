@@ -5,7 +5,7 @@ export default async function SubmitAttack(evt, method, name, skill, specialAttr
     evt.preventDefault();
 
     if(!name){
-        alert("Unique name required");
+        alert("Name required");
         return;
     }
 
@@ -47,7 +47,7 @@ export default async function SubmitAttack(evt, method, name, skill, specialAttr
             callback(res);
         }
         else if(res == "Attack name taken"){
-            alert("Error. This attack name is already in use.")
+            alert(makePublic ? "A public attack already has this name." : "You already have a private attack with this name.")
         }
     }
     else if(response.status == 401){

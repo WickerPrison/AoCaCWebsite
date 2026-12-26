@@ -107,7 +107,7 @@ export default function MyAttacks(){
             {loaded && myAttacks.length == 0 ? <p className="field-note">You haven't created any attacks yet.</p> : null}
             <div className="attack-list">
                 {myAttacks.map(attack => editAttack == attack._id
-                    ?<div className="attack-editor" key={attack.name}>
+                    ?<div className="attack-editor" key={attack._id}>
                         <EditAttack getStates={getStates}/>
                         <div className="form-actions">
                             <button type="button" className="btn btn-main" onClick={evt => updateAttack(evt)}>Update</button>
@@ -115,7 +115,7 @@ export default function MyAttacks(){
                             <button type="button" className="btn btn-quiet delete-button" onClick={evt => deleteAttack(evt)}>Delete</button>
                         </div>
                     </div> 
-                    :<AttackDisplay key={attack.name} attack={attack} showToggle={false} editButton={true} setEdit={switchEditTarget}/>
+                    :<AttackDisplay key={attack._id} attack={attack} showToggle={false} editButton={true} setEdit={switchEditTarget}/>
                 )}
             </div>
         </FormSection>

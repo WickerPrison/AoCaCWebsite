@@ -7,7 +7,7 @@ export default function AttackList({attacks, setAttacks}){
         <>
             {attacks.length > 0 ? (
                 <div className="attack-list">
-                    {attacks.map(attack => <AttackDisplay key={attack.name} attack={attack} showToggle={false}/>)}
+                    {attacks.map(attack => <AttackDisplay key={attack._id} attack={attack} showToggle={false}/>)}
                 </div>
             ) : null}
             <AddAttacks attacks={attacks} setAttacks={setAttacks}/>

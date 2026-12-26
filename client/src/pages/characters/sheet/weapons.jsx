@@ -33,14 +33,14 @@ export default function Weapons({character, changeCharacter}){
     );
 }
 
-// The Monster Builder's attack form in a popup. A character's own attack starts out private.
+// The Monster Builder's attack form in a popup. Attacks created here are always private.
 function NewAttack({onCreated, onClose}){
     const {getStates, createAttack} = useAttackFields(false);
 
     return (
         <Picker title="New Attack" onClose={onClose} actions={<button type="button" className="btn btn-main" onClick={evt => createAttack(evt, onCreated)}>Create and Add</button>}>
             <div className="form-fields">
-                <EditAttack getStates={getStates}/>
+                <EditAttack getStates={getStates} privateOnly/>
             </div>
         </Picker>
     );
