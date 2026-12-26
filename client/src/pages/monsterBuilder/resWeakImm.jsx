@@ -1,9 +1,9 @@
 import FlexibleTextarea from '../../components/flexibleTextarea';
 import DieInput from '../../components/dieInput';
 import ToggleChips from './toggleChips';
+import { damageTypes } from '../../js/damage';
 
 const conditions = ["Bleeding", "Blinded", "Burning", 'Charmed', "Deafened", "Disoriented", "Frightened", "Paralyzed", "Poisoned", "Sickened", "Staggered"];
-const damageTypes = ["Physical", "Silver", "Radiant", "Necrotic", "Cold", "Fire", "Lightning", "Poison"];
 
 export default function ResWeakImm({damageImmunities, setDamageImmunities, customImmunities, setCustomImmunities, weakResist, setWeakResist, conditionImmunities = null, setConditionImmunities = null}){
     
