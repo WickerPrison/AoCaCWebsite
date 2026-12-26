@@ -25,19 +25,19 @@ export default function InitiativeEntry({entryData, updateMethods}){
 
     return (
         <div className="init-entry">
-            <button className='close-button' onClick={e => removeEntry(e)}>X</button>
+            <button className='close-button' aria-label={`Remove ${entryData.name || "this entry"}`} onClick={e => removeEntry(e)}>✕</button>
             <label>Name </label>
-            <input type="text" value={entryData.name} onChange={e => updateEntry("name", e.target.value)}></input>
+            <input aria-label="Name" type="text" value={entryData.name} onChange={e => updateEntry("name", e.target.value)}></input>
             <label>Team </label>
-            <input type="text" value={entryData.team} onChange={e => updateEntry("team", e.target.value)}></input>
+            <input aria-label="Team" type="text" value={entryData.team} onChange={e => updateEntry("team", e.target.value)}></input>
             {/* <button className="order-button" onClick={e => moveUp(e)}>^</button> */}
             <label>Suc. </label>
-            <input type="number" value={entryData.successes} onChange={e => updateEntry("successes", e.target.value)}></input>
+            <input aria-label="Successes" type="number" value={entryData.successes} onChange={e => updateEntry("successes", e.target.value)}></input>
             <label>Adv. </label>
-            <input type="number" value={entryData.advantage} onChange={e => updateEntry("advantage", e.target.value)}></input>
+            <input aria-label="Advantage" type="number" value={entryData.advantage} onChange={e => updateEntry("advantage", e.target.value)}></input>
             <label>Conq. </label>
-            <input type="number" value={entryData.conquests} onChange={e => updateEntry("conquests", e.target.value)}></input>
+            <input aria-label="Conquests" type="number" value={entryData.conquests} onChange={e => updateEntry("conquests", e.target.value)}></input>
             {/* <button className="order-button" onClick={e => moveDown(e)}>v</button> */}
         </div>
     )
-}
+}

@@ -121,19 +121,15 @@ export default function MonsterSpell({spellName, spellData, setSpellData}){
 
     return (
         <div className="spell-effect">
-            <input className="stat-field" type="number" min={0} value={nodes} onChange={(e) => updateNodes(e.target.value)}/>
-            <div className="spell-effect-name clickable-text" onClick={toggleShowFull}><strong>{spell.Name}</strong></div>
+            <input type="number" aria-label={`Nodes for ${spell.Name}`} min={0} value={nodes} onChange={(e) => updateNodes(e.target.value)}/>
+            <button className="toggle-text spell-effect-name" aria-expanded={showFull} onClick={toggleShowFull}>{spell.Name}</button>
             {spellData.SpecialModifier == "" ? null : edgeCaseElements()}
-            <div className="monster-line"></div>
-            {showFull ? 
-            <div className='spell-effect'>
-                <div className="spell-stats"><strong>{"Tier:              "}</strong>{spell.Tier}</div>
-                <div className="spell-stats"><strong>Duration: </strong>{spell.Duration}</div>
-                <div className="spell-modifier"><strong>Modifier: </strong>{spell.Modifier}</div>
-                <div className="spell-description"><strong>Description: </strong>{spell.Description}</div>
+            {showFull ?
+            <div className="spell-details">
+                <span><strong>Tier</strong> {spell.Tier}</span> <span><strong>Duration</strong> {spell.Duration}</span> <span><strong>Modifier</strong> {spell.Modifier}</span>
+                <p>{spell.Description}</p>
             </div>
             :null}
-
         </div>
     )
 }

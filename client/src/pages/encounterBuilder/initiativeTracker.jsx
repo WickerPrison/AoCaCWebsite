@@ -72,15 +72,15 @@ export default function InitiativeTracker({initEntries, setInitEntries, initData
 
     if(showInit){
         return (
-            <div className="init-tracker">
-                <button className="init-header" onClick={e => toggleShowInit(e)}>Initiative Tracker</button>
+            <div className="init-tracker sheet">
+                <button className="init-header sheet-cap" aria-expanded="true" onClick={e => toggleShowInit(e)}>Initiative Tracker <span className="cap-note">Hide</span></button>
                 <div className="init-entries-holder">
                     {initEntries.map((entry, index) => {
                         return <InitiativeEntry key={index} entryData={entry} updateMethods={updateMethods}></InitiativeEntry>
                     }
                     )}
                 </div>
-                <div>
+                <div className="init-actions">
                     <button className="small-button" onClick={e => addEntry(e)}>Add</button>
                     <button className="small-button" onClick={e => sortEntries(e)}>Sort</button>
                     <button className="small-button" onClick={e => clearEntries(e)}>Clear</button>
@@ -90,9 +90,9 @@ export default function InitiativeTracker({initEntries, setInitEntries, initData
     }
     else{
         return(
-            <button className="show-init-tracker" onClick={e => toggleShowInit(e)}>
-                {"I"}
+            <button className="show-init-tracker btn" aria-expanded="false" onClick={e => toggleShowInit(e)}>
+                Initiative Tracker
             </button>
         )
     }
-}
+}

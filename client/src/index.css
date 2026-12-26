@@ -63,9 +63,11 @@
 
 /* dark mode: all dark green.
    Pages that still have their old layout use these colors in both modes, because the text in their own styles is white.
-   When a page gets its new layout, give its <main> the class "restyled". */
+   When a page gets its new layout, give its <main> the class "restyled".
+   The dice roll box still has its old layout, so it keeps them on restyled pages too. */
 :root[data-mode="dark"],
-main:not(#home, .restyled) > :not(.site-top, .page-heading){
+main:not(#home, .restyled) > :not(.site-top, .page-heading),
+.restyled > .roll-box{
     color-scheme: dark;
     --ground: #07190d;
     --glow: #113620;
@@ -102,19 +104,27 @@ main:not(#home, .restyled) > :not(.site-top, .page-heading){
 /* Monster stat blocks are purple, the color of the Difficulty die. Everything around them is green like the other pages.
    The dice pictures themselves are never recolored. */
 .monster-card{
-    --cap: #542463;
+    --cap: #5a2768;
     --cap-soft: #e6d5ea;
+    --heading: #5a2768;
+    --link: #5a2768;
+    --strong: #5a2768;
+    --strong-hover: #7a3590;
+}
+
+:root[data-mode="dark"] .monster-card,
+main:not(#home, .restyled) .monster-card{
+    --cap: #542463;
     --heading: #dcb8e8;
     --link: #dcb8e8;
     --strong: #7a3590;
     --strong-hover: #9a43b1;
-    --green: var(--strong);
-    --green3: var(--link);
 }
 
 /* old color names, for pages that still have their old layout */
 :root,
-main:not(#home, .restyled) > :not(.site-top, .page-heading){
+main:not(#home, .restyled) > :not(.site-top, .page-heading),
+.restyled > .roll-box{
     --silver: var(--ground);
     --grey: var(--felt);
     --green: var(--strong);
@@ -507,31 +517,32 @@ footer{
 /* The old layouts were drawn for small text on phones, so those pages keep it until they get their new layout.
    :where() keeps these rules weak, so a page's own styles still win. */
 @media (max-width: 768px){
-    main:not(#home, .restyled) > :not(.site-top, .page-heading){
+    main:not(#home, .restyled) > :not(.site-top, .page-heading),
+    .restyled > .roll-box{
         --baseTextSize: .7rem;
         --size2: calc(.7rem * 1.62);
         --size3: calc(var(--size2) * 1.62);
     }
 
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading, h2, h3)){
+    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading, h2, h3), .restyled > .roll-box){
         font-size: var(--baseTextSize);
         line-height: 1.4;
     }
 
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading)) :is(h4, .box h4, input, select, textarea, .small-button){
+    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading), .restyled > .roll-box) :is(h4, .box h4, input, select, textarea, .small-button){
         font-size: var(--baseTextSize);
     }
 
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading)) :is(input:not(.checkbox), select, .small-button){
+    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading), .restyled > .roll-box) :is(input:not(.checkbox), select, .small-button){
         min-height: 1.6rem;
         padding: .15rem .4rem;
     }
 
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading)) .small-button{
+    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading), .restyled > .roll-box) .small-button{
         padding: .4rem .8rem;
     }
 
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading)) input[type='number']{
+    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading), .restyled > .roll-box) input[type='number']{
         width: 2.75rem;
     }
 }

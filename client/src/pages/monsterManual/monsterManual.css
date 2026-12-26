@@ -1,324 +1,378 @@
-:root{
-    --monsterMargin: 2rem;
+#monster-list, #my-monster-list{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem;
 }
 
-.monster-manual #monster-list{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.monster-manual .monster-card{
-    box-sizing: border-box;
-    display: block;
-    width: 90%;
-    max-width: 90%;
-    margin: 2rem auto 0;
-    background-color: var(--green2);
-    padding: 0 0 1em;
-    position: relative;
-}
-
-.monster-manual .monster-row{
-    display: flex;
-    justify-content: left;
+.monster-card.sheet{
+    margin: 0;
+    padding-bottom: 1.1rem;
     text-align: left;
-    margin: 0.6em var(--monsterMargin);
+    overflow-wrap: anywhere;
 }
 
-.monster-manual .monster-row div{
-    margin-right: 2em;
+.monster-card .monster-cap{
+    justify-content: flex-start;
+    padding-right: 3rem;
 }
 
-.monster-manual .stat-block-section{
-    display: flex;
-    margin: 0.6em var(--monsterMargin);
+.monster-card .monster-cap:has(.edit-button){
+    padding-right: 6rem;
 }
 
-.monster-manual .stat-numbers{
-    flex-basis: 40%;
-    display: flex;
+.monster-card .monster-cap h2{
+    font-size: 1.6rem;
 }
 
-.monster-manual .stat-text{
-    flex-basis: 60%;
-    flex-shrink: 1;
-    display: block;
-    text-align: left;
-    padding: 0.2em;
+.monster-card .monster-cap .cap-note{
+    font-weight: 700;
 }
 
-.monster-manual .monster-column1,
-.monster-manual .monster-column2{
-    display: flex;
-    flex-direction: column;
-    justify-content: left;
-    text-align: left;
-    margin: 0.4em 0;
-    flex-basis: 16.6%;
-}
-
-.monster-manual .monster-column1 div{
-    text-wrap: nowrap;
-}
-
-.monster-manual .labels{
-    display: flex;
-    text-wrap: nowrap;
-    flex-direction: column;
-    justify-content: left;
-    text-align: right;
-    margin: 0.4em 0.3em 0.4em 0;
-    flex-basis: 33%;
-    font-weight: bold;
-}
-
-.monster-manual .skills{
-    width: 100%;
-    text-align: left;
-    margin: 0.4em 0;
-}
-
-.monster-manual .skills div{
-    display: inline;
-}
-
-.monster-manual .talents-abilities{
-    width: 100%;
-    text-align: left;
-    margin: 0.4em 0;
-}
-
-.monster-manual .special-features{
-    width: 100%;
-    text-align: left;
-    white-space: pre-line;
-    margin: 0.4em 0;
-}
-
-
-.monster-manual .attacks-heading{
-    width: 100%;
-    position: relative;
-    background-color: var(--green);
-    font-size: var(--size2);
-    padding: 0.3em 0;
-}
-
-.monster-manual .attacks{
-    display: flex;
-    flex-direction: column;
-    margin: 0.6em var(--monsterMargin);
-}
-
-.monster-manual .attack-profile{
-    display: flex;
-    flex-wrap: wrap;
-    text-align: left;
-    margin: 0.4em 0;
-}
-
-.monster-manual .attack-name{
-    flex-basis: 100%;
-    text-align: left;
-}
-
-.monster-manual .monster-line{
-    width: 100%;
-    border-bottom: 0.15em solid var(--green);
-    margin: 0.3em 0;
-}
-
-.monster-manual .attack-stats{
-    flex-basis: 35%;
-    display: flex;
-    flex-wrap: wrap;
-}
-
-.monster-manual .attack-stats div{
-    flex-basis: 50%;
-}
-
-.monster-manual .properties{
-    flex-basis: 65%;
-}
-
-.monster-manual .clickable-text:hover{
-    cursor: pointer;
-    color: var(--link);
-}
-
-.monster-manual #dice-roll{
-    display: none;
-    position: fixed;
-    left: 5%;
-    top: 12%;
-    z-index: 5;
-    box-shadow: 0 0 10px 5px black;
-    width: 90%;
-    max-width: 90%;
-}
-
-.monster-manual .spell-effects-list{
-    display: flex;
-    flex-direction: column;
-    margin: 0.6em var(--monsterMargin);
-}
-
-.monster-manual .spell-effect {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0.4em 0;
-}
-
-.monster-manual .spell-effect-name{
-    margin-left: 1rem;
-    text-align: left;
-}
-
-.monster-manual .effect-edge-case{
-    margin-left: 1rem;
-}
-
-.monster-manual .spell-stats{
-    flex-basis: 17.5%;
-    display: flex;
-    flex-wrap: wrap;
-    text-align: left;
-}
-
-.monster-manual .spell-modifier{
-    flex-basis: 65%;
-    text-align: left;
-}
-
-.monster-manual .spell-description{
-    flex-basis: 100%;
-    text-align: left;
-}
-
-.monster-manual .spell-options{
-    display: flex;
-    margin-bottom: 1.5rem;
-    padding: 0 var(--monsterMargin);
-    justify-content: center;
-}
-
-.monster-manual .spell-options .spell-option-pair{
-    display: flex;
-    flex-basis: 33%;
-}
-
-.monster-manual .spell-options .spell-option-pair label{
-    margin-right: 0.5rem;
-    margin-left: auto;
-}
-
-.monster-manual .spell-options .spell-option-pair *{
-    margin-right: auto
-}
-
-
-/* .monster-manual #close-button{
-    position: fixed;
-    left: 6%;
-    top: 13%;
-    z-index: 6;
-    font-family: sans-serif;
-    background-color: var(--green2);
-    padding: 0.3em 0.5em;
-    border-radius: var(--cardCorner);
-}
-
-.monster-manual #close-button:hover{
-    color: var(--link);
-    cursor: pointer;
-} */
-
-.monster-manual #input-box{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    margin: 1.5em 0 2em;
-}
-
-.monster-manual .input-column{
-    text-align: right;
-}
-
-.monster-manual .stat-numbers:has(.Agility-label:hover) .Agility,
-.monster-manual .stat-numbers:has(.Brawn-label:hover) .Brawn,
-.monster-manual .stat-numbers:has(.Cunning-label:hover) .Cunning,
-.monster-manual .stat-numbers:has(.Intellect-label:hover) .Intellect,
-.monster-manual .stat-numbers:has(.Presence-label:hover) .Presence,
-.monster-manual .stat-numbers:has(.Willpower-label:hover) .Willpower,
-.monster-manual .stat-numbers:has(.Agility:hover) .Agility-label,
-.monster-manual .stat-numbers:has(.Brawn:hover) .Brawn-label,
-.monster-manual .stat-numbers:has(.Cunning:hover) .Cunning-label,
-.monster-manual .stat-numbers:has(.Intellect:hover) .Intellect-label,
-.monster-manual .stat-numbers:has(.Presence:hover) .Presence-label,
-.monster-manual .stat-numbers:has(.Willpower:hover) .Willpower-label{
-    color: var(--link);
-    cursor: pointer;
-}
-
-.monster-manual #results-holder{
-    display: flex;
-    flex-wrap: wrap;
-    min-height: 6em;
-    background-color: var(--grey);
-    margin: -0.6em -0.2em 0;
-}
-
-.monster-manual #results-holder .square-die{
-    height: 4em;
-    margin-top: auto;
-    margin-bottom: auto;
-}
-
-.monster-manual #results-holder img{
-    height: 5em;
-    margin: 0.4em 0.7em;
-}
-
-.monster-card .edit-button{
+/* the ids are there to win over the button sizes in monsterBuilder.css */
+.monster-card .monster-cap .edit-button, #my-monster-list .monster-cap .edit-button{
     position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background-color: var(--green2);
-    padding: 2rem;
+    top: .35rem;
+    right: .75rem;
+    min-height: 2.1rem;
+    margin: 0;
+    padding: .2rem .9rem;
+    font-size: .9375rem;
+    box-shadow: inset 0 0 0 1px var(--cap-soft);
 }
 
-@media screen and (max-width: 768px){
-    .monster-manual .stat-block-section{
-        flex-direction: column;
+.monster-card .monster-meta{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin: 0;
+    padding: .7rem 1.25rem .6rem;
+    color: var(--ink-soft);
+    font-size: .875rem;
+}
+
+.monster-card .vitals{
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    margin: 0 1.25rem;
+    border-block: 1px solid var(--rule);
+}
+
+.monster-card .vital{
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: .1rem;
+    padding: .5rem .25rem .55rem;
+    text-align: center;
+}
+
+.monster-card .vital + .vital{
+    border-left: 1px solid var(--rule);
+}
+
+.monster-card .vital-label{
+    color: var(--ink-soft);
+    font-size: .8125rem;
+    white-space: nowrap;
+}
+
+.monster-card .vital b{
+    font-size: 1.3rem;
+    line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.monster-card .vital-edit{
+    white-space: nowrap;
+    line-height: 2.2rem;
+}
+
+.monster-card .vital-edit input[type='number']{
+    width: 3.6rem;
+    margin-right: .2rem;
+    padding-inline: .4rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+.monster-card .attributes{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    padding: .9rem .9rem .4rem;
+}
+
+.monster-card .attribute{
+    display: grid;
+    justify-items: center;
+    gap: .3rem;
+    padding: .25rem 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--ink);
+    font-size: .8125rem;
+}
+
+.monster-card .attribute:hover{
+    background: var(--inset);
+}
+
+.monster-card .attribute-die{
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.monster-card .attribute-die img{
+    height: 3.6rem;
+}
+
+.monster-card .attribute-die b{
+    position: absolute;
+    color: #fff;
+    font: 700 1.3rem/1 var(--text);
+}
+
+.monster-card .monster-body{
+    display: grid;
+    gap: .55rem;
+    padding: .7rem 1.25rem .9rem;
+    font-size: .9375rem;
+    line-height: 1.55;
+}
+
+.monster-card .monster-body:empty, .monster-card .attacks:empty{
+    display: none;
+}
+
+.monster-card .monster-body strong, .monster-card .spell-details strong{
+    margin-right: .3rem;
+    color: var(--heading);
+}
+
+.monster-card .special-features{
+    white-space: pre-line;
+}
+
+.monster-card .skills{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+}
+
+.monster-card .chip{
+    min-height: 1.9rem;
+    padding: .15rem .7rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--inset);
+    color: var(--ink);
+    font: 400 .9375rem/1.3 var(--text);
+}
+
+.monster-card .chip:hover{
+    background: var(--strong);
+    color: var(--strong-ink);
+}
+
+.monster-card .monster-subheading{
+    margin: 0;
+    padding: .4rem 1.25rem;
+    background: var(--inset);
+    color: var(--heading);
+    font-size: 1.25rem;
+}
+
+.monster-card .attacks{
+    padding: 0 1.25rem;
+}
+
+.monster-card .attack-profile{
+    display: grid;
+    grid-template-columns: minmax(9.5rem, 1fr) 2fr;
+    gap: .15rem 1rem;
+    padding: .7rem 0;
+    font-size: .9375rem;
+}
+
+.monster-card .attack-profile + .attack-profile{
+    border-top: 1px solid var(--rule);
+}
+
+.monster-card .attack-name{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    align-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: 700 1rem/1.35 var(--text);
+    text-align: left;
+}
+
+.monster-card .attack-name:hover{
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.monster-card .attack-name img{
+    height: 1.5rem;
+}
+
+.monster-card .attack-stats{
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr .6fr;
+    gap: 0 .75rem;
+    margin: 0;
+}
+
+.monster-card .attack-stats dt{
+    color: var(--ink-soft);
+    font-size: .8125rem;
+    line-height: 1.3;
+}
+
+.monster-card .attack-stats dd{
+    margin: 0;
+    line-height: 1.4;
+}
+
+.monster-card .toggle-text{
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--ink-soft);
+    text-underline-offset: .22em;
+}
+
+.monster-card .attack-profile .properties{
+    grid-column: 2;
+    color: var(--ink-soft);
+}
+
+.monster-card .monster-part-display{
+    margin: .9rem 1.25rem 0;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+}
+
+.monster-card .monster-part-display .part-name{
+    padding: .6rem 1rem .4rem;
+    color: var(--heading);
+    font: 400 1.2rem/1.2 var(--title);
+}
+
+.monster-card .monster-part-display .vitals{
+    margin: 0;
+}
+
+.monster-card .monster-part-display .monster-body{
+    padding: .6rem 1rem;
+}
+
+.monster-card .monster-part-display .attacks{
+    padding: 0 1rem;
+    border-top: 1px solid var(--rule);
+}
+
+.monster-card .spell-effects-list{
+    padding: .4rem 1.25rem 0;
+}
+
+.monster-card .spell-effect{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .75rem;
+    padding: .4rem 0;
+}
+
+.monster-card .spell-effect-name{
+    font-weight: 700;
+}
+
+.monster-card .spell-details{
+    flex-basis: 100%;
+    font-size: .9375rem;
+}
+
+.monster-card .spell-details span{
+    margin-right: 1rem;
+}
+
+.monster-card .spell-details p{
+    margin: .3rem 0 0;
+}
+
+.monster-card .spell-options{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .6rem .9rem;
+    padding: .5rem 1.25rem .3rem;
+}
+
+.monster-card .spell-options label{
+    display: grid;
+    gap: .2rem;
+    color: var(--ink-soft);
+    font-size: .8125rem;
+}
+
+@media (max-width: 1100px){
+    #monster-list, #my-monster-list{
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 768px){
+    .monster-card .vitals{
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    .monster-manual .attack-stats{
-        flex-basis: 100%;
+    .monster-card .vital-edit input[type='number']{
+        width: 3.1rem;
     }
 
-    .monster-manual .properties{
-        margin-top: 0.2em;
-        flex-basis: 100%;
+    .monster-card .vital:nth-child(4){
+        border-left: 0;
     }
 
-    .monster-manual .phone-line{
-        width: 100%;
-        border-bottom: 0.15em solid black;
-        margin: 0.3em 0;
+    .monster-card .vital:nth-child(n + 4){
+        border-top: 1px solid var(--rule);
     }
-    
-    .monster-manual #results-holder{
-        min-height: 4em;
+
+    .monster-card .attributes{
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: .4rem;
     }
-    
-    .monster-manual #results-holder .square-die{
-        height: 3em;
+
+    .monster-card .attack-profile{
+        grid-template-columns: 1fr;
+        gap: .4rem;
     }
-    
-    .monster-manual #results-holder img{
-        height: 4em;
-        margin: 0 0.4em;
+
+    .monster-card .attack-profile .properties{
+        grid-column: 1;
+    }
+
+    .monster-card .attack-name{
+        min-height: 2.25rem;
+    }
+
+    .monster-card .chip{
+        min-height: 2.4rem;
     }
 }

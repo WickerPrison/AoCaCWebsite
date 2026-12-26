@@ -205,32 +205,34 @@ export default function EncounterBuilder(){
     }
 
     return (
-        <main className='monster-manual encounter-builder'>
+        <main className='monster-manual encounter-builder restyled'>
             <FixedHeader/>
             <PageHeading title="Encounter Builder"/>
-            <InitiativeTracker initEntries={initEntries} setInitEntries={setInitEntries} initData={initData}/>
-            <div id="top-buttons">
-                {auth.loggedIn() ? <button id="save-button" className="small-button" onClick={save}>Save</button>: null }
-                {monsters.length > 0 ? <button id="clear-all" className="small-button" onClick={() => setMonsters([])}>Clear All</button>: null }
-            </div>
-            
-            <section id="monster-list">
-                {monsters.map((monsterData, index) => {
+            <div id="encounter">
+                <InitiativeTracker initEntries={initEntries} setInitEntries={setInitEntries} initData={initData}/>
+                <div id="top-buttons" className="page-actions">
+                    {auth.loggedIn() ? <button id="save-button" className="btn btn-page" onClick={save}>Save</button>: null }
+                    {monsters.length > 0 ? <button id="clear-all" className="btn btn-page" onClick={() => setMonsters([])}>Clear All</button>: null }
+                </div>
+
+                <section id="monster-list">
+                    {monsters.map((monsterData, index) => {
                         return <MonsterBlock key={index} monster={monsterData.monster} updateMethods={updateMethods} monsterData={monsterData}/>
                     })}
-            </section>
+                </section>
 
-            <div id="new-monster" className="small-button">
-                <input id="new-monster-input" list="monster-autocomplete" type="text" value={currentMonster} onChange={(e) => setCurrentMonster(e.target.value)}/>
-                <datalist id="monster-autocomplete">
-                    {monsterDict.map((monster) => {
-                        return <option key={monster.name} value={monster.name}/>
-                    })}
-                </datalist>
-                <h4 id="add-monster" onClick={() => addNewMonster(currentMonster)}>+ Add Monster</h4>
+                <div id="new-monster">
+                    <input id="new-monster-input" list="monster-autocomplete" type="text" aria-label="Monster to add" placeholder="Monster name" value={currentMonster} onChange={(e) => setCurrentMonster(e.target.value)}/>
+                    <datalist id="monster-autocomplete">
+                        {monsterDict.map((monster) => {
+                            return <option key={monster.name} value={monster.name}/>
+                        })}
+                    </datalist>
+                    <button id="add-monster" className="btn" onClick={() => addNewMonster(currentMonster)}>+ Add Monster</button>
+                </div>
             </div>
             {showRoll ? <Roll roll={roll} fixedCard={true} update={updateRollMethods} initStuff={{initData: initData, initEntries: initEntries, setInitEntries: setInitEntries}}/>:null}
             <footer></footer>
         </main>
     )
-}
+}

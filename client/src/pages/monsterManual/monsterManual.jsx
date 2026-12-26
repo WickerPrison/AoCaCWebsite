@@ -89,7 +89,7 @@ export default function MonsterManual(){
 
     if(monsters.length <= 0){
         return (
-            <main className='monster-manual'>
+            <main className='monster-manual restyled'>
                 <FixedHeader/>
                 <PageHeading title="Monster Manual"/>
                 <Loading/>
@@ -98,7 +98,7 @@ export default function MonsterManual(){
     }
     else{
         return (
-            <main className='monster-manual'>
+            <main className='monster-manual restyled'>
                 <FixedHeader/>
                 <PageHeading title="Monster Manual"/>
                 <Filters input={monsters} setOutput={setDisplayedMonsters} filterArray={filterArray} sortArray={sortOptions}/>
@@ -112,4 +112,4 @@ export default function MonsterManual(){
             </main>
         )
     }
-}
+}
