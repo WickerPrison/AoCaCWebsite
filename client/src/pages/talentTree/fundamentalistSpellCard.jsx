@@ -1,14 +1,15 @@
 export default function FundamentalistSpellCard({spell}){
     return (
-        <div className="spell-card">
-            <h4 className="spell-name card-element">{spell.Name}</h4>
-            <h4 className="card-element">Tier: {spell.Tier}</h4>
-            <h4 className="card-element">Stamina: {spell.Stamina}</h4>
-            <h4 className="card-element">Polarization: +/- {spell.Polarization}</h4>
-            <h4 className="spell-name card-element">Positive Version</h4>
-            <h4 className="card-element">{spell.Positive}</h4>
-            <h4 className="spell-name card-element">Negative Version</h4>
-            <h4 className="card-element">{spell.Negative}</h4>
-        </div>
+        <article className="sheet innate-card">
+            <div className="sheet-cap">
+                <h3>{spell.Name}</h3>
+                <span className="cap-note">Stamina: {spell.Stamina}</span>
+                <span className="cap-note">Polarization: +/- {spell.Polarization}</span>
+            </div>
+            <h4>Positive Version</h4>
+            <p>{spell.Positive}</p>
+            <h4>Negative Version</h4>
+            <p>{spell.Negative}</p>
+        </article>
     )
 }

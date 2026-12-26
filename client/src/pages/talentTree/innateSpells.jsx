@@ -36,53 +36,53 @@ export default function InnateSpells({currentClass}) {
         setSpells(data);
     }, [])
 
-    const innateClass = (currentClass) =>{
-        const isShapeshifter = currentClass === "Shapeshifter";
+    const innateClass = () =>{
+        const hasMastered = spells.some((spell) => {return spell.Tier == "Mastered"});
         return (
             <div>
-                <h3>Natural Spells</h3>
-                <section id="natural-spells" className='box-holder innate'>
+                <h2>Natural Spells</h2>
+                <section id="natural-spells" className="innate-spells">
                     {spells.filter((spell) => {return spell.Tier == "Natural"}).map((result, index) => {
                         return <InnateSpellCard key={index} spell={result}/>
                     })}
                 </section>
-                <h3>Developed Spells</h3>
-                <section id="developed-spells" className='box-holder innate'>
+                <h2>Developed Spells</h2>
+                <section id="developed-spells" className="innate-spells">
                     {spells.filter((spell) => {return spell.Tier == "Developed"}).map((result, index) => {
                         return <InnateSpellCard key={index} spell={result}/>
                     })}
                 </section>
-                {isShapeshifter ? (<div></div>):(
+                {hasMastered ? (
                     <>
-                        <h3>Mastered Spell</h3>
-                        <section id="mastered-spell" className='box-holder innate'>
+                        <h2>Mastered Spell</h2>
+                        <section id="mastered-spell" className="innate-spells">
                             {spells.filter((spell) => {return spell.Tier == "Mastered"}).map((result, index) => {
                                 return <InnateSpellCard key={index} spell={result}/>
                             })}
                         </section>
                     </>
-                )}
+                ) : null}
             </div>
         );
     }
 
-    const fundamentalistClass = (currentClass) =>{
+    const fundamentalistClass = () =>{
         return (
             <div>
-                <h3>Laws</h3>
-                <section id="natural-spells" className='box-holder innate'>
+                <h2>Laws</h2>
+                <section id="natural-spells" className="innate-spells">
                     {spells.filter((spell) => {return spell.Tier == "Law"}).map((result, index) => {
                         return <FundamentalistSpellCard key={index} spell={result}/>
                     })}
                 </section>
-                <h3>Theories</h3>
-                <section id="developed-spells" className='box-holder innate'>
+                <h2>Theories</h2>
+                <section id="developed-spells" className="innate-spells">
                     {spells.filter((spell) => {return spell.Tier == "Theories"}).map((result, index) => {
                         return <FundamentalistSpellCard key={index} spell={result}/>
                     })}
                 </section>
-                <h3>Hypothesis</h3>
-                <section id="mastered-spell" className='box-holder innate'>
+                <h2>Hypothesis</h2>
+                <section id="mastered-spell" className="innate-spells">
                     {spells.filter((spell) => {return spell.Tier == "Hypothesis"}).map((result, index) => {
                         return <FundamentalistSpellCard key={index} spell={result}/>
                     })}
@@ -94,10 +94,10 @@ export default function InnateSpells({currentClass}) {
     }
     
     if(innateClasses.includes(currentClass)){
-        return innateClass(currentClass);
+        return innateClass();
     }
     else if(currentClass == "Fundamentalist"){
         return fundamentalistClass();
     }
     else return null;
-}
+}

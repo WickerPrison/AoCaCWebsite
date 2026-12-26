@@ -297,11 +297,6 @@ a:hover{
     font: 400 1rem/1.6 var(--text);
 }
 
-.box-holder{
-    display: flex;
-    flex-direction: column;
-}
-
 .line{
     border-bottom: 1px solid var(--rule);
 }
@@ -451,11 +446,6 @@ input[type='number']{
 .card-element{
     font-weight: 400;
     margin: .2rem 0;
-}
-
-.card-line{
-    border-bottom: 1px solid var(--rule);
-    margin: .6rem 0;
 }
 
 .popup{
