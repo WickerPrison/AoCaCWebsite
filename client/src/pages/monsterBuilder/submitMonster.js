@@ -3,32 +3,53 @@ import getUrl from '../../utils/getUrl';
 
 export default async function SubmitMonster(evt, data, resetStates, monsterId = null){
     evt.preventDefault();
-     
+
     if(!data.name){
         alert("Unique name required");
         return;
     }
 
-    let resistancesAndWeaknesses = formatWeakResist();
-    function formatWeakResist(){
-        data.weakResist.sort((A, B) => {
+    if(data.parts.some(part => !part.name || part.hp === "")){
+        alert("Every part needs a name and HP");
+        return;
+    }
+
+    let resistancesAndWeaknesses = formatWeakResist(data.weakResist);
+    function formatWeakResist(weakResist){
+        weakResist.sort((A, B) => {
             let a = A.name.toLowerCase();
             let b = B.name.toLowerCase();
             return a.localeCompare(b);
         });
 
         let outputStrings = ["", ""];
-        for(let i = 0; i < data.weakResist.length; i++){
-            if(data.weakResist[i].value > 0){
-                outputStrings[0] += data.weakResist[i].name + " " + data.weakResist[i].value + ", ";
+        for(let i = 0; i < weakResist.length; i++){
+            if(weakResist[i].value > 0){
+                outputStrings[0] += weakResist[i].name + " " + weakResist[i].value + ", ";
             }
-            else if(data.weakResist[i].value < 0){
-                outputStrings[1] += data.weakResist[i].name + " " + (data.weakResist[i].value * -1) + ", ";
+            else if(weakResist[i].value < 0){
+                outputStrings[1] += weakResist[i].name + " " + (weakResist[i].value * -1) + ", ";
             }
         }
-        outputStrings[0].substring(0, outputStrings[0].length - 2);
-        outputStrings[1].substring(0, outputStrings[1].length - 2);
-        return outputStrings;
+        return outputStrings.map(string => string.substring(0, string.length - 2));
+    }
+
+    function formatPart(part){
+        let [resistances, weaknesses] = formatWeakResist(part.weakResist);
+        return {
+            _id: part._id,
+            name: part.name,
+            hp: part.hp,
+            damageReduction: part.damageReduction,
+            meleeDefense: part.meleeDefense,
+            rangedDefense: part.rangedDefense,
+            damageImmunities: part.damageImmunities.slice().sort(),
+            resistWeakArray: part.weakResist,
+            resistances,
+            weaknesses,
+            attacks: part.attacks.map(attack => attack._id),
+            specialFeatures: part.specialFeatures
+        }
     }
 
     function formatSkills(array){
@@ -143,6 +164,7 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
         talents: data.talents.map(talent => ({Name:talent.Name, ranks:talent.ranks})),
         abilities: data.abilities.map(ability => ability.Name),
         specialFeatures: data.specialFeatures,
+        parts: data.parts.map(formatPart),
         public: data.makePublic,
         username: auth.getProfile().data.username,
         official: data.official
@@ -177,5 +199,11 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
         else if(res.code == 11000){
             alert("This monster name has been taken")
         }
+        else{
+            alert("The monster could not be saved")
+        }
+    }
+    else{
+        alert("The monster could not be saved")
     }
 }
