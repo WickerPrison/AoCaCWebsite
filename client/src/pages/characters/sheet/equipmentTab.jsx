@@ -6,7 +6,7 @@ import Notes from './notes';
 import Items, {blankItem} from './items';
 import './equipmentTab.css';
 
-// Page 2 of the character sheet. Only the injuries and conditions are saved so far.
+// Page 2 of the character sheet. The items and notes aren't saved yet.
 export default function EquipmentTab({character, changeCharacter}){
     // Kept here because three parts of the page use the items: the list, Worn Items and the total encumbrance
     const [items, setItems] = useState([{...blankItem, id: 1}]);
@@ -19,7 +19,7 @@ export default function EquipmentTab({character, changeCharacter}){
                 <WornItems items={items}/>
                 <Conditions character={character} changeCharacter={changeCharacter}/>
             </div>
-            <Totals items={items}/>
+            <Totals character={character} changeCharacter={changeCharacter} items={items}/>
             <Items items={items} setItems={setItems} customLocations={customLocations} setCustomLocations={setCustomLocations}/>
             <Notes/>
         </>

@@ -116,7 +116,9 @@ const characterSchema = new Schema(
             type: String,
             default: ""
         },
-        xp: wholeNumber("XP"),
+        // All the experience the character ever earned, and how much of it is left to spend
+        xp: wholeNumber("Total Earned Experience"),
+        availableXp: wholeNumber("Available Experience"),
 
         agility: wholeNumber("Agility"),
         brawn: wholeNumber("Brawn"),
@@ -190,7 +192,10 @@ const characterSchema = new Schema(
         conditions:{
             type: [conditionSchema],
             default: []
-        }
+        },
+
+        gold: wholeNumber("Gold"),
+        carryingCapacity: wholeNumber("Carrying Capacity")
     }
 )
 

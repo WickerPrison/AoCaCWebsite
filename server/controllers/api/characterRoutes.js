@@ -13,7 +13,8 @@ const editableFields = [
     "skills", "otherSkill",
     "conditionImmunities", "damageImmunities", "customImmunities", "resistWeakArray",
     "attacks",
-    "criticalInjuries", "conditions"
+    "criticalInjuries", "conditions",
+    "gold", "carryingCapacity", "availableXp"
 ];
 
 // Only the editable fields that were sent. The sheet sends just the ones that changed.
