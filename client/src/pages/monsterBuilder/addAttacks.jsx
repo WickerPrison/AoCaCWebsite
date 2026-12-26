@@ -2,6 +2,7 @@ import GreyOut from '../../components/greyOut';
 import AttackDisplay from './attackDisplay';
 import './monsterBuilder.css';
 import { useEffect, useState, useRef } from 'react';
+import auth from '../../utils/auth';
 import getUrl from '../../utils/getUrl';
 import {allSkills, combatSkills} from '../../js/skills';
 import Filters, { FilterTypes } from '../../components/filters';
