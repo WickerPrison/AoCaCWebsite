@@ -1,10 +1,9 @@
 import {abilities} from '../data/abilities';
 
-// Abilities whose X is chosen for each monster. The name is saved with the number in place of the X, like "Flying 10"
-const numberedAbilities = ["Flying X"];
-
+// Abilities whose name ends in X have that X chosen for each monster.
+// The name is saved with the number in place of the X, like "Flying 10"
 export function hasNumber(ability){
-    return numberedAbilities.includes(ability.Name);
+    return / X$/.test(ability.Name);
 }
 
 export function isValidNumber(value){
@@ -21,7 +20,7 @@ export function getAbilityDescription(ability){
     return ability.Description.replace(/\bX\b/g, Number(ability.number));
 }
 
-// Turns a saved name back into an ability. Monsters saved before numbers were added still have the plain "Flying X"
+// Turns a saved name back into an ability. Monsters saved before numbers were added still have the plain X
 export function loadAbility(savedName){
     const ability = abilities.find(ability => ability.Name == savedName);
     if(ability) return ability;
