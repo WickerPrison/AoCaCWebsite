@@ -1,9 +1,9 @@
 export const resources = [
     { link: "/DiceRoller", label: "Dice Roller" },
-    { link: "/MonsterManual", label: "Monster Manual", monsters: true },
-    { link: "/EncounterBuilder", label: "Encounter Builder", monsters: true },
+    { link: "/MonsterManual", label: "Monster Manual" },
+    { link: "/EncounterBuilder", label: "Encounter Builder" },
     { link: "/CriticalInjuries", label: "Critical Injuries" },
-    { link: "/MonsterBuilder", label: "Monster Builder", monsters: true, loggedIn: true }
+    { link: "/MonsterBuilder", label: "Monster Builder", loggedIn: true }
 ];
 
 export const characterCreation = [

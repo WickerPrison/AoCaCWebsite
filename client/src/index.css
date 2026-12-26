@@ -99,15 +99,9 @@ main:not(#home) > :not(.site-top, .page-heading){
     --lift: 0 1px 2px rgb(0 0 0 / .5), 0 10px 26px rgb(0 0 0 / .4);
 }
 
-/* Monsters are purple, the color of the Difficulty die, everywhere except in the page header and the roll box.
+/* Monster stat blocks are purple, the color of the Difficulty die. Everything around them is green like the other pages.
    The dice pictures themselves are never recolored. */
-.monsters{
-    --heading: #5a2768;
-    --strong: #5a2768;
-}
-
-:root[data-mode="dark"] .monsters,
-:is(.monster-manual, #monster-builder) > :not(.site-top, .page-heading, #dice-roller){
+.monster-card{
     --cap: #542463;
     --cap-soft: #e6d5ea;
     --heading: #dcb8e8;

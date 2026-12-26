@@ -33,7 +33,7 @@ export default function Home() {
 
             <h2>Resources</h2>
             <ul className="tiles">
-                {resources.map(entry => <li key={entry.label}><PageLink entry={entry} className={`sheet tile ${entry.monsters ? "monsters" : ""}`}/></li>)}
+                {resources.map(entry => <li key={entry.label}><PageLink entry={entry} className="sheet tile"/></li>)}
             </ul>
 
             <dl className="sheet link-rows">
