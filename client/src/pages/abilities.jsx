@@ -10,7 +10,7 @@ const tableData = {
 export default function Abilities(){
 
     return (
-        <main className="restyled">
+        <main>
             <FixedHeader/>
             <PageHeading title={"Abilities"}/>
             <Table showTitle={false} tableData={tableData} contentData={abilities}/>

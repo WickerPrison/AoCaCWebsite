@@ -1,17 +1,10 @@
-import GreyOut from '../../components/greyOut';
-import './monsterBuilder.css';
-import { useEffect, useState, useRef } from 'react';
-import getUrl from '../../utils/getUrl';
 import {spellEffects} from '../../data/scholarlySpellEffects';
+import CheckField from '../../components/checkField';
 import TooltipText from '../../components/tooltips/tooltipText';
 
+const tiers = ["Metamagic", "Initiate", "Adept", "Magister", "Arcanist"];
 
 export default function AddSpells({hasSpells, setHasSpells, spells, setSpells}){
-
-    function toggleSpells(evt){
-        evt.preventDefault(); 
-        setHasSpells(!hasSpells);
-    }
 
     function toggleSpellEffect(spell){
         let temp = spells.slice();
@@ -24,83 +17,29 @@ export default function AddSpells({hasSpells, setHasSpells, spells, setSpells}){
         setSpells(temp);
     }
 
-    if(!hasSpells){
-        return (
-            <div>
-                <div className='spacer'></div>
-                <label>Has Spells: </label>
-                <button className={`checkbox ${hasSpells ? "show-check" : ""}`} onClick={evt => toggleSpells(evt)}>{"✔"}</button>
-                <div className='spacer'></div>
-            </div>
-        )
-    }
-    else{
-        return (
-            <div>
-                <div className='spacer'></div>
-                <label>Has Spells: </label>
-                <button className={`checkbox ${hasSpells ? "show-check" : ""}`} onClick={evt => toggleSpells(evt)}>{"✔"}</button>
-                <div className='spacer'></div>
-
-                <div className='spell-effect-grid'>
-                    <div>
-                        <div className='effects-header'>Metamagic</div>
-                        {spellEffects.metamagic.map(spell => {
-                            return <div key={spell.Name} className={`toggle ${spells.includes(spell.Name) ? "on" : ""}`}
-                            onClick={() => toggleSpellEffect(spell)}
-                            ><TooltipText displayText={spell.Name} tooltipText={[
-                                `Duration: ${spell.Duration}`,
-                                `Modifer: ${spell.Modifier}`,
-                                `${spell.Description}`]}/></div>
-                        })}
-                    </div>
-                    <div>
-                        <div className='effects-header'>Initiate</div>
-                        {spellEffects.initiate.map(spell => {
-                            return <div key={spell.Name} className={`toggle ${spells.includes(spell.Name) ? "on" : ""}`}
-                            onClick={() => toggleSpellEffect(spell)}
-                            ><TooltipText displayText={spell.Name} tooltipText={[
-                                `Duration: ${spell.Duration}`,
-                                `Modifer: ${spell.Modifier}`,
-                                `${spell.Description}`]}/></div>
-                        })}
-                    </div>
-                    <div>
-                        <div className='effects-header'>Adept</div>
-                        {spellEffects.adept.map(spell => {
-                            return <div key={spell.Name} className={`toggle ${spells.includes(spell.Name) ? "on" : ""}`}
-                            onClick={() => toggleSpellEffect(spell)}
-                            ><TooltipText displayText={spell.Name} tooltipText={[
-                                `Duration: ${spell.Duration}`,
-                                `Modifer: ${spell.Modifier}`,
-                                `${spell.Description}`]}/></div>
-                        })}
-                    </div>
-                    <div>
-                        <div className='effects-header'>Magister</div>
-                        {spellEffects.magister.map(spell => {
-                            return <div key={spell.Name} className={`toggle ${spells.includes(spell.Name) ? "on" : ""}`}
-                            onClick={() => toggleSpellEffect(spell)}
-                            ><TooltipText displayText={spell.Name} tooltipText={[
-                                `Duration: ${spell.Duration}`,
-                                `Modifer: ${spell.Modifier}`,
-                                `${spell.Description}`]}/></div>
-                        })}
-                    </div>
-                    <div>
-                        <div className='effects-header'>Arcanist</div>
-                        {spellEffects.arcanist.map(spell => {
-                            return <div key={spell.Name} className={`toggle ${spells.includes(spell.Name) ? "on" : ""}`}
-                            onClick={() => toggleSpellEffect(spell)}
-                            ><TooltipText displayText={spell.Name} tooltipText={[
-                                `Duration: ${spell.Duration}`,
-                                `Modifer: ${spell.Modifier}`,
-                                `${spell.Description}`]}/></div>
-                        })}
-                    </div>
+    return (
+        <>
+            <CheckField label="Has Spells" checked={hasSpells} onChange={() => setHasSpells(!hasSpells)}/>
+            {hasSpells ? (
+                <div className="spell-effect-grid">
+                    {tiers.map(tier => (
+                        <div className="spell-tier" key={tier}>
+                            <h3>{tier}</h3>
+                            <ul>
+                                {spellEffects[tier.toLowerCase()].map(spell => (
+                                    <li key={spell.Name} className="spell-toggle" onClick={() => toggleSpellEffect(spell)}>
+                                        <button type="button" className={`checkbox ${spells.includes(spell.Name) ? "show-check" : ""}`} aria-label={spell.Name} aria-pressed={spells.includes(spell.Name)}>{"✔"}</button>
+                                        <TooltipText displayText={spell.Name} tooltipText={[
+                                            `Duration: ${spell.Duration}`,
+                                            `Modifier: ${spell.Modifier}`,
+                                            `${spell.Description}`]}/>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
-                <div className='spacer'></div>
-            </div>
-        )
-    }
+            ) : null}
+        </>
+    )
 }

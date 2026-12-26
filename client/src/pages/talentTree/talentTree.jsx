@@ -36,7 +36,7 @@ export default function TalentTree() {
 
     if(talentList.length === 0){
         return (
-            <main id="talent-tree" className="restyled">
+            <main id="talent-tree">
                 <FixedHeader/>
                 <PageHeading title={currentClass}/>
                 <Loading/>
@@ -45,7 +45,7 @@ export default function TalentTree() {
     }
     else{
         return ( 
-            <main id="talent-tree" className="restyled">
+            <main id="talent-tree">
                 <FixedHeader/>
                 <PageHeading title={currentClass}/>
                 <h2>Class Skills</h2>

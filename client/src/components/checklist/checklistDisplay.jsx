@@ -1,4 +1,5 @@
-import './checklist.css'
+import CheckField from '../checkField';
+import DieInput from '../dieInput';
 import {hasNumber} from '../../js/numberedAbilities';
 
 export default function ChecklistDisplay({option, currentOptions, setOptions}){
@@ -7,8 +8,7 @@ export default function ChecklistDisplay({option, currentOptions, setOptions}){
         return currentOptions.findIndex(x => x.Name == option.Name) >= 0;
     }
 
-    const toggleOption = (evt) => {
-        evt.preventDefault();
+    const toggleOption = () => {
         let index = currentOptions.findIndex(x => x.Name == option.Name);
         let temp = currentOptions.slice();
         if(index >= 0){
@@ -25,15 +25,14 @@ export default function ChecklistDisplay({option, currentOptions, setOptions}){
     }
     
     return (
-        <div className='checklist-holder'>
-            <button className={`checkbox ${isAdded() ? "show-check" : ""}`} onClick={evt => toggleOption(evt)}>{"✔"}</button>
-            <div className="checklist-name">
-                {option.Name}
+        <div className="picker-entry">
+            <div>
+                <CheckField label={option.Name} checked={isAdded()} onChange={toggleOption}/>
                 {hasNumber(option) && isAdded() ? 
-                    <label className="checklist-number">X = <input type="number" value={currentOptions.find(x => x.Name == option.Name).number ?? ""} onChange={e => setNumber(e.target.value)} min="1" step="1"></input></label>
+                    <DieInput label="X" min={1} value={currentOptions.find(x => x.Name == option.Name).number ?? ""} onChange={setNumber}/>
                 : null}
             </div>
-            <div className='checklist-description'>{option.Description}</div>
+            <p>{option.Description}</p>
         </div>
     )
 }

@@ -1,77 +1,123 @@
-.checklist .checklist-card{
-    margin-top: 1.5rem;
+.picker.sheet{
+    position: fixed;
+    inset: 0;
+    width: min(100% - 2 * var(--gutter), 74rem);
+    height: fit-content;
+    max-height: calc(100dvh - 3rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: 0 20px 50px rgb(0 0 0 / .5);
 }
 
-.checklist .checklist-list{
-    height: 40rem;
-    overflow: auto;
-}
-
-.checklist .checklist-holder{
+.picker[open]{
     display: flex;
-    align-items: center;
-    text-align: left;
-    flex-wrap: wrap;
+    flex-direction: column;
 }
 
-.checklist .checklist-holder .checkbox{
-    margin: 0 0.1rem 0 1rem;
+.picker::backdrop{
+    background: rgb(0 0 0 / .55);
 }
 
-.checklist .checklist-holder div{
-    margin: 0.2rem 0.5rem;
+.picker .sheet-cap{
+    flex: none;
+    padding-right: 3rem;
 }
 
-.checklist .checklist-holder .checklist-name{
-    flex: 20% 0 0;
+.picker-body{
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
 }
 
-.checklist .checklist-holder .checklist-number{
-    display: block;
-    white-space: nowrap;
+.picker .filters{
+    margin: 0;
+    border-radius: 0;
+    background: var(--inset);
+    box-shadow: none;
 }
 
-.checklist .checklist-holder .attack-stats-1,
-.checklist .checklist-holder .attack-stats-2{
-    flex: 20% 0 0;
+.picker-list{
+    padding: 0 1.25rem;
 }
 
-.checklist .checklist-display{
-    margin-top: 2rem;
+.picker-list > * + *{
+    border-top: 1px solid var(--rule);
 }
 
-.checklist .checklist-holder .checklist-description{
-    /* flex: calc(100% - 0.5rem * 2) 0 0; */
-    flex: 20% 1 0;
+.picker-actions{
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    padding: .75rem 1.25rem;
+    border-top: 1px solid var(--rule);
 }
 
-.checklist .checklist-holder .edit-button{
-    margin: 0 auto 0 0.5rem;
+.picker-actions .btn{
+    min-width: 9rem;
 }
 
-@media screen and (max-width: 768px){
-    .checklist .checklist-holder .checkbox{
-        margin: 0 0.3rem;
-        max-width: .9rem;
-        min-width: .9rem;
-        height: .9rem;
+/* one entry with a description */
+.picker-entry{
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    gap: .3rem 1.5rem;
+    align-items: start;
+    padding: .7rem 0;
+}
+
+.picker-entry p{
+    margin: 0;
+    font-size: .9375rem;
+}
+
+.picker-entry .check-field, .picker-entry .die-input label{
+    color: var(--heading);
+    font-weight: 700;
+}
+
+.picker-entry .die-input, .picker-entry .check-field + .die-input{
+    grid-template-columns: 1fr auto;
+    min-height: 0;
+}
+
+.picker-entry .die-picture{
+    display: none;
+}
+
+.picker-entry .check-field + .die-input{
+    justify-content: start;
+    grid-template-columns: auto auto;
+    margin: .4rem 0 0 2.1rem;
+}
+
+@media (max-width: 768px){
+    .picker.sheet{
+        width: calc(100% - 1rem);
+        max-height: calc(100dvh - 1rem);
     }
-    
-    .checklist .checklist-holder div{
-        margin: 0.1rem 0.1rem;
+
+    .picker-actions .btn{
+        flex: 1;
+        min-height: 3rem;
     }
 
-    .checklist .checklist-holder .attack-name{
-        flex: 30% 0 0;
-    }
-    
-    .checklist .checklist-holder .attack-stats-1,
-    .checklist .checklist-holder .attack-stats-2{
-        flex: 26% 0 0;
+    .picker-entry{
+        grid-template-columns: 1fr;
     }
 
-    .checklist .checklist-holder .checklist-description{
-        flex: calc(70% - 2.1rem) 0 0;
-        margin-left: calc(30% + 1.9rem); 
+    .picker-entry .die-input > label{
+        grid-column: 1;
+        font-size: 1rem;
+    }
+
+    .picker-entry .die-input > .stepper{
+        grid-column: 2;
+    }
+
+    .picker-entry .stepper input[type='number']{
+        flex: none;
+        width: 2.6rem;
     }
 }

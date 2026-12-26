@@ -1,7 +1,6 @@
-import GreyOut from '../../components/greyOut';
+import Picker from '../../components/checklist/picker';
 import AttackDisplay from './attackDisplay';
-import './monsterBuilder.css';
-import { useEffect, useState, useRef } from 'react';
+import { useState } from 'react';
 import auth from '../../utils/auth';
 import getUrl from '../../utils/getUrl';
 import {allSkills, combatSkills} from '../../js/skills';
@@ -74,8 +73,7 @@ export default function AddAttacks({attacks, setAttacks}){
     const [allAttacks, setAllAttacks] = useState([]);
     const [displayAttacks, setDisplayAttacks] = useState([]);
 
-    async function getAttacks(e) {
-        e.preventDefault();
+    async function getAttacks() {
         if(showMenu) return;
         try{
             const response = await fetch(getUrl() + '/api/monsters/attacks', {
@@ -91,7 +89,6 @@ export default function AddAttacks({attacks, setAttacks}){
             setAllAttacks(data);
             setDisplayAttacks(data);
             setShowMenu(true);
-            window.scrollTo({top: 0, behavior: "smooth"});
         }
         catch(err){
             console.log(err);
@@ -99,34 +96,19 @@ export default function AddAttacks({attacks, setAttacks}){
     };
 
     return (
-        <div>
-            <button className="small-button button-margin" onClick={e => getAttacks(e)}>Add/Remove Attacks</button>
-            {showMenu ? <GreyOut/>: null}
+        <div className="form-actions">
+            <button type="button" className="btn" onClick={getAttacks}>Add/Remove Attacks</button>
             {showMenu ? 
-                <div className="popup">
+                <Picker title="Attacks" onClose={() => setShowMenu(false)}>
                     <Filters 
                         input={allAttacks} 
                         setOutput={setDisplayAttacks} 
                         filterArray={filterArray} 
                         sortArray={sortOptions}/>
-                    <div className="card box attacks-card">
-                        <div className="box-header">Attacks</div>
-                        <div className = "attacks-list">
-                            {displayAttacks.map((attack, index) => {
-                                return(
-                                    <div key={attack._id}>
-                                        <AttackDisplay 
-                                            attack={attack} 
-                                            addedAttacks={attacks} 
-                                            setAddedAttacks={setAttacks}/>
-                                        {index < displayAttacks.length - 1 ? <div className="line"></div>:null }
-                                    </div>
-                                )
-                            })}
-                        </div>
-                        <button className="small-button button-margin" onClick={evt => {evt.preventDefault(); setShowMenu(false);}}>Done</button>
+                    <div className="picker-list">
+                        {displayAttacks.map(attack => <AttackDisplay key={attack._id} attack={attack} addedAttacks={attacks} setAddedAttacks={setAttacks}/>)}
                     </div>
-                </div>
+                </Picker>
             :null}
         </div>
     )

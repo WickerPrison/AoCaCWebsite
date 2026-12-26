@@ -43,7 +43,7 @@ export default function MagicItems(){
     // }, [])
 
     return (
-        <main className="restyled">
+        <main>
             <FixedHeader/>
             <PageHeading title="Magic Items"/>
             {wondrousItems.length > 0 ? <Table tableData={wondrousItemsData} contentData={wondrousItems}/> : <Loading/>}

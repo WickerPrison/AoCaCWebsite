@@ -1,63 +1,75 @@
-#monster-builder .attack-holder{
+.attack-row{
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) 2.4fr auto;
+    gap: .15rem 1.25rem;
+    padding: .7rem 0;
+    font-size: .9375rem;
+    overflow-wrap: anywhere;
+}
+
+.attack-row .attack-name{
+    color: var(--heading);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.attack-facts{
+    display: grid;
+    grid-template-columns: 1.4fr 1.3fr 1fr .5fr;
+    gap: 0 .75rem;
+    margin: 0;
+}
+
+.attack-facts dt{
+    color: var(--ink-soft);
+    font-size: .8125rem;
+    line-height: 1.3;
+}
+
+.attack-facts dd{
+    margin: 0;
+    line-height: 1.4;
+}
+
+.attack-facts .special-attribute{
+    grid-column: 1 / -1;
     display: flex;
-    align-items: center;
-    text-align: left;
-    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: baseline;
 }
 
-#monster-builder .attack-holder .checkbox{
-    margin: 0 0.1rem 0 1rem;
+.attack-row .properties{
+    grid-column: 2;
+    color: var(--ink-soft);
 }
 
-#monster-builder .attack-holder div{
-    margin: 0.2rem 0.5rem;
+.attack-row .edit-button{
+    grid-area: 1 / 3 / span 2;
+    align-self: start;
 }
 
-#monster-builder .attack-holder .attack-name{
-    flex: 20% 0 0;
-}
-
-#monster-builder .attack-holder .attack-stats-1,
-#monster-builder .attack-holder .attack-stats-2{
-    flex: 20% 0 0;
-}
-
-#monster-builder .attack-display{
-    margin-top: 2rem;
-}
-
-#monster-builder .attack-holder .properties{
-    /* flex: calc(100% - 0.5rem * 2) 0 0; */
-    flex: 20% 1 0;
-}
-
-#monster-builder .attack-holder .edit-button{
-    margin: 0 auto 0 0.5rem;
-}
-
-@media screen and (max-width: 768px){
-    #monster-builder .attack-holder .checkbox{
-        margin: 0 0.3rem;
-        max-width: .9rem;
-        min-width: .9rem;
-        height: .9rem;
-    }
-    
-    #monster-builder .attack-holder div{
-        margin: 0.1rem 0.1rem;
+@media (max-width: 768px){
+    .attack-row{
+        grid-template-columns: 1fr auto;
+        gap: .4rem .75rem;
     }
 
-    #monster-builder .attack-holder .attack-name{
-        flex: 30% 0 0;
-    }
-    
-    #monster-builder .attack-holder .attack-stats-1,
-    #monster-builder .attack-holder .attack-stats-2{
-        flex: 26% 0 0;
+    .attack-row .attack-name:has(.check-field){
+        grid-column: 1 / -1;
     }
 
-    #monster-builder .attack-holder .properties{
-        flex: calc(70% - 2.1rem) 0 0;
-        margin-left: calc(30% + 1.9rem); 
+    .attack-facts, .attack-row .properties{
+        grid-column: 1 / -1;
+    }
+
+    .attack-facts{
+        display: flex;
+        flex-wrap: wrap;
+        gap: .3rem 1.4rem;
+    }
+
+    .attack-row .edit-button{
+        grid-area: 1 / 2;
     }
 }

@@ -41,7 +41,7 @@ export default function Weapons(){
 
     if(weapons.brawl.length <= 0){
         return(
-            <main className="restyled">
+            <main>
                 <FixedHeader entries={headerEntries}/>
                 <PageHeading title="Weapons"/>
                 <Loading/>
@@ -50,7 +50,7 @@ export default function Weapons(){
     }
     else{
         return(
-            <main id="weapons" className="restyled">
+            <main id="weapons">
                 <FixedHeader entries={headerEntries}/>
                 <PageHeading title="Weapons"/>
                 <div id="brawl"></div>

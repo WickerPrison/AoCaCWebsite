@@ -59,7 +59,7 @@ export default function ConsumableItems(){
 
     if(bombs.length <= 0){
         return(
-            <main className="restyled">
+            <main>
                 <FixedHeader/>
                 <PageHeading title="Consumable Items"/>
                 <Loading/>
@@ -68,7 +68,7 @@ export default function ConsumableItems(){
     }
     else{
         return (
-            <main className="restyled">
+            <main>
                 <FixedHeader/>
                 <PageHeading title="Consumable Items"/>
                 {bombs.length > 0 ? <Table tableData={bombsData} contentData={bombs}/> : null}

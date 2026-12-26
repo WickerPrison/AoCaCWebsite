@@ -1,6 +1,5 @@
-import './monsterBuilder.css';
 import './attackDisplay.css';
-import { useEffect, useState, useRef } from 'react';
+import CheckField from '../../components/checkField';
 import OfficialIcon from '../../components/officialIcon';
 
 export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, showToggle=true, editButton=false, setEdit}){
@@ -9,8 +8,7 @@ export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, s
         return addedAttacks.findIndex(x => x.name == attack.name) >= 0
     }
 
-    function toggleAttack(evt){
-        evt.preventDefault();
+    function toggleAttack(){
         let index = addedAttacks.findIndex(x => x.name == attack.name);
         let temp = addedAttacks.slice();
         if(index >= 0){
@@ -22,30 +20,22 @@ export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, s
         setAddedAttacks(temp);
     }
 
-    function toggleEditButton(evt){
-        evt.preventDefault();
-        setEdit(attack);
-    }
+    const name = <>{attack.official ? <OfficialIcon/> : null} {attack.name}</>;
 
     return (
-        <div className="attack-holder">
-            {showToggle? <button className={`checkbox ${isAdded() ? "show-check" : ""}`} onClick={evt => toggleAttack(evt)}>{"✔"}</button>: null}
-            {editButton? <button className="edit-button small-button" onClick={evt => toggleEditButton(evt)}>Edit</button>:null}
+        <div className="attack-row">
             <div className="attack-name">
-                {attack.official 
-                ? <div><OfficialIcon/>{attack.name}</div>
-                :<div>{attack.name}</div>}
+                {showToggle ? <CheckField label={name} checked={isAdded()} onChange={toggleAttack}/> : name}
             </div>
-            <div className="attack-stats-1">
-                <div>Skill: {attack.skill}</div>
-                <div>Damage: {attack.damage} {attack.attribute != "None" ? `+ ${attack.attribute}`:null}</div>
-                {attack.specialAttribute != "None" ? <div>Spec. Attr.: {attack.specialAttribute}</div>: null}
-            </div>
-            <div className="attack-stats-2">
-                <div>Range: {attack.range}</div>
-                <div>Crit: {attack.crit}</div>
-            </div>
-            <div className="properties">{attack.properties}</div>
+            <dl className="attack-facts">
+                <div><dt>Skill</dt><dd>{attack.skill}</dd></div>
+                <div><dt>Damage</dt><dd>{attack.damage}{attack.attribute != "None" ? ` + ${attack.attribute}` : null}</dd></div>
+                <div><dt>Range</dt><dd>{attack.range}</dd></div>
+                <div><dt>Crit</dt><dd>{attack.crit}</dd></div>
+                {attack.specialAttribute != "None" ? <div className="special-attribute"><dt>Special Attribute</dt><dd>{attack.specialAttribute}</dd></div> : null}
+            </dl>
+            {attack.properties ? <div className="properties">{attack.properties}</div> : null}
+            {editButton ? <button type="button" className="btn btn-quiet edit-button" aria-label={`Edit ${attack.name}`} onClick={() => setEdit(attack)}>Edit</button> : null}
         </div>
     )
 }

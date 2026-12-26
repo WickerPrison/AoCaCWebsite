@@ -1,13 +1,14 @@
-import './monsterBuilder.css';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import auth from '../../utils/auth';
 import getUrl from '../../utils/getUrl';
 import AttackDisplay from './attackDisplay';
 import EditAttack from './editAttack';
+import FormSection from './formSection';
 import SubmitAttack from './submitAttack';
 
 export default function MyAttacks(){
     const [myAttacks, setMyAttacks] = useState([]);
+    const [loaded, setLoaded] = useState(false);
     const [editAttack, setEditAttack] = useState("");
     const [name, setName] = useState("");
     const [skill, setSkill] = useState("Brawl");
@@ -60,6 +61,7 @@ export default function MyAttacks(){
 
             const data = await response.json();
             setMyAttacks(data);
+            setLoaded(true);
         }
         catch(err){
             console.log(err);
@@ -101,25 +103,21 @@ export default function MyAttacks(){
     }
 
     return (
-        <div id="my-attacks" className="card box">
-            <div className="box-header">My Attacks</div>
-            {myAttacks.map((attack, index) => {
-                return(
-                    <div key={attack.name}>
-                        {editAttack == attack._id
-                        ?<div>
-                            <EditAttack getStates={getStates}/>
-                            <div>
-                                <button className="button-margin small-button" style={{marginTop: 0}} onClick={() => setEditAttack("")}>Cancel</button>
-                                <button className="button-margin small-button" style={{marginTop: 0}} onClick={evt => deleteAttack(evt)}>Delete</button>
-                                <button className="button-margin small-button" style={{marginTop: 0}} onClick={evt => updateAttack(evt)}>Update</button>
-                            </div>
-                        </div> 
-                        :<AttackDisplay attack={attack} showToggle={false} editButton={true} setEdit={switchEditTarget}/>}
-                        {index < myAttacks.length - 1 ? <div className="line"></div>:null }
-                    </div>
-                )
-            })}
-        </div>
+        <FormSection title="My Attacks">
+            {loaded && myAttacks.length == 0 ? <p className="field-note">You haven't created any attacks yet.</p> : null}
+            <div className="attack-list">
+                {myAttacks.map(attack => editAttack == attack._id
+                    ?<div className="attack-editor" key={attack.name}>
+                        <EditAttack getStates={getStates}/>
+                        <div className="form-actions">
+                            <button type="button" className="btn btn-main" onClick={evt => updateAttack(evt)}>Update</button>
+                            <button type="button" className="btn btn-quiet" onClick={() => setEditAttack("")}>Cancel</button>
+                            <button type="button" className="btn btn-quiet delete-button" onClick={evt => deleteAttack(evt)}>Delete</button>
+                        </div>
+                    </div> 
+                    :<AttackDisplay key={attack.name} attack={attack} showToggle={false} editButton={true} setEdit={switchEditTarget}/>
+                )}
+            </div>
+        </FormSection>
     )
 }

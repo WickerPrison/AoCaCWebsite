@@ -56,7 +56,7 @@ export default function SpellEffects() {
 
     if(spellList.length <= 0){
         return(
-            <main id="spell-effects" className="restyled">
+            <main id="spell-effects">
                 <FixedHeader entries={headerEntries}/>
                 <PageHeading title="Spell Effect List"/>
                 <Loading/>
@@ -65,7 +65,7 @@ export default function SpellEffects() {
     }
     else{
         return (
-            <main id="spell-effects" className="restyled">
+            <main id="spell-effects">
                 <FixedHeader entries={headerEntries}/>
                 <PageHeading title="Spell Effect List"/>
                 <Filters input={spellList} setOutput={setSpellDisplay} filterArray={filterArray} title="Filter"/>

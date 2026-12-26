@@ -14,7 +14,7 @@ export default function Armor(){
 
 
     return(
-        <main className="restyled">
+        <main>
             <FixedHeader/>
             <PageHeading title="Armor"/>
             <Table title = "Light Armors" tableData={armorData} contentData={armor.light}/>

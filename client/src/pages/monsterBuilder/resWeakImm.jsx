@@ -1,20 +1,13 @@
 import FlexibleTextarea from '../../components/flexibleTextarea';
-import './monsterBuilder.css';
+import DieInput from '../../components/dieInput';
+import ToggleChips from './toggleChips';
 
 const conditions = ["Bleeding", "Blinded", "Burning", 'Charmed', "Deafened", "Disoriented", "Frightened", "Paralyzed", "Poisoned", "Sickened", "Staggered"];
 const damageTypes = ["Physical", "Silver", "Radiant", "Necrotic", "Cold", "Fire", "Lightning", "Poison"];
 
 export default function ResWeakImm({damageImmunities, setDamageImmunities, customImmunities, setCustomImmunities, weakResist, setWeakResist, conditionImmunities = null, setConditionImmunities = null}){
     
-    function getImmunity(name){
-        if((conditionImmunities != null && conditionImmunities.includes(name)) || damageImmunities.includes(name)){
-            return true;
-        }
-        return false;
-    }
-
-    function setImmunity(e, name, damage = false){
-        e.preventDefault();
+    function setImmunity(name, damage = false){
         let temp;
         if(damage){
             temp = damageImmunities.slice();
@@ -26,17 +19,11 @@ export default function ResWeakImm({damageImmunities, setDamageImmunities, custo
         let index = temp.indexOf(name);
         if(index >= 0){
             temp.splice(index, 1);
-            if(damage){
-                let weakResistTemp = weakResist.slice();
-                let weakResistIndex = weakResist.findIndex(x => x.name == name);
-                if(weakResistIndex >= 0){
-                    weakResistTemp.splice(weakResistIndex, 1);
-                    setWeakResist(weakResistTemp);
-                }
-            }
         }
         else{
             temp.push(name);
+            // an immunity replaces any resistance or weakness to the same damage type
+            if(damage) setWeakResist(weakResist.filter(x => x.name != name));
         }
 
         if(damage){
@@ -73,47 +60,23 @@ export default function ResWeakImm({damageImmunities, setDamageImmunities, custo
     }
 
     return(
-        <div className="stats-grid">
+        <>
             {conditionImmunities != null ?
             <>
-                <div>Condition Immunities:</div>
-                <div className='flex-grid-entries'>
-                    {conditions.map((condition, index) => {
-                        return(
-                            <div className="immunity" key={condition}>
-                                <label>{condition}: </label>
-                                <button className={`checkbox ${getImmunity(condition) ? "show-check" : ""}`} onClick={(e) => setImmunity(e, condition)}>{"✔"}</button>
-                            </div>
-                        )
-                    })}
-                </div>
-                <label className='full-width-label'>Custom Immunities: </label>
-                <FlexibleTextarea input={customImmunities} setOutput={setCustomImmunities} classNames={"full-width-input"}/>
+                <ToggleChips label="Condition Immunities" options={conditions} selected={conditionImmunities} onToggle={condition => setImmunity(condition)}/>
+                <label className="field">Custom Immunities
+                    <FlexibleTextarea input={customImmunities} setOutput={setCustomImmunities}/>
+                </label>
             </>
-        :null}
-
-            <div>Damage Immunities:</div>
-            <div className='flex-grid-entries'>
-                {damageTypes.map((damageType, index) => {
-                    return(
-                        <div className="immunity" key={damageType}>
-                            <label>{damageType}: </label>
-                            <button className={`checkbox ${getImmunity(damageType) ? "show-check" : ""}`} onClick={(e) => setImmunity(e, damageType, true)}>{"✔"}</button>
-                        </div>
-                    )
-                })}
+            :null}
+            <ToggleChips label="Damage Immunities" options={damageTypes} selected={damageImmunities} onToggle={damageType => setImmunity(damageType, true)}/>
+            <div className="chip-field">
+                <span className="field-label">Weaknesses & Resistances</span>
+                <p className="field-note">Above 0 is a resistance and below 0 is a weakness. A damage type with an immunity can't be changed here.</p>
+                <div className="field-grid">
+                    {damageTypes.map(damageType => <DieInput key={damageType} label={damageType} min={null} value={getResistance(damageType)} onChange={value => setResistance(damageType, value)}/>)}
+                </div>
             </div>
-            <div>Weaknesses & Resistances:</div>
-            <div className='flex-grid-entries'>
-                {damageTypes.map((damageType, index) => {
-                    return(
-                        <div className="immunity" key={damageType}>
-                            <label>{damageType}: </label>
-                            <input type="number" value={getResistance(damageType)} onChange={e => setResistance(damageType, e.target.value)}></input>
-                        </div>
-                    )
-                })}
-            </div>
-        </div>
+        </>
     )
 }

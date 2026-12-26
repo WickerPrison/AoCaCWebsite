@@ -97,7 +97,7 @@ export default function DiceRoller() {
     }
 
     return (
-        <main id="roller-page" className="restyled">
+        <main id="roller-page">
             <FixedHeader/>
             <PageHeading title="Dice Roller"/>
 

@@ -205,7 +205,7 @@ export default function EncounterBuilder(){
     }
 
     return (
-        <main className='monster-manual encounter-builder restyled'>
+        <main className='monster-manual encounter-builder'>
             <FixedHeader/>
             <PageHeading title="Encounter Builder"/>
             <div id="encounter">

@@ -8,17 +8,6 @@
     --gutter: clamp(1rem, 3vw, 2.5rem);
     --page: 80rem;
 
-    /* old size names, still used by pages that keep their layout */
-    --headerFont: var(--title);
-    --bodyFont: var(--text);
-    --baseTextSize: 1rem;
-    --size2: 1.3rem;
-    --size3: 1.75rem;
-    --size4: 2.75rem;
-    --smallFont: .8125rem;
-    --cardCorner: .5rem;
-    --boxCorner: .5rem;
-
     /* the same in both modes */
     --primary: #d7bf1d;
     --primary-hover: #e8d23c;
@@ -61,11 +50,8 @@
     --lift: 0 1px 2px rgb(0 0 0 / .3), 0 10px 24px rgb(0 0 0 / .22);
 }
 
-/* dark mode: all dark green.
-   Pages that still have their old layout use these colors in both modes, because the text in their own styles is white.
-   When a page gets its new layout, give its <main> the class "restyled". */
-:root[data-mode="dark"],
-main:not(#home, .restyled) > :not(.site-top, .page-heading){
+/* dark mode: all dark green */
+:root[data-mode="dark"]{
     color-scheme: dark;
     --ground: #07190d;
     --glow: #113620;
@@ -110,26 +96,12 @@ main:not(#home, .restyled) > :not(.site-top, .page-heading){
     --strong-hover: #7a3590;
 }
 
-:root[data-mode="dark"] .monster-card,
-main:not(#home, .restyled) .monster-card{
+:root[data-mode="dark"] .monster-card{
     --cap: #542463;
     --heading: #dcb8e8;
     --link: #dcb8e8;
     --strong: #7a3590;
     --strong-hover: #9a43b1;
-}
-
-/* old color names, for pages that still have their old layout */
-:root,
-main:not(#home, .restyled) > :not(.site-top, .page-heading){
-    --silver: var(--ground);
-    --grey: var(--felt);
-    --green: var(--strong);
-    --green2: var(--sheet);
-    --green3: var(--link);
-    --red: #660a00;
-    --red2: #a31000;
-    --yellow: #d7bf1d;
 }
 
 /* ---------- Page ---------- */
@@ -228,7 +200,7 @@ a:hover{
 }
 
 /* ---------- Sheets: the one surface that everything readable sits on ---------- */
-.sheet, .box, .spell-card{
+.sheet, .spell-card{
     position: relative;
     background: var(--sheet);
     color: var(--ink);
@@ -236,29 +208,29 @@ a:hover{
     box-shadow: var(--lift);
 }
 
-.sheet, .box{
+.sheet{
     width: 100%;
     max-width: 100%;
     margin: 0 0 1.5rem;
 }
 
 /* the cap's color runs under its corners, so no pale hairline shows there */
-:is(.sheet, .box):has(> :is(.sheet-cap, .box-header):first-child){
+.sheet:has(> .sheet-cap:first-child){
     background: linear-gradient(var(--sheet) 0 0) 0 1.4rem / 100% 100% no-repeat, var(--cap);
 }
 
 @supports (corner-shape: bevel){
-    .sheet, .box, .spell-card{
+    .sheet, .spell-card{
         border-radius: 10px;
         corner-shape: bevel;
     }
 
-    .sheet-cap, .box-header, .spell-card .spell-name{
+    .sheet-cap, .spell-card .spell-name{
         corner-shape: inherit;
     }
 }
 
-.sheet-cap, .box-header{
+.sheet-cap{
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -279,26 +251,9 @@ a:hover{
     margin: 0;
 }
 
-.box-header{
-    justify-content: center;
-}
-
 .cap-note{
     font: 400 .875rem/1.4 var(--text);
     color: var(--cap-soft);
-}
-
-.box{
-    text-align: center;
-    padding-bottom: 1rem;
-}
-
-.box h4{
-    font: 400 1rem/1.6 var(--text);
-}
-
-.line{
-    border-bottom: 1px solid var(--rule);
 }
 
 /* ---------- Buttons ---------- */
@@ -424,6 +379,18 @@ input[type='number']{
     border-color: var(--strong);
 }
 
+.check-field{
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: .6rem;
+    cursor: pointer;
+}
+
+.check-field .checkbox{
+    flex: none;
+}
+
 /* ---------- Spell cards ---------- */
 .spell-card{
     width: 100%;
@@ -441,23 +408,6 @@ input[type='number']{
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
     font: 400 1.3rem/1.25 var(--title);
-}
-
-.card-element{
-    font-weight: 400;
-    margin: .2rem 0;
-}
-
-.popup{
-    position: absolute;
-    inset: calc(var(--bar-h) + 1rem) 0 auto;
-    width: min(100% - 2rem, 60rem);
-    margin: 0 auto;
-    z-index: 15;
-}
-
-.can-point{
-    pointer-events: all;
 }
 
 footer{
@@ -499,36 +449,4 @@ footer{
 .btn-page:hover{
     background: rgb(127 127 127 / .22);
     color: var(--on-ground);
-}
-
-/* The old layouts were drawn for small text on phones, so those pages keep it until they get their new layout.
-   :where() keeps these rules weak, so a page's own styles still win. */
-@media (max-width: 768px){
-    main:not(#home, .restyled) > :not(.site-top, .page-heading){
-        --baseTextSize: .7rem;
-        --size2: calc(.7rem * 1.62);
-        --size3: calc(var(--size2) * 1.62);
-    }
-
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading, h2, h3)){
-        font-size: var(--baseTextSize);
-        line-height: 1.4;
-    }
-
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading)) :is(h4, .box h4, input, select, textarea, .small-button){
-        font-size: var(--baseTextSize);
-    }
-
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading)) :is(input:not(.checkbox), select, .small-button){
-        min-height: 1.6rem;
-        padding: .15rem .4rem;
-    }
-
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading)) .small-button{
-        padding: .4rem .8rem;
-    }
-
-    :where(main:not(#home, .restyled) > :not(.site-top, .page-heading)) input[type='number']{
-        width: 2.75rem;
-    }
 }

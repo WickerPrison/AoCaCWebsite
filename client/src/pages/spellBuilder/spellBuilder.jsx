@@ -83,7 +83,7 @@ export default function SpellBuilder(){
     }
 
     return (
-        <main id="spell-builder" className="restyled">
+        <main id="spell-builder">
             <FixedHeader/>
             <PageHeading title="Spell Builder"/>
             <p className="spell-intro">Each time you cast a scholarly spell, you must make a Scholarly Magic skill check. The Difficulty of this skill check will depend on various factors. When you cast a scholarly spell, follow the steps listed below to determine the Difficulty of the Scholarly Magic skill check.</p>

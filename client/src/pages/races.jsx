@@ -13,7 +13,7 @@ const tableData = {
 export default function Races(){
 
     return (
-        <main className="restyled">
+        <main>
             <FixedHeader/>
             <PageHeading title={"Races"}/>
             <Table showTitle={false} tableData={tableData} contentData={races}/>

@@ -29,8 +29,7 @@
     font-weight: 700;
 }
 
-/* the ids are there to win over the button sizes in monsterBuilder.css */
-.monster-card .monster-cap .edit-button, #my-monster-list .monster-cap .edit-button{
+.monster-card .monster-cap .edit-button{
     position: absolute;
     top: .35rem;
     right: .75rem;

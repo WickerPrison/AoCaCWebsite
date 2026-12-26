@@ -21,3 +21,14 @@
     color: var(--pop-ink);
     font-size: .875rem;
 }
+
+@media (max-width: 768px){
+    .info:focus::after, .info:hover::after{
+        position: fixed;
+        inset: auto .75rem 1rem;
+        z-index: 30;
+        width: auto;
+        max-width: none;
+        font-size: .9375rem;
+    }
+}

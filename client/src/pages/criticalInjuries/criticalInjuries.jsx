@@ -105,7 +105,7 @@ export default function CriticalInjuries(){
 
     if(injuries.length <= 0){
         return (
-            <main className="restyled">
+            <main>
                 <FixedHeader/>
                 <PageHeading title="Critical Injuries"/>
                 <Loading/>
@@ -114,7 +114,7 @@ export default function CriticalInjuries(){
     }
     else{
         return (
-            <main id="crit" className="restyled">
+            <main id="crit">
                 <FixedHeader/>
                 <PageHeading title="Critical Injuries"/>
 

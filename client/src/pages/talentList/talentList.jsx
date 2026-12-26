@@ -85,7 +85,7 @@ export default function TalentList(){
 
     if(talentList.length <= 0){
         return(
-            <main id="talent-list" className="restyled">
+            <main id="talent-list">
                 <FixedHeader/>
                 <PageHeading title="Talent List"/>
                 <Loading/>
@@ -94,7 +94,7 @@ export default function TalentList(){
     }
     else{
         return(
-            <main id="talent-list" className="restyled">
+            <main id="talent-list">
                 <FixedHeader/>
                 <PageHeading title="Talent List"/>
                 <Filters filterArray={filterArray} input={talentList} setOutput={setDisplayList} title="Filter"/>
