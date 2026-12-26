@@ -12,4 +12,7 @@ router.use('/rolls', rollRoutes);
 const monsterRoutes = require('./monsterRoutes');
 router.use('/monsters', monsterRoutes);
 
+const characterRoutes = require('./characterRoutes');
+router.use('/characters', characterRoutes);
+
 module.exports = router;
