@@ -12,6 +12,7 @@ const Enchantment = require('./Enchantments');
 const {Attack} = require('./Attacks');
 const Monster = require('./Monsters');
 const {Part} = require('./MonsterParts');
+const Character = require('./Character');
 
 module.exports = {
     User, 
@@ -27,4 +28,5 @@ module.exports = {
     Attack,
     Monster,
     Part,
+    Character,
 };
