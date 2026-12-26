@@ -3,7 +3,7 @@ import MonsterAttack from "./monsterAttack";
 import { RollData } from "../../js/rollDice";
 import {skillsDict} from "../../js/skills";
 import OfficialIcon from "../../components/officialIcon";
-import { abilities } from "../../data/abilities";
+import { getAbilityDescription, loadAbility } from "../../js/numberedAbilities";
 import { talents } from "../../data/talents";
 import TooltipText from "../../components/tooltips/tooltipText";
 import MonsterSpell from "./monsterSpell";
@@ -100,7 +100,7 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
             }
         }
         for(let j = 0; j < monster.abilities.length; j++){
-            description = abilities.find(ability => ability.Name == monster.abilities[j]).Description;
+            description = getAbilityDescription(loadAbility(monster.abilities[j]));
             linkObject = {text: "Abilities Table", link: "/Abilities"};
             output.push(<TooltipText key={j + monster.abilities[j]} displayText={monster.abilities[j]} tooltipText={description} link={linkObject}></TooltipText>);
             if(i + j < totalLength - 1){

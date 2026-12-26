@@ -1,4 +1,5 @@
 import './checklist.css'
+import {hasNumber} from '../../js/numberedAbilities';
 
 export default function ChecklistDisplay({option, currentOptions, setOptions}){
     
@@ -18,11 +19,20 @@ export default function ChecklistDisplay({option, currentOptions, setOptions}){
         }
         setOptions(temp);
     }
+
+    const setNumber = (number) => {
+        setOptions(currentOptions.map(x => x.Name == option.Name ? {...x, number} : x));
+    }
     
     return (
         <div className='checklist-holder'>
             <button className={`checkbox ${isAdded() ? "show-check" : ""}`} onClick={evt => toggleOption(evt)}>{"✔"}</button>
-            <div className="checklist-name">{option.Name}</div>
+            <div className="checklist-name">
+                {option.Name}
+                {hasNumber(option) && isAdded() ? 
+                    <label className="checklist-number">X = <input type="number" value={currentOptions.find(x => x.Name == option.Name).number ?? ""} onChange={e => setNumber(e.target.value)} min="1" step="1"></input></label>
+                : null}
+            </div>
             <div className='checklist-description'>{option.Description}</div>
         </div>
     )
