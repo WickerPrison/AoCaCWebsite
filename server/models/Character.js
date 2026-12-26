@@ -11,7 +11,8 @@ const characterSchema = new Schema(
         name:{
             type: String,
             default: "New Character",
-            trim: true
+            trim: true,
+            required: true
         },
         race:{
             type: String,
