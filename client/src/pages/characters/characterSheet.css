@@ -316,8 +316,29 @@
     padding: 1.1rem 1.25rem;
 }
 
-#character-sheet .save-button{
+/* at the end of the sheet */
+#character-sheet .save-status{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
     justify-self: start;
+    padding: .5rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: .375rem;
+    background: var(--sheet);
+    color: var(--ink);
+}
+
+/* a problem stays at the bottom of the window, wherever the sheet is scrolled to */
+#character-sheet .save-problem{
+    position: sticky;
+    bottom: .75rem;
+    z-index: 1;
+}
+
+#character-sheet .save-status p{
+    margin: 0;
 }
 
 /* ---------- Smaller screens ---------- */

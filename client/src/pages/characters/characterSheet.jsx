@@ -3,6 +3,7 @@ import {useParams} from 'react-router-dom';
 import SiteHeader from '../../components/headerComponents/siteHeader';
 import PageHeading from '../../components/headerComponents/pageHeading';
 import characterRequest from './characterRequest';
+import useAutoSave, {SaveStatus} from './useAutoSave';
 import Identity from './sheet/identity';
 import Stats from './sheet/stats';
 import Skills from './sheet/skills';
@@ -13,14 +14,14 @@ import './characterSheet.css';
 export default function CharacterSheet(){
     const {id} = useParams();
     const [character, setCharacter] = useState(null);
-    const [saving, setSaving] = useState(false);
-    const [message, setMessage] = useState("");
+    const [loadError, setLoadError] = useState("");
+    const {save, saveNow, status, error} = useAutoSave(id);
 
     useEffect(() => {
         async function getCharacter(){
             const {data, error} = await characterRequest('GET', id);
             setCharacter(data);
-            setMessage(error);
+            setLoadError(error);
         }
         getCharacter();
     }, [id])
@@ -28,7 +29,13 @@ export default function CharacterSheet(){
     // changes holds only the fields that change, such as {race: "Human"}
     function changeCharacter(changes){
         setCharacter(current => ({...current, ...changes}));
-        setMessage("");
+
+        const toSave = {...changes};
+        // Lines where no class was chosen stay on the page but aren't saved
+        if(toSave.classes) toSave.classes = toSave.classes.filter(Boolean);
+        // A character always has a name, so a blank one isn't saved
+        if(toSave.name?.trim() === "") toSave.name = undefined;
+        save(toSave);
     }
 
     function changeField(evt){
@@ -36,16 +43,15 @@ export default function CharacterSheet(){
         changeCharacter({[name]: value});
     }
 
-    async function saveCharacter(evt){
-        evt.preventDefault();
-        setSaving(true);
-        // Lines where no class was chosen aren't kept
-        const classes = character.classes.filter(Boolean);
-        changeCharacter({classes});
-        const {error} = await characterRequest('PUT', id, {...character, classes});
-        setMessage(error || "Saved");
-        setSaving(false);
+    // Something the player has to act on, or blank
+    function getProblem(){
+        if(status === SaveStatus.FAILED) return `Not saved. ${error}`;
+        if(!character.name.trim()) return "The character needs a name. The old one is kept until you type a new one.";
+        return "";
     }
+
+    const problem = character ? getProblem() : "";
+    const progress = status === SaveStatus.WAITING ? "Saving…" : "All changes saved";
 
     return (
         <main id="character-sheet">
@@ -53,18 +59,17 @@ export default function CharacterSheet(){
             <PageHeading title="Character Sheet"/>
             {character ? (
                 <>
-                    {/* Resistances and weapons stay outside the form, so that Enter in their popups doesn't save the character */}
-                    <form id="character-form" onSubmit={saveCharacter}>
-                        <Identity character={character} changeField={changeField} changeCharacter={changeCharacter}/>
-                        <Stats/>
-                        <Skills/>
-                    </form>
+                    <Identity character={character} changeField={changeField} changeCharacter={changeCharacter}/>
+                    <Stats/>
+                    <Skills/>
                     <Resistances/>
                     <Weapons/>
-                    <button form="character-form" className="btn btn-main save-button" disabled={saving}>Save</button>
+                    <div className={`save-status ${problem ? "save-problem" : ""}`}>
+                        <p role="status">{problem || progress}</p>
+                        {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}
+                    </div>
                 </>
-            ) : null}
-            <p role="status">{message}</p>
+            ) : <p role="status">{loadError}</p>}
         </main>
     );
 }
