@@ -131,17 +131,11 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
     }
 
     function setResistances(){
-        let outputString = "";
-        if(monster.immunitiesString){
-            outputString += "<strong>Immunities:</strong> " + monster.immunitiesString + " ";
-        }
-        if(monster.resistances){
-            outputString += "<strong>Resistances:</strong> " + monster.resistances + " ";
-        }
-        if(monster.weaknesses){
-            outputString += "<strong>Weaknesses:</strong> " + monster.weaknesses + " ";
-        }
-        return outputString;
+        return (<>
+            {monster.immunitiesString ? <><strong>Immunities:</strong> {monster.immunitiesString} </> :null}
+            {monster.resistances ? <><strong>Resistances:</strong> {monster.resistances} </> :null}
+            {monster.weaknesses ? <><strong>Weaknesses:</strong> {monster.weaknesses} </> :null}
+        </>);
     }
 
     function updateMonsterStat(stat, value){
@@ -207,7 +201,7 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
                 </div>
                 <div className="phone-line"></div>
                 <div className="stat-text">
-                    <div className="immunities" dangerouslySetInnerHTML={{__html: setResistances()}}></div>
+                    <div className="immunities">{setResistances()}</div>
 
                     {monster.skills.length > 0 
                     ?<div className="skills"><strong>Skills: </strong>

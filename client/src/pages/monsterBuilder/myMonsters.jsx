@@ -47,7 +47,10 @@ export default function MyMonsters(){
         try{
             const response = await fetch(getUrl() + '/api/monsters/myMonsters/' + auth.getProfile().data.username, {
                 method: 'GET',
-                headers: { 'Content-Type': 'application/json' }
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': "token " + auth.getToken()
+                }
             })
 
             const data = await response.json();

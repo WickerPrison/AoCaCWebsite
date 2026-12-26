@@ -22,8 +22,7 @@ export default async function SubmitAttack(evt, method, name, skill, specialAttr
         halfAttribute: halfAttribute,
         properties: properties,
         public: makePublic,
-        official: official,
-        username: auth.getProfile().data.username
+        official: official
     }
 
     if(_id != ""){
@@ -33,7 +32,10 @@ export default async function SubmitAttack(evt, method, name, skill, specialAttr
     const response = await fetch(getUrl() + '/api/monsters/attack', {
         method: method,
         mode: 'cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': "token " + auth.getToken()
+        },
         body: JSON.stringify(output)
     })
 
@@ -47,5 +49,11 @@ export default async function SubmitAttack(evt, method, name, skill, specialAttr
         else if(res == "Attack name taken"){
             alert("Error. This attack name is already in use.")
         }
+    }
+    else if(response.status == 401){
+        alert("Your login has expired. Log in again in another tab, then come back here and try again.");
+    }
+    else{
+        alert("The attack could not be saved");
     }
 }

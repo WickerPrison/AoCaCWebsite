@@ -166,7 +166,6 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
         specialFeatures: data.specialFeatures,
         parts: data.parts.map(formatPart),
         public: data.makePublic,
-        username: auth.getProfile().data.username,
         official: data.official
     }
 
@@ -175,7 +174,10 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
             response = await fetch(getUrl() + '/api/monsters/', {
             method: 'POST',
             mode: 'cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': "token " + auth.getToken()
+            },
             body: JSON.stringify(output)
         })
     }
@@ -184,7 +186,10 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
             response = await fetch(getUrl() + '/api/monsters/', {
             method: 'PUT',
             mode: 'cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': "token " + auth.getToken()
+            },
             body: JSON.stringify(output)
         })
     }
@@ -202,6 +207,9 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
         else{
             alert("The monster could not be saved")
         }
+    }
+    else if(response.status == 401){
+        alert("Your login has expired. Log in again in another tab, then come back here and try again.")
     }
     else{
         alert("The monster could not be saved")
