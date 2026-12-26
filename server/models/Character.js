@@ -50,6 +50,25 @@ const skillSchema = new Schema(
     { _id: false }
 );
 
+// Above 0 is a resistance and below 0 is a weakness
+const resistWeakSchema = new Schema(
+    {
+        name:{
+            type: String,
+            required: true
+        },
+        value:{
+            type: Number,
+            default: 0,
+            validate: {
+                validator: Number.isInteger,
+                message: "Resistances and weaknesses must be whole numbers"
+            }
+        }
+    },
+    { _id: false }
+);
+
 const characterSchema = new Schema(
     {
         owner:{
@@ -121,7 +140,31 @@ const characterSchema = new Schema(
         otherSkill:{
             type: skillSchema,
             default: () => ({})
-        }
+        },
+
+        // The same names as on a monster, so that the same code can read both
+        conditionImmunities:{
+            type: [String],
+            default: []
+        },
+        damageImmunities:{
+            type: [String],
+            default: []
+        },
+        customImmunities:{
+            type: String,
+            default: ""
+        },
+        resistWeakArray:{
+            type: [resistWeakSchema],
+            default: []
+        },
+
+        // Links to attacks in the database, both standard weapons and custom ones
+        attacks:[{
+            type: Schema.Types.ObjectId,
+            ref: "attack"
+        }]
     }
 )
 
