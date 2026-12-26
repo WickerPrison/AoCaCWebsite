@@ -3,16 +3,18 @@ import { useEffect, useState, useRef } from 'react';
 import { ResultData, RollData, rollDice, upgradeRoll } from '../js/rollDice';
 import DieInput from './dieInput';
 import RollResults from './rollResults';
+import RollStats from './rollStats';
 
 export default function Roll({roll, update, fixedCard=false, initStuff=null}){
     let [results, setResults] = useState(new ResultData());
     let [d10val, setd10val] = useState('-');
     let [useForInit, setUseForInit] = useState(false);
+    let [showStats, setShowStats] = useState(false);
 
-    // The popup also closes with Escape
+    // The popup also closes with Escape, unless Escape is closing the stats that are open over it
     useEffect(() => {
         if(!fixedCard) return;
-        const onKey = evt => { if(evt.key === "Escape") update.removeRoll(roll.index); };
+        const onKey = evt => { if(evt.key === "Escape" && !showStats) update.removeRoll(roll.index); };
         document.addEventListener("keydown", onKey);
         return () => document.removeEventListener("keydown", onKey);
     });
@@ -111,9 +113,11 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null}){
             <div className="button-box">
                 <button className="btn btn-quiet clear" onClick={clearRoll}>Clear</button>
                 <button className="btn btn-quiet apply-upgrades" onClick={applyUpgrades}>Apply Upgrades</button>
+                <button className="btn btn-quiet view-stats" onClick={() => setShowStats(true)}>View Stats</button>
                 <button className="btn btn-main roll-dice" onClick={performRoll}>Roll Dice</button>
             </div>
             <RollResults results={results}/>
+            {showStats ? <RollStats roll={roll} onClose={() => setShowStats(false)}/> : null}
         </section>
         </>
     )
