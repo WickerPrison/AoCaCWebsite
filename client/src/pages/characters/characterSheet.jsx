@@ -60,7 +60,7 @@ export default function CharacterSheet(){
             {character ? (
                 <>
                     <Identity character={character} changeField={changeField} changeCharacter={changeCharacter}/>
-                    <Stats/>
+                    <Stats character={character} changeCharacter={changeCharacter}/>
                     <Skills/>
                     <Resistances/>
                     <Weapons/>

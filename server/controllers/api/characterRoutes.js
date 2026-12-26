@@ -2,6 +2,21 @@ const router = require('express').Router();
 const {Character} = require('../../models');
 const { authMiddleware, requireLogin } = require('../../Utils/auth');
 
+// The fields that a player can change. The owner isn't one, so nobody can give a character to another user.
+const editableFields = [
+    "name", "playerName", "race", "classes", "field", "xp",
+    "agility", "brawn", "cunning", "intellect", "presence", "willpower",
+    "meleeDefense", "rangedDefense",
+    "hp", "maxHp", "temporaryHp", "stamina", "maxStamina",
+    "movementPoints", "healingResistance", "damageReduction",
+    "customName", "customValue", "customMax"
+];
+
+// Only the editable fields that were sent. The sheet sends just the ones that changed.
+function getChanges(body){
+    return Object.fromEntries(editableFields.filter(name => name in body).map(name => [name, body[name]]));
+}
+
 router.get('/', authMiddleware, requireLogin, async (req, res) => {
     try{
         res.json(await Character.find({owner: req.user._id}).sort("_id"));
@@ -39,11 +54,9 @@ router.get('/:id', authMiddleware, requireLogin, async (req, res) => {
 
 router.put('/:id', authMiddleware, requireLogin, async (req, res) => {
     try{
-        // Only these fields, so that nobody can give a character to another user
-        const {name, playerName, race, classes, field, xp} = req.body;
         const character = await Character.findOneAndUpdate(
             {_id: req.params.id, owner: req.user._id},
-            {$set: {name, playerName, race, classes, field, xp}},
+            {$set: getChanges(req.body)},
             {new: true, runValidators: true}
         );
         if(!character){
