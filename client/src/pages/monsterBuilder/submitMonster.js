@@ -1,5 +1,6 @@
 import auth from '../../utils/auth';
 import getUrl from '../../utils/getUrl';
+import {getAbilityName, hasNumber, isValidNumber} from '../../js/numberedAbilities';
 
 export default async function SubmitMonster(evt, data, resetStates, monsterId = null){
     evt.preventDefault();
@@ -11,6 +12,12 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
 
     if(data.parts.some(part => !part.name || part.hp === "")){
         alert("Every part needs a name and HP");
+        return;
+    }
+
+    const missingNumber = data.abilities.find(ability => hasNumber(ability) && !isValidNumber(ability.number));
+    if(missingNumber){
+        alert(`${missingNumber.Name} needs X to be a whole number of 1 or more`);
         return;
     }
 
@@ -162,7 +169,7 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
         attacks: formatAttackIds(),
         spells: data.spells,
         talents: data.talents.map(talent => ({Name:talent.Name, ranks:talent.ranks})),
-        abilities: data.abilities.map(ability => ability.Name),
+        abilities: data.abilities.map(getAbilityName),
         specialFeatures: data.specialFeatures,
         parts: data.parts.map(formatPart),
         public: data.makePublic,

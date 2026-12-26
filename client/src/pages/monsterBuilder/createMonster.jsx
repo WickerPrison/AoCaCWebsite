@@ -13,6 +13,7 @@ import FlexibleTextarea from '../../components/flexibleTextarea';
 import auth from '../../utils/auth';
 import Checklist from '../../components/checklist/checklist';
 import TalentsSelector from './talentsSelector';
+import {getAbilityName, loadAbility} from '../../js/numberedAbilities';
 import AddSpells from './addSpells';
 import MultiPartSection, { loadPart } from './multiPartSection';
 
@@ -140,7 +141,7 @@ export default function CreateMonster({editMonster, resetStateFunction = null}){
                 talents.push(talent);
             }
             setTalents(talents);
-            setAbilities(editMonster.abilities.map(monsterAbility => abilitiesList.find(ability => ability.Name == monsterAbility)));
+            setAbilities(editMonster.abilities.map(loadAbility));
             setSpecialFeatures(editMonster.specialFeatures);
             setSkills(editMonster.skills);
             setConditionImmunities(editMonster.conditionImmunities);
@@ -214,7 +215,7 @@ export default function CreateMonster({editMonster, resetStateFunction = null}){
         if(combined[index].ranks > 1){
             return combined[index].Name + ` (${combined[index].ranks} ranks)`;
         } 
-        else return combined[index].Name;
+        else return getAbilityName(combined[index]);
     }
 
     return (

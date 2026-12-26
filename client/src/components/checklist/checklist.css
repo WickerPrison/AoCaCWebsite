@@ -26,6 +26,11 @@
     flex: 20% 0 0;
 }
 
+.checklist .checklist-holder .checklist-number{
+    display: block;
+    white-space: nowrap;
+}
+
 .checklist .checklist-holder .attack-stats-1,
 .checklist .checklist-holder .attack-stats-2{
     flex: 20% 0 0;
