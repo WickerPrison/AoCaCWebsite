@@ -40,10 +40,10 @@ router.get('/:id', authMiddleware, requireLogin, async (req, res) => {
 router.put('/:id', authMiddleware, requireLogin, async (req, res) => {
     try{
         // Only these fields, so that nobody can give a character to another user
-        const {name, race, class: className, xp} = req.body;
+        const {name, playerName, race, classes, field, xp} = req.body;
         const character = await Character.findOneAndUpdate(
             {_id: req.params.id, owner: req.user._id},
-            {$set: {name, race, class: className, xp}},
+            {$set: {name, playerName, race, classes, field, xp}},
             {new: true, runValidators: true}
         );
         if(!character){
@@ -77,4 +77,4 @@ router.delete('/:id', authMiddleware, requireLogin, async (req, res) => {
     }
 });
 
-module.exports = router;
+module.exports = router;

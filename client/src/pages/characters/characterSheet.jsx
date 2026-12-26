@@ -25,16 +25,24 @@ export default function CharacterSheet(){
         getCharacter();
     }, [id])
 
+    // changes holds only the fields that change, such as {race: "Human"}
+    function changeCharacter(changes){
+        setCharacter(current => ({...current, ...changes}));
+        setMessage("");
+    }
+
     function changeField(evt){
         const {name, value} = evt.target;
-        setCharacter(current => ({...current, [name]: value}));
-        setMessage("");
+        changeCharacter({[name]: value});
     }
 
     async function saveCharacter(evt){
         evt.preventDefault();
         setSaving(true);
-        const {error} = await characterRequest('PUT', id, character);
+        // Lines where no class was chosen aren't kept
+        const classes = character.classes.filter(Boolean);
+        changeCharacter({classes});
+        const {error} = await characterRequest('PUT', id, {...character, classes});
         setMessage(error || "Saved");
         setSaving(false);
     }
@@ -47,7 +55,7 @@ export default function CharacterSheet(){
                 <>
                     {/* Resistances and weapons stay outside the form, so that Enter in their popups doesn't save the character */}
                     <form id="character-form" onSubmit={saveCharacter}>
-                        <Identity character={character} changeField={changeField}/>
+                        <Identity character={character} changeField={changeField} changeCharacter={changeCharacter}/>
                         <Stats/>
                         <Skills/>
                     </form>

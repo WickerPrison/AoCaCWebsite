@@ -39,11 +39,21 @@ const characterSchema = new Schema(
             trim: true,
             required: true
         },
+        playerName:{
+            type: String,
+            default: "",
+            trim: true
+        },
         race:{
             type: String,
             default: ""
         },
-        class:{
+        // In the order they were chosen. The first one decides the field.
+        classes:{
+            type: [String],
+            default: []
+        },
+        field:{
             type: String,
             default: ""
         },
