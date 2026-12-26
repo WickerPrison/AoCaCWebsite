@@ -10,6 +10,15 @@ export default function DiceRoller() {
     let [rolls, setRolls] = useState([]);
 
     let hasLoaded = useRef(false);
+    let rollsHolder = useRef(null);
+    let addedRoll = useRef(false);
+
+    // A new roll goes to the end of the list, which can be off the screen
+    useEffect(() => {
+        if(!addedRoll.current) return;
+        addedRoll.current = false;
+        rollsHolder.current.lastElementChild.scrollIntoView({block: "nearest"});
+    }, [rolls])
 
     useEffect(() => {
         async function getData(){
@@ -57,6 +66,7 @@ export default function DiceRoller() {
         let newRoll = new RollData()
         newRoll.name = "New Roll";
         newRoll.index = rolls.length;
+        addedRoll.current = true;
         setRolls([...rolls, newRoll]);
     }
 
@@ -107,7 +117,7 @@ export default function DiceRoller() {
                 {rolls.length > 0 ? <button id="clear-all" className="btn btn-page" onClick={() => setRolls([])}>Clear All</button> : null}
             </div>
 
-            <section id="rolls-holder">
+            <section id="rolls-holder" ref={rollsHolder}>
                 {rolls.map((roller, index) => <Roll roll={roller} update={updateMethods} key={index}/>)}
             </section>
         </main>

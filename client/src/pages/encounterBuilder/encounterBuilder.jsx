@@ -62,6 +62,8 @@ export default function EncounterBuilder(){
                     let monster = data.monsters.find(monster => {
                         return monster._id == data.encounterData[i].monster;
                     });
+                    // The monster may have been deleted or made private since the encounter was saved
+                    if(!monster) continue;
                     let newMonster = new MonsterData();
                     newMonster.id = crypto.randomUUID();
                     newMonster.monster = monster;
@@ -69,7 +71,7 @@ export default function EncounterBuilder(){
                     newMonster.stamina = data.encounterData[i].stamina;
                     newMonster.parts = [];
                     // The monster's parts may have changed since the encounter was saved
-                    let monsterParts = monster ? monster.parts : [];
+                    let monsterParts = monster.parts;
                     for(let j = 0; j < monsterParts.length; j++){
                         let savedPart = data.encounterData[i].partsData.find(part => part.id == monsterParts[j]._id);
                         let part = new MonsterPartData();

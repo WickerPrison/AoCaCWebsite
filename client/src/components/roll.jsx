@@ -9,6 +9,14 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null}){
     let [d10val, setd10val] = useState('-');
     let [useForInit, setUseForInit] = useState(false);
 
+    // The popup also closes with Escape
+    useEffect(() => {
+        if(!fixedCard) return;
+        const onKey = evt => { if(evt.key === "Escape") update.removeRoll(roll.index); };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    });
+
     function updateRoll(dieType, value){
         let temp = {...roll};
         temp[dieType] = value;
@@ -65,6 +73,8 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null}){
     };
 
     return (
+        <>
+        {fixedCard ? <div className="roll-backdrop" onClick={() => update.removeRoll(roll.index)}></div> : null}
         <section id="dice-roller" className={`sheet roll-box ${fixedCard ? "roll-popup" : ""}`}>
             <div className="sheet-cap">
                 <input className="roll-title" type="text" aria-label="Name of this roll" value={roll.name} onChange={e => update.updateName(roll.index, e.target.value)}/>
@@ -105,5 +115,6 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null}){
             </div>
             <RollResults results={results}/>
         </section>
+        </>
     )
 }

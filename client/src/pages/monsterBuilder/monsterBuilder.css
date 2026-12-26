@@ -205,6 +205,20 @@
     flex: none;
 }
 
+/* with a mouse, the description never blocks the spells under it */
+@media (hover: hover){
+    #monster-builder .spell-toggle .tooltip{
+        pointer-events: none;
+    }
+}
+
+/* on a touch screen it follows the last tap, so a tap can close it */
+@media (hover: none){
+    #monster-builder .spell-toggle .tooltip-text:not(:focus-within) .tooltip{
+        display: none;
+    }
+}
+
 #monster-builder .attack-list > * + *{
     border-top: 1px solid var(--rule);
 }

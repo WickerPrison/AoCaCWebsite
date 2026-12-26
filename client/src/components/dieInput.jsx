@@ -5,7 +5,11 @@ import { useId } from 'react';
 export default function DieInput({label, picture, className, value, min = 0, max = Infinity, onChange}){
     const id = useId();
     const number = Number(value) || 0;
-    const step = change => onChange(Math.min(max, Math.max(min ?? -Infinity, number + change)));
+
+    function step(change){
+        const next = Math.min(max, Math.max(min ?? -Infinity, number + change));
+        if(next !== number) onChange(next);
+    }
 
     return (
         <div className="die-input">

@@ -17,6 +17,18 @@ export default function AddSpells({hasSpells, setHasSpells, spells, setSpells}){
         setSpells(temp);
     }
 
+    // A click on a name also opens its description. It closes again when the mouse leaves, so that it doesn't cover the other spells.
+    function closeDescription(evt){
+        const name = evt.currentTarget.querySelector(".tooltip-text");
+        if(name.contains(document.activeElement)) document.activeElement.blur();
+    }
+
+    function clickSpell(evt, spell){
+        // On a phone, a tap on the opened description only closes it
+        if(evt.target.closest(".tooltip")) closeDescription(evt);
+        else toggleSpellEffect(spell);
+    }
+
     return (
         <>
             <CheckField label="Has Spells" checked={hasSpells} onChange={() => setHasSpells(!hasSpells)}/>
@@ -27,7 +39,7 @@ export default function AddSpells({hasSpells, setHasSpells, spells, setSpells}){
                             <h3>{tier}</h3>
                             <ul>
                                 {spellEffects[tier.toLowerCase()].map(spell => (
-                                    <li key={spell.Name} className="spell-toggle" onClick={() => toggleSpellEffect(spell)}>
+                                    <li key={spell.Name} className="spell-toggle" onClick={evt => clickSpell(evt, spell)} onPointerLeave={evt => { if(evt.pointerType === "mouse") closeDescription(evt); }}>
                                         <button type="button" className={`checkbox ${spells.includes(spell.Name) ? "show-check" : ""}`} aria-label={spell.Name} aria-pressed={spells.includes(spell.Name)}>{"✔"}</button>
                                         <TooltipText displayText={spell.Name} tooltipText={[
                                             `Duration: ${spell.Duration}`,
