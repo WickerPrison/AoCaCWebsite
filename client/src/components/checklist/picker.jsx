@@ -2,7 +2,8 @@ import './checklist.css';
 import {useEffect, useRef} from 'react';
 
 // A box over the page with a long list to choose from. Escape, the X and Done all close it.
-export default function Picker({title, onClose, children}){
+// Pass actions to put other buttons in place of Done.
+export default function Picker({title, onClose, children, actions = null}){
     const dialog = useRef(null);
     const close = () => dialog.current.close();
 
@@ -18,7 +19,7 @@ export default function Picker({title, onClose, children}){
             </div>
             <div className="picker-body">{children}</div>
             <div className="picker-actions">
-                <button type="button" className="btn btn-main" onClick={close}>Done</button>
+                {actions ?? <button type="button" className="btn btn-main" onClick={close}>Done</button>}
             </div>
         </dialog>
     )

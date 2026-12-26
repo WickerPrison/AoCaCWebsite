@@ -153,6 +153,7 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
                 <Vital label="Silhouette" value={monster.sil}/>
                 <Vital label="Move. Pts." value={monster.speed}/>
             </div>
+            {monsterData ? <button className="small-button deal-damage" onClick={() => updateMethods.openDamage(monsterData.id)}>Deal Damage</button> : null}
 
             <div className="attributes">
                 {attributes.map(attribute => (

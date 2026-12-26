@@ -10,6 +10,7 @@ import { RollData } from '../../js/rollDice';
 import getUrl from '../../utils/getUrl';
 import auth from '../../utils/auth';
 import InitiativeTracker from './initiativeTracker';
+import DamagePopup from './damagePopup';
 
 function initData(){
     this.name = "";
@@ -40,6 +41,7 @@ export default function EncounterBuilder(){
     let [monsterDict, setMonsterDict] = useState([]);
     let [currentMonster, setCurrentMonster] = useState([]);
     let [initEntries, setInitEntries] = useState([]);
+    let [damagedId, setDamagedId] = useState(null);
 
     let hasLoaded = useRef(false);
 
@@ -104,6 +106,7 @@ export default function EncounterBuilder(){
     const updateMethods = {
         setRoll,
         setShowRoll,
+        openDamage: setDamagedId,
         updateMonster(newMonster){
             const updatedMonsters = monsters.map(m => {
                 if(m.id == newMonster.id){
@@ -206,6 +209,8 @@ export default function EncounterBuilder(){
         setMonsters([...monsters, newMonster])
     }
 
+    const damagedMonster = monsters.find(monster => monster.id == damagedId);
+
     return (
         <main className='monster-manual encounter-builder'>
             <FixedHeader/>
@@ -234,6 +239,7 @@ export default function EncounterBuilder(){
                 </div>
             </div>
             {showRoll ? <Roll roll={roll} fixedCard={true} update={updateRollMethods} initStuff={{initData: initData, initEntries: initEntries, setInitEntries: setInitEntries}}/>:null}
+            {damagedMonster ? <DamagePopup monsterData={damagedMonster} updateMonster={updateMethods.updateMonster} onClose={() => setDamagedId(null)}/> : null}
             <footer></footer>
         </main>
     )

@@ -98,6 +98,10 @@
     font-weight: 700;
 }
 
+.monster-card .deal-damage{
+    margin: .75rem 1.25rem 0;
+}
+
 .monster-card .attributes{
     display: grid;
     grid-template-columns: repeat(6, 1fr);

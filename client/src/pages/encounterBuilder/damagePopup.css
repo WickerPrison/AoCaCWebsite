@@ -1,0 +1,80 @@
+.picker:has(.damage-form){
+    max-width: 32rem;
+}
+
+.damage-form{
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+
+.damage-field{
+    display: grid;
+    gap: .25rem;
+    color: var(--ink-soft);
+    font-size: .9375rem;
+}
+
+.damage-field :is(input[type='number'], select){
+    width: 100%;
+    min-height: 2.5rem;
+}
+
+.damage-field input:disabled{
+    opacity: .5;
+}
+
+.damage-row{
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: end;
+    gap: .75rem;
+}
+
+.damage-row:has(.close-button){
+    grid-template-columns: 7rem minmax(0, 1fr) 2rem;
+}
+
+.damage-row .close-button{
+    position: static;
+    height: 2.5rem;
+    color: var(--ink);
+}
+
+.damage-form .add-damage{
+    justify-self: start;
+}
+
+.damage-options{
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: end;
+    gap: .75rem;
+}
+
+.damage-checks{
+    display: grid;
+    align-content: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+}
+
+.damage-note{
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: .9375rem;
+}
+
+.damage-preview{
+    padding: .75rem 1rem;
+    border-radius: 4px;
+    background: var(--inset);
+    font-size: .9375rem;
+}
+
+.damage-preview strong{
+    display: block;
+    margin-top: .25rem;
+    color: var(--heading);
+    font-size: 1.0625rem;
+}
