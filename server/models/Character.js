@@ -25,6 +25,31 @@ function optionalWholeNumber(label){
     };
 }
 
+// One line of the skills on the sheet
+const skillSchema = new Schema(
+    {
+        name:{
+            type: String,
+            default: "",
+            trim: true
+        },
+        classSkill:{
+            type: Boolean,
+            default: false
+        },
+        specialProficiency:{
+            type: Boolean,
+            default: false
+        },
+        ranks: wholeNumber("Ranks"),
+        notes:{
+            type: String,
+            default: ""
+        }
+    },
+    { _id: false }
+);
+
 const characterSchema = new Schema(
     {
         owner:{
@@ -85,7 +110,18 @@ const characterSchema = new Schema(
             trim: true
         },
         customValue: optionalWholeNumber("The custom value"),
-        customMax: optionalWholeNumber("The custom maximum")
+        customMax: optionalWholeNumber("The custom maximum"),
+
+        // Only the skills that the player has filled in
+        skills:{
+            type: [skillSchema],
+            default: []
+        },
+        // The blank Knowledge line, where the player types the skill's name
+        otherSkill:{
+            type: skillSchema,
+            default: () => ({})
+        }
     }
 )
 
