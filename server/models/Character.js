@@ -69,6 +69,21 @@ const resistWeakSchema = new Schema(
     { _id: false }
 );
 
+// A condition, disease or level of exhaustion. The duration is text, such as "2 days" or "Until cured".
+const conditionSchema = new Schema(
+    {
+        duration:{
+            type: String,
+            default: ""
+        },
+        description:{
+            type: String,
+            default: ""
+        }
+    },
+    { _id: false }
+);
+
 const characterSchema = new Schema(
     {
         owner:{
@@ -164,7 +179,18 @@ const characterSchema = new Schema(
         attacks:[{
             type: Schema.Types.ObjectId,
             ref: "attack"
-        }]
+        }],
+
+        // Only the names, because the severity and effects are in the critical injuries table.
+        // The same injury can be in the list more than once.
+        criticalInjuries:{
+            type: [String],
+            default: []
+        },
+        conditions:{
+            type: [conditionSchema],
+            default: []
+        }
     }
 )
 
