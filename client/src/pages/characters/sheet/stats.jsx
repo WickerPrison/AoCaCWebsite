@@ -5,7 +5,7 @@ const attributes = ["Agility", "Brawn", "Cunning", "Intellect", "Presence", "Wil
 // The numbers looked up most in play: attributes and defenses on top, then Hit Points, Stamina and the rest
 export default function Stats({character, changeCharacter}){
     // What every number box needs
-    const sheet = {character, changeCharacter};
+    const sheet = {values: character, changeValues: changeCharacter};
 
     return (
         <section className="sheet stats" aria-label="Attributes and health">
@@ -61,8 +61,8 @@ function CustomStat(sheet){
                 className="custom-name"
                 aria-label="Name of a custom value"
                 placeholder="Custom"
-                value={sheet.character.customName}
-                onChange={evt => sheet.changeCharacter({customName: evt.target.value})}
+                value={sheet.values.customName}
+                onChange={evt => sheet.changeValues({customName: evt.target.value})}
             />
             <span className="stat-numbers">
                 <NumberInput name="customValue" optional aria-label="Custom value" {...sheet}/>

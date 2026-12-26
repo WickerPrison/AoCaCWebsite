@@ -61,7 +61,7 @@ export default function CharacterSheet(){
                 <>
                     <Identity character={character} changeField={changeField} changeCharacter={changeCharacter}/>
                     <Stats character={character} changeCharacter={changeCharacter}/>
-                    <Skills/>
+                    <Skills character={character} changeCharacter={changeCharacter}/>
                     <Resistances/>
                     <Weapons/>
                     <div className={`save-status ${problem ? "save-problem" : ""}`}>

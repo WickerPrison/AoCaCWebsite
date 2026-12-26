@@ -9,7 +9,8 @@ const editableFields = [
     "meleeDefense", "rangedDefense",
     "hp", "maxHp", "temporaryHp", "stamina", "maxStamina",
     "movementPoints", "healingResistance", "damageReduction",
-    "customName", "customValue", "customMax"
+    "customName", "customValue", "customMax",
+    "skills", "otherSkill"
 ];
 
 // Only the editable fields that were sent. The sheet sends just the ones that changed.
