@@ -108,7 +108,7 @@
 }
 
 #spell-builder .remove-effect:hover{
-    color: black;
+    color: var(--link);
 }
 
 #spell-builder .description{

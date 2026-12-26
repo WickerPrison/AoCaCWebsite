@@ -54,6 +54,7 @@
         grid-template-columns: 46% 25% 25%;
         grid-template-rows: 1.5rem;
         column-gap: 2%;
+        padding: 1rem;
     }
 
     .band{
@@ -63,6 +64,10 @@
         height: 3rem;
         z-index: 1;
         top: 0;
+    }
+
+    #talent-list .header-element{
+        white-space: nowrap;
     }
 
     #talent-list .talent-description{

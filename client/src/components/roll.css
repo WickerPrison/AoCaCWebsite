@@ -53,7 +53,7 @@
 }
 
 #dice-roller .remove-button:hover{
-    color: black;
+    color: var(--link);
     cursor: pointer;
 }
 

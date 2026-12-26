@@ -145,7 +145,7 @@
 
 .monster-manual .clickable-text:hover{
     cursor: pointer;
-    color: black;
+    color: var(--link);
 }
 
 .monster-manual #dice-roll{
@@ -231,7 +231,7 @@
 }
 
 .monster-manual #close-button:hover{
-    color: black;
+    color: var(--link);
     cursor: pointer;
 } */
 
@@ -258,7 +258,7 @@
 .monster-manual .stat-numbers:has(.Intellect:hover) .Intellect-label,
 .monster-manual .stat-numbers:has(.Presence:hover) .Presence-label,
 .monster-manual .stat-numbers:has(.Willpower:hover) .Willpower-label{
-    color: black;
+    color: var(--link);
     cursor: pointer;
 }
 

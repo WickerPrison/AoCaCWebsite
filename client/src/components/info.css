@@ -1,29 +1,23 @@
 .info{
-    font-size: 1rem;
     position: relative;
     display: inline;
+    cursor: help;
 }
 
 .info:focus::after, .info:hover::after{
     content: attr(data-content);
     display: block;
     position: absolute;
-    bottom: 1rem;
-    box-sizing: border-box;
-    font-size: var(--baseTextSize);
-    background-color: var(--silver);
-    color: black;
-    width: 20rem;
+    bottom: 1.6rem;
     left: -9rem;
-    z-index: 2;
-    padding: 0.3rem;
+    z-index: 15;
+    width: 20rem;
+    max-width: 80vw;
+    padding: .75rem .9rem;
+    border: 1px solid var(--rule);
     border-radius: 5px;
-    box-shadow: 0 0px 5px 0.05px black;
-}
-
-@media screen and (max-width: 768px){
-    .info:focus::after, .info:hover::after{
-        width: 10rem;
-        left: -4.5rem;
-    }
+    background: var(--pop);
+    box-shadow: 0 10px 28px rgb(0 0 0 / .35);
+    color: var(--pop-ink);
+    font-size: .875rem;
 }

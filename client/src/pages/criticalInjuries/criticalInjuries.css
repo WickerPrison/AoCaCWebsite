@@ -7,7 +7,7 @@
     background-color: var(--green2);
     color: white;
     width: 12rem;
-    height: 10rem;
+    min-height: 10rem;
     margin: 0 0 auto 5%;
     border-radius: 15px;
     font-size: var(--baseTextSize);
@@ -30,7 +30,7 @@
     grid-template-columns: 50% 50%;
     text-align: right;
     column-gap: 0.2rem;
-    margin-top: -0.5rem;
+    margin-top: 0.25rem;
 }
 
 #crit #rolled-severity div{
@@ -67,7 +67,7 @@
 
 #crit .crit-info{
     position: relative;
-    margin: auto 5% auto 2%;
+    margin: 0 5% auto 2%;
     width: calc(90% - 12rem - 2%);
     max-width: 90%;
     min-height: 10rem;
@@ -183,7 +183,7 @@
     }
 
     #crit .roll-info{
-        height: 6rem;
+        min-height: 6rem;
         row-gap: 0.2rem;
     }
 
@@ -194,7 +194,6 @@
 
     #crit #rolled-severity{
         height: 1.4rem;
-        margin-top: -0.1;
     }
 
     #crit #rolled-severity div{

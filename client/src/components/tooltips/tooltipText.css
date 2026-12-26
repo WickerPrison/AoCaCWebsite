@@ -1,6 +1,6 @@
 .tooltip-text:hover,
 .tooltip-text:active{
-    color: black;
+    color: var(--link);
     cursor: pointer;
     position: relative;
 }
@@ -18,7 +18,7 @@
 
 .tooltip-link:hover,
 .tooltip-text:active{
-    color: var(--green2);
+    color: var(--link);
 }
 
 .tooltip-text:hover .tooltip,
@@ -28,8 +28,8 @@
     left: calc(-10rem + 50%);
     box-sizing: border-box;
     font-size: var(--baseTextSize);
-    background-color: var(--silver);
-    color: black;
+    background-color: var(--pop);
+    color: var(--pop-ink);
     width: 20rem;
     z-index: 2;
     padding: 0.3rem;

@@ -1,0 +1,185 @@
+.site-top{
+    --edge: max(var(--gutter), (100% - var(--page)) / 2);
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+}
+
+.site-header{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    height: var(--bar-h);
+    padding: 0 calc(var(--edge) - .9rem) 0 var(--edge);
+    background: var(--bar);
+    color: var(--bar-ink);
+}
+
+.site-name{
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-right: auto;
+    color: inherit;
+    font: 400 1.35rem/1.1 var(--title);
+}
+
+.site-name img{
+    height: 1.9rem;
+}
+
+.site-name span{
+    text-wrap: balance;
+}
+
+.site-name:hover{
+    text-decoration: none;
+}
+
+.bar-button{
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+    padding: 0 .9rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: 400 .9375rem/1 var(--text);
+    white-space: nowrap;
+}
+
+.bar-button:hover, .bar-button[aria-expanded="true"]{
+    background: rgb(255 255 255 / .14);
+    color: inherit;
+    text-decoration: none;
+}
+
+.bar-button svg{
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.bar-button.mode-toggle{
+    flex: none;
+    justify-content: center;
+    width: 2.5rem;
+    padding: 0;
+}
+
+.mode-toggle svg{
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.section-nav{
+    display: flex;
+    gap: .25rem;
+    height: 2.75rem;
+    padding: 0 calc(var(--edge) - .75rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--bar);
+    color: var(--bar-ink);
+    border-top: 1px solid rgb(255 255 255 / .14);
+}
+
+.section-nav a{
+    display: flex;
+    align-items: center;
+    flex: none;
+    padding: 0 .75rem;
+    color: inherit;
+    opacity: .85;
+    font-size: .9375rem;
+}
+
+.section-nav a:hover{
+    opacity: 1;
+}
+
+.site-menu{
+    position: absolute;
+    inset: var(--bar-h) 0 auto;
+    max-height: calc(100dvh - var(--bar-h));
+    overflow: auto;
+    padding: 1.5rem var(--edge) 2rem;
+    background: var(--sheet);
+    color: var(--ink);
+    box-shadow: 0 24px 48px rgb(0 0 0 / .45);
+}
+
+.menu-groups{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem 2rem;
+    max-width: var(--page);
+    margin: 0 auto;
+}
+
+.menu-classes{
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+}
+
+.site-menu h2{
+    font-size: 1.25rem;
+    color: var(--heading);
+}
+
+.site-menu h3{
+    margin: 0;
+    font: 700 .875rem/1.6 var(--text);
+    color: var(--ink-soft);
+}
+
+.site-menu .menu-classes h2{
+    grid-column: 1 / -1;
+}
+
+.site-menu li a{
+    display: block;
+    padding: .3rem 0;
+    color: var(--ink);
+}
+
+.site-menu li a:hover{
+    color: var(--link);
+}
+
+@media (max-width: 768px){
+    .site-name{
+        font-size: 1.1rem;
+    }
+
+    .site-name img{
+        height: 1.6rem;
+    }
+
+    .bar-button{
+        padding: 0 .6rem;
+    }
+
+    .site-header .bar-login{
+        display: none;
+    }
+
+    .menu-groups, .menu-classes{
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .site-menu li a{
+        padding: .5rem 0;
+    }
+}
+
+@media (min-width: 769px){
+    .menu-login{
+        display: none;
+    }
+}

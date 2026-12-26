@@ -1,7 +1,7 @@
 #talent-tree{
     --borderSize: 4px;
     --paddingSize: 10px;
-    --talentSize: calc(var(--baseTextSize) * 2 + var(--borderSize) + var(--paddingSize));
+    --talentSize: calc(var(--baseTextSize) * 2.5 + var(--borderSize) + var(--paddingSize) * 2);
     --roundedCorners: 10px;
     --tableBorder: black;
     --minScreenWidth: 510px;
@@ -53,7 +53,7 @@
     grid-template-columns: 24% 24% 24% 24%;
     grid-gap: 3% 1%;
     width: 100%;
-    height: calc(var(--talentSize) * 10);
+    height: calc(var(--talentSize) * 7);
     /* flex-direction: column; */
     /* margin: calc(var(--talentSize)/2) 0; */
     margin-top: 0;
@@ -80,7 +80,8 @@
     word-wrap: break-word;
     word-break: break-word;
     text-align: center;
-    vertical-align: middle;
+    line-height: 1.25;
+    align-content: center;
     position: relative;
     height: var(--talentSize);
 }
@@ -96,8 +97,8 @@
     top: 85%;
     /* left: calc(var(--borderSize) * -1); */
     font-size: var(--baseTextSize);
-    background-color: var(--silver);
-    color: black;
+    background-color: var(--pop);
+    color: var(--pop-ink);
     width: 100%;
     left: -4%;
     z-index: 2;
@@ -152,6 +153,7 @@
 @media screen and (max-width: 768px){
     #talent-tree .talent{
         font-size: calc(var(--baseTextSize) * 0.9) ;
+        padding: var(--paddingSize) 2px;
     }
 
     #talent-tree .talent:focus::after, #talent-tree .talent:hover::after{

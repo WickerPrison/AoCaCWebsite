@@ -27,10 +27,14 @@
     width: 100%;
 }
 
+.init-tracker > div:last-child{
+    text-align: center;
+}
+
 .init-tracker .small-button{
     padding: 0.2rem;
     width: 6rem;
-    margin: 0.5rem 2.5rem 0.5rem 2.5rem;
+    margin: 0.5rem 0.6rem;
 }
 
 .init-header{
@@ -45,14 +49,17 @@
 
 .init-tracker .init-entry{
     display: grid;
-    grid-template-columns: 2.5rem 2.5rem 5rem 5rem 5rem 5rem 5rem;
+    grid-template-columns: 2rem 3rem 1fr 3rem 1fr 3.2rem 1fr;
+    align-items: center;
     row-gap: 0.6rem;
     column-gap: 0.3rem;
+    width: calc(100% - 2rem);
     margin: 1rem;
     color: white;
 }
 
 .init-tracker .init-entry .close-button{
+    position: static;
     grid-row: span 2;
     background-color: var(--green);
     width: 2rem;
@@ -64,6 +71,11 @@
 .init-tracker .init-entry input[type="text"]{
     grid-column: span 2;
     width: 100%;
+}
+
+.init-tracker .init-entry input[type="number"]{
+    width: 100%;
+    min-width: 0;
 }
 
 .init-tracker .init-entry label{

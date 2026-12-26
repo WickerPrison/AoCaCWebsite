@@ -4,9 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Age of Conquest and Calamity</title>
+    <script>
+      // Light or dark mode, set before anything is drawn: the saved choice, or else the device's own setting
+      {
+        let mode;
+        try{ mode = localStorage.getItem('mode'); } catch{ /* storage is blocked */ }
+        document.documentElement.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Charm&family=Playball&family=Quintessential&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Quintessential&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

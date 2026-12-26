@@ -11,6 +11,7 @@
 .table .table-header{
     background-color: var(--green);
     margin: 0;
+    padding: 0.4em 0.8em;
     border-top-left-radius: 0.8em;
     border-top-right-radius: 0.8em;
     border-bottom: 2px solid black;

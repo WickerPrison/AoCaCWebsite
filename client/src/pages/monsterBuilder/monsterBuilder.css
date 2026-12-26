@@ -1,15 +1,13 @@
-#monster-builder{
-    position: absolute
-}
-
 #monster-builder #tabs{
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
     width: 100%;
 }
 
 #monster-builder .tab{
-    margin: 0 1rem;
+    margin: 0;
     background-color: var(--green2);
 }
 
@@ -198,6 +196,10 @@
 }
 
 @media screen and (max-width: 768px){
+    #monster-builder #tabs{
+        gap: 0.5rem;
+    }
+
     #create-monster .flex-grid-entries .toggle{
         flex-basis: 4rem;
     }
