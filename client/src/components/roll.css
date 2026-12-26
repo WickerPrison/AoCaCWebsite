@@ -68,7 +68,7 @@
         justify-self: start;
     }
 
-    .roll-box .button-box .clear, .roll-box .button-box .apply-upgrades{
+    .roll-box .button-box .clear, .roll-box .button-box .apply-upgrades, .roll-box .button-box .view-stats{
         flex: 1;
         margin: 0;
         padding-inline: .6rem;

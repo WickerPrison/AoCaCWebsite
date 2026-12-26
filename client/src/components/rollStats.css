@@ -1,0 +1,143 @@
+.picker:has(.roll-stats){
+    max-width: 48rem;
+}
+
+.roll-stats{
+    padding: 1.5rem 1.25rem 1rem;
+}
+
+.roll-stats p{
+    margin: 0;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.stats-summary.output-box{
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0;
+}
+
+.stats-options{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .6rem 2rem;
+    margin-top: 1.25rem;
+}
+
+.stats-switch{
+    display: flex;
+    justify-content: center;
+    gap: .4rem;
+    margin: 1.5rem 0 1.25rem;
+}
+
+.stats-switch button{
+    min-height: 2.4rem;
+    padding: .2rem .9rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--chip-rule);
+    color: var(--ink);
+    font: 400 .9375rem/1.3 var(--text);
+}
+
+.stats-switch button:hover{
+    background: var(--inset);
+}
+
+.stats-switch button[aria-pressed="true"]{
+    background: var(--strong);
+    box-shadow: none;
+    color: var(--strong-ink);
+}
+
+@supports (corner-shape: bevel){
+    .stats-switch button{
+        border-radius: 8px;
+        corner-shape: bevel;
+    }
+}
+
+.stats-chart{
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: .5rem;
+    overflow-x: auto;
+}
+
+.stats-chart li{
+    display: flex;
+    flex: 1 0 2.75rem;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stats-chance{
+    margin-bottom: .25rem;
+    color: var(--ink-soft);
+    font-size: .8125rem;
+}
+
+.stats-bar{
+    width: 1.5rem;
+    height: calc(var(--share) * 14rem);
+    min-height: 1px;
+    border-radius: 4px 4px 0 0;
+    background: var(--link);
+}
+
+.stats-total{
+    align-self: stretch;
+    padding: .35rem 0;
+    border-top: 1px solid var(--rule);
+    font-weight: 700;
+    text-align: center;
+}
+
+.stats-dice.results-holder{
+    gap: .5rem;
+    min-height: 0;
+    margin: 1rem -1.25rem -1rem;
+    padding: .75rem 1.25rem;
+}
+
+.stats-dice.results-holder img{
+    height: 3rem;
+}
+
+.stats-dice.results-holder .square-die{
+    height: 2.4rem;
+}
+
+/* three across is too narrow on a phone for the pictures to sit beside the numbers */
+@media (max-width: 768px){
+    .stats-options{
+        display: grid;
+    }
+
+    .stats-dice.results-holder img{
+        height: 2.25rem;
+    }
+
+    .stats-dice.results-holder .square-die{
+        height: 1.8rem;
+    }
+
+    .stats-summary .output-element{
+        grid-template-columns: auto;
+        justify-content: center;
+        justify-items: center;
+        padding: 0;
+    }
+
+    .stats-summary .output-element img{
+        grid-row: auto;
+        margin-bottom: .25rem;
+    }
+
+    .stats-summary .output-element + .output-element{
+        border-left: 1px solid var(--rule);
+    }
+}
