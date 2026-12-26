@@ -81,7 +81,7 @@ export default function CreateMonster({editMonster, resetStateFunction = null}){
             customImmunities, 
             weakResist, 
             attacks, 
-            spells, 
+            spells: hasSpells ? spells : [], 
             parts: multiPart ? parts : [], 
             official
         }
