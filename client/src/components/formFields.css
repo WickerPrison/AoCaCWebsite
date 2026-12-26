@@ -1,0 +1,138 @@
+/* Labeled fields, number grids and on/off chips. Shared by the Monster Builder and the character sheet's popups. */
+/* ---------- Fields, each with its label on top ---------- */
+:is(#monster-builder, .form-fields) .field, :is(#monster-builder, .form-fields) .chip-field{
+    display: grid;
+    gap: .25rem;
+    min-width: 0;
+}
+
+:is(#monster-builder, .form-fields) .field, :is(#monster-builder, .form-fields) .field-label, :is(#monster-builder, .form-fields) :is(.field-grid, .basic-info) .die-input label{
+    color: var(--ink-soft);
+    font-size: .9375rem;
+}
+
+:is(#monster-builder, .form-fields) .field-label{
+    font-weight: 700;
+}
+
+:is(#monster-builder, .form-fields) .field :is(input, select, textarea){
+    width: 100%;
+    min-height: 2.5rem;
+}
+
+:is(#monster-builder, .form-fields) textarea{
+    padding-block: .45rem;
+    line-height: 1.5;
+    field-sizing: content;
+}
+
+:is(#monster-builder, .form-fields) .field-note{
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: .9375rem;
+}
+
+:is(#monster-builder, .form-fields) .field-note + .field-grid{
+    margin-top: .5rem;
+}
+
+:is(#monster-builder, .form-fields) .field-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem 1.25rem;
+}
+
+:is(#monster-builder, .form-fields) :is(.field-grid, .basic-info) .die-input{
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    gap: .25rem .5rem;
+}
+
+:is(#monster-builder, .form-fields) :is(.field-grid, .basic-info) .die-input label{
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+:is(#monster-builder, .form-fields) .die-picture:empty{
+    display: none;
+}
+
+:is(#monster-builder, .form-fields) :is(.field-grid, .basic-info) .die-picture:empty ~ .stepper{
+    grid-column: 1 / -1;
+}
+
+:is(#monster-builder, .form-fields) .field-grid.six{
+    grid-template-columns: repeat(6, 1fr);
+}
+
+:is(#monster-builder, .form-fields) .field-grid.wide{
+    grid-template-columns: repeat(5, 1fr);
+}
+
+:is(#monster-builder, .form-fields) .field-grid > .check-field{
+    align-self: end;
+    min-height: 2.5rem;
+}
+
+:is(#monster-builder, .form-fields) .check-fields{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+}
+
+:is(#monster-builder, .form-fields) #edit-attack{
+    display: grid;
+    gap: 1.1rem;
+}
+
+/* ---------- Options that are on or off ---------- */
+:is(#monster-builder, .form-fields) .toggle-chips{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+:is(#monster-builder, .form-fields) .toggle-chip{
+    min-height: 2rem;
+    padding: .2rem .8rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--chip-rule);
+    color: var(--ink);
+    font: 400 .9375rem/1.3 var(--text);
+}
+
+:is(#monster-builder, .form-fields) .toggle-chip:hover{
+    background: var(--inset);
+}
+
+:is(#monster-builder, .form-fields) .toggle-chip.on{
+    background: var(--strong);
+    box-shadow: none;
+    color: var(--strong-ink);
+}
+
+@supports (corner-shape: bevel){
+    :is(#monster-builder, .form-fields) .toggle-chip{
+        border-radius: 8px;
+        corner-shape: bevel;
+    }
+}
+
+@media (max-width: 1250px){
+    :is(#monster-builder, .form-fields) .field-grid.six, :is(#monster-builder, .form-fields) .field-grid.wide{
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px){
+    :is(#monster-builder, .form-fields) .field-grid, :is(#monster-builder, .form-fields) .field-grid.six, :is(#monster-builder, .form-fields) .field-grid.wide{
+        grid-template-columns: 1fr 1fr;
+        gap: .9rem 1rem;
+    }
+
+    :is(#monster-builder, .form-fields) .toggle-chip{
+        min-height: 2.4rem;
+    }
+}

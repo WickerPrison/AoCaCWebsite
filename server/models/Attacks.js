@@ -4,8 +4,7 @@ const attackSchema = new Schema(
     {
         name:{
             type: String,
-            required: true,
-            unique: true
+            required: true
         },
         skill:{
             type: String,
@@ -62,6 +61,10 @@ const attackSchema = new Schema(
         }
     }
 )
+
+// Only one public attack can have a name, but every player can have a private attack with that name too
+attackSchema.index({public: 1, name: 1}, {unique: true, partialFilterExpression: {public: true}});
+attackSchema.index({username: 1, name: 1}, {unique: true, partialFilterExpression: {public: false}});
 
 const Attack = model('attack', attackSchema);
 

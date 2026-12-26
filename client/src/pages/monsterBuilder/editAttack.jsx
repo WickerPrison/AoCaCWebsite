@@ -11,7 +11,7 @@ const ranges = ["Engaged", "Extended", "Short", "Medium", "Long", "Extreme", "Ba
 const specialAttributeInfo = "Rarely used. Uses non-standard attribute for roll but not damage."
 const halfAttributeInfo = "Add half of this attribute (rounded up) to damage. Will use Agility instead if attack has Finesse."
 
-export default function EditAttack({getStates}){
+export default function EditAttack({getStates, privateOnly = false}){
     const data = getStates();
     
     function togglePublic(){
@@ -59,10 +59,11 @@ export default function EditAttack({getStates}){
             <label className="field">Properties
                 <input type="text" value={data.properties} onChange={e => data.setProperties(e.target.value)}/>
             </label>
+            {privateOnly ? null :
             <div className="check-fields">
                 <CheckField label="Make Public" checked={data.makePublic} onChange={togglePublic}/>
                 {auth.getProfile().data.isAdmin ? <CheckField label="Make Official" checked={data.official} onChange={toggleOfficial}/> : null}
-            </div>
+            </div>}
         </div>
     )
 }

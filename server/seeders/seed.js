@@ -3,9 +3,22 @@ const {getWeapons} = require('../../data/weaponSeed');
 const {Attack} = require('../models');
 const cleanDB = require('./cleanDB');
 
+// Only one public attack can have a name, and official weapons go first. A player's public attack with that name becomes private.
+async function makeRoom(name){
+  const attack = await Attack.findOne({name, public: true, official: {$ne: true}, username: {$ne: null}});
+  if(!attack) return;
+
+  const hasPrivateOne = await Attack.exists({name, public: false, username: attack.username});
+  attack.public = false;
+  if(hasPrivateOne) attack.name = `${name} (old)`;
+  await attack.save();
+}
 
 db.once('open', async () => {
   try {
+    // Makes the database's own rules for attacks match the model
+    await Attack.syncIndexes();
+
     let weapons = await getWeapons();
     let weaponTypes = ["brawl", "light", "heavy", "ranged"];
     for(let i = 0; i < weaponTypes.length; i++){
@@ -20,7 +33,8 @@ db.once('open', async () => {
         newWeapon.public = true;
         newWeapon.official = true;
         newWeapon.isWeapon = true;
-        await Attack.findOneAndUpdate({name: newWeapon.name}, newWeapon, {upsert: true});
+        await makeRoom(newWeapon.name);
+        await Attack.findOneAndUpdate({name: newWeapon.name, public: true}, newWeapon, {upsert: true});
       }
     }
 

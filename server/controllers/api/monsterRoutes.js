@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const {User, Attack, Monster, Part} = require('../../models');
+const {User, Attack, Monster, Part, Character} = require('../../models');
 const { authMiddleware, requireLogin } = require('../../Utils/auth');
 
 router.get("/", authMiddleware, async (req, res) => {
@@ -169,14 +169,21 @@ function ownedBy(req){
     return filter;
 }
 
+// Public attacks can't share a name. A private attack only can't share one with the same player's other private attacks.
+async function isNameTaken({_id, name, username, public: isPublic = true}){
+    const others = isPublic ? {public: true} : {public: false, username};
+    return Boolean(await Attack.exists({...others, name, _id: {$ne: _id}}));
+}
+
 router.post('/attack', authMiddleware, requireLogin, async (req, res) => {
     try{
-        if(await Attack.exists({name: req.body.name})){
+        const fields = getFields(Attack, req.body, req.user);
+        if(await isNameTaken(fields)){
             res.json("Attack name taken");
             return;
         }
         
-        const attack = await Attack.create(getFields(Attack, req.body, req.user));
+        const attack = await Attack.create(fields);
         res.json(attack);
     }
     catch(err){
@@ -195,12 +202,12 @@ router.put('/attack', authMiddleware, requireLogin, async (req, res) => {
             res.status(403).json("Not your attack");
             return;
         }
-        if(await Attack.exists({name: req.body.name, _id: {$ne: oldAttack._id}})){
+        const update = getFields(Attack, req.body, req.user, oldAttack);
+        if(await isNameTaken({...oldAttack.toObject(), ...update})){
             res.json("Attack name taken");
             return;
         }
 
-        const update = getFields(Attack, req.body, req.user, oldAttack);
         res.json(await Attack.findByIdAndUpdate(oldAttack._id, {$set: update}, {new: true}));
     }
     catch(err){
@@ -223,6 +230,7 @@ router.delete('/attack/:id', authMiddleware, requireLogin, async (req, res) => {
         await Attack.deleteOne({_id: attack._id});
         await Monster.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
         await Part.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
+        await Character.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
         res.json("Deleted");
     }
     catch(err){

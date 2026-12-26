@@ -1,6 +1,34 @@
 const router = require('express').Router();
-const {Character} = require('../../models');
+const {Attack, Character} = require('../../models');
 const { authMiddleware, requireLogin } = require('../../Utils/auth');
+
+// The fields that a player can change. The owner isn't one, so nobody can give a character to another user.
+const editableFields = [
+    "name", "playerName", "race", "classes", "field", "xp",
+    "agility", "brawn", "cunning", "intellect", "presence", "willpower",
+    "meleeDefense", "rangedDefense",
+    "hp", "maxHp", "temporaryHp", "stamina", "maxStamina",
+    "movementPoints", "healingResistance", "damageReduction",
+    "customName", "customValue", "customMax",
+    "skills", "otherSkill",
+    "conditionImmunities", "damageImmunities", "customImmunities", "resistWeakArray",
+    "attacks"
+];
+
+// Only the editable fields that were sent. The sheet sends just the ones that changed.
+function getChanges(body){
+    return Object.fromEntries(editableFields.filter(name => name in body).map(name => [name, body[name]]));
+}
+
+// True if the character would gain a private attack that belongs to someone else
+async function addsPrivateAttack(attackIds, user, characterId){
+    const character = await Character.findOne({_id: characterId, owner: user._id});
+    return Boolean(await Attack.exists({
+        _id: {$in: attackIds, $nin: character?.attacks ?? []},
+        public: false,
+        username: {$ne: user.username}
+    }));
+}
 
 router.get('/', authMiddleware, requireLogin, async (req, res) => {
     try{
@@ -24,7 +52,7 @@ router.post('/', authMiddleware, requireLogin, async (req, res) => {
 
 router.get('/:id', authMiddleware, requireLogin, async (req, res) => {
     try{
-        const character = await Character.findOne({_id: req.params.id, owner: req.user._id});
+        const character = await Character.findOne({_id: req.params.id, owner: req.user._id}).populate('attacks');
         if(!character){
             res.status(404).json("Character not found");
             return;
@@ -39,11 +67,14 @@ router.get('/:id', authMiddleware, requireLogin, async (req, res) => {
 
 router.put('/:id', authMiddleware, requireLogin, async (req, res) => {
     try{
-        // Only these fields, so that nobody can give a character to another user
-        const {name, race, class: className, xp} = req.body;
+        if(req.body.attacks && await addsPrivateAttack(req.body.attacks, req.user, req.params.id)){
+            res.status(403).json("Attack is private");
+            return;
+        }
+
         const character = await Character.findOneAndUpdate(
             {_id: req.params.id, owner: req.user._id},
-            {$set: {name, race, class: className, xp}},
+            {$set: getChanges(req.body)},
             {new: true, runValidators: true}
         );
         if(!character){
@@ -77,4 +108,4 @@ router.delete('/:id', authMiddleware, requireLogin, async (req, res) => {
     }
 });
 
-module.exports = router;
+module.exports = router;

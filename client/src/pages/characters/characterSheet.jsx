@@ -3,75 +3,77 @@ import {useParams} from 'react-router-dom';
 import SiteHeader from '../../components/headerComponents/siteHeader';
 import PageHeading from '../../components/headerComponents/pageHeading';
 import characterRequest from './characterRequest';
-import {races} from '../../data/races';
-import {talentTrees} from '../../data/talentTrees';
+import useAutoSave, {SaveStatus} from './useAutoSave';
+import Identity from './sheet/identity';
+import Stats from './sheet/stats';
+import Skills from './sheet/skills';
+import Resistances from './sheet/resistances';
+import cleanResistances from './sheet/cleanResistances';
+import Weapons from './sheet/weapons';
 import './characterSheet.css';
-
-const raceNames = races.map(race => race.Name);
-const classNames = talentTrees.map(tree => tree.Name).sort();
 
 export default function CharacterSheet(){
     const {id} = useParams();
     const [character, setCharacter] = useState(null);
-    const [saving, setSaving] = useState(false);
-    const [message, setMessage] = useState("");
+    const [loadError, setLoadError] = useState("");
+    const {save, saveNow, status, error} = useAutoSave(id);
 
     useEffect(() => {
         async function getCharacter(){
             const {data, error} = await characterRequest('GET', id);
             setCharacter(data);
-            setMessage(error);
+            setLoadError(error);
         }
         getCharacter();
     }, [id])
 
-    function changeField(evt){
-        const {name, value} = evt.target;
-        setCharacter(current => ({...current, [name]: value}));
-        setMessage("");
+    // changes holds only the fields that change, such as {race: "Human"}
+    function changeCharacter(changes){
+        setCharacter(current => ({...current, ...changes}));
+
+        const toSave = {...changes};
+        // Lines where no class was chosen stay on the page but aren't saved
+        if(toSave.classes) toSave.classes = toSave.classes.filter(Boolean);
+        // A character always has a name, so a blank one isn't saved
+        if(toSave.name?.trim() === "") toSave.name = undefined;
+        if(toSave.resistWeakArray) toSave.resistWeakArray = cleanResistances(toSave.resistWeakArray);
+        // The page has the full attacks, but the character only stores links to them
+        if(toSave.attacks) toSave.attacks = toSave.attacks.map(attack => attack._id);
+        save(toSave);
     }
 
-    async function saveCharacter(evt){
-        evt.preventDefault();
-        setSaving(true);
-        const {error} = await characterRequest('PUT', id, character);
-        setMessage(error || "Saved");
-        setSaving(false);
+    function changeField(evt){
+        const {name, value} = evt.target;
+        changeCharacter({[name]: value});
     }
+
+    // Something the player has to act on, or blank
+    function getProblem(){
+        if(status === SaveStatus.FAILED) return `Not saved. ${error}`;
+        if(!character.name.trim()) return "The character needs a name. The old one is kept until you type a new one.";
+        return "";
+    }
+
+    const problem = character ? getProblem() : "";
+    const progress = status === SaveStatus.WAITING ? "Saving…" : "All changes saved";
 
     return (
         <main id="character-sheet">
             <SiteHeader/>
             <PageHeading title="Character Sheet"/>
             {character ? (
-                <form className="sheet" onSubmit={saveCharacter}>
-                    <label>Name
-                        <input type="text" name="name" value={character.name} onChange={changeField} required/>
-                    </label>
-                    <label>Race
-                        <NameSelect name="race" value={character.race} names={raceNames} onChange={changeField}/>
-                    </label>
-                    <label>Class
-                        <NameSelect name="class" value={character.class} names={classNames} onChange={changeField}/>
-                    </label>
-                    <label>XP
-                        <input type="number" name="xp" value={character.xp} onChange={changeField} min="0" step="1" required/>
-                    </label>
-                    <button className="btn btn-main" disabled={saving}>Save</button>
-                </form>
-            ) : null}
-            <p role="status">{message}</p>
+                <>
+                    <Identity character={character} changeField={changeField} changeCharacter={changeCharacter}/>
+                    <Stats character={character} changeCharacter={changeCharacter}/>
+                    <Skills character={character} changeCharacter={changeCharacter}/>
+                    <Resistances character={character} changeCharacter={changeCharacter}/>
+                    <Weapons character={character} changeCharacter={changeCharacter}/>
+                    <div className={`save-status ${problem ? "save-problem" : ""}`}>
+                        <p role="status">{problem || progress}</p>
+                        {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}
+                    </div>
+                </>
+            ) : <p role="status">{loadError}</p>}
         </main>
-    );
-}
-
-function NameSelect({value, names, ...rest}){
-    // Keeps a saved choice in the list even if the game data has renamed it since
-    const options = !value || names.includes(value) ? names : [value, ...names];
-    return (
-        <select value={value} {...rest}>
-            <option value="">Not chosen</option>
-            {options.map(name => <option key={name}>{name}</option>)}
-        </select>
     );
 }

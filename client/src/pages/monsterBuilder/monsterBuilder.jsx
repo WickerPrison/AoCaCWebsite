@@ -2,6 +2,7 @@ import PageHeading from "../../components/headerComponents/pageHeading";
 import StaticHeader from "../../components/headerComponents/staticHeader";
 import CreateMonster from "./createMonster";
 import { useState } from 'react';
+import '../../components/formFields.css';
 import './monsterBuilder.css';
 import CreateAttack from "./createAttack";
 import MyAttacks from "./myAttacks";

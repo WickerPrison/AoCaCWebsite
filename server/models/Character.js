@@ -1,5 +1,74 @@
 const {Schema, model} = require('mongoose');
 
+// The rules for a number on the character sheet: it starts at 0, is whole and is never below 0
+function wholeNumber(label){
+    return {
+        type: Number,
+        default: 0,
+        min: 0,
+        validate: {
+            validator: Number.isInteger,
+            message: `${label} must be a whole number`
+        }
+    };
+}
+
+// The same rules, but it starts out empty and can stay that way
+function optionalWholeNumber(label){
+    return {
+        ...wholeNumber(label),
+        default: null,
+        validate: {
+            validator: value => value === null || Number.isInteger(value),
+            message: `${label} must be a whole number`
+        }
+    };
+}
+
+// One line of the skills on the sheet
+const skillSchema = new Schema(
+    {
+        name:{
+            type: String,
+            default: "",
+            trim: true
+        },
+        classSkill:{
+            type: Boolean,
+            default: false
+        },
+        specialProficiency:{
+            type: Boolean,
+            default: false
+        },
+        ranks: wholeNumber("Ranks"),
+        notes:{
+            type: String,
+            default: ""
+        }
+    },
+    { _id: false }
+);
+
+// Above 0 is a resistance and below 0 is a weakness
+const resistWeakSchema = new Schema(
+    {
+        name:{
+            type: String,
+            required: true
+        },
+        value:{
+            type: Number,
+            default: 0,
+            validate: {
+                validator: Number.isInteger,
+                message: "Resistances and weaknesses must be whole numbers"
+            }
+        }
+    },
+    { _id: false }
+);
+
 const characterSchema = new Schema(
     {
         owner:{
@@ -14,23 +83,88 @@ const characterSchema = new Schema(
             trim: true,
             required: true
         },
+        playerName:{
+            type: String,
+            default: "",
+            trim: true
+        },
         race:{
             type: String,
             default: ""
         },
-        class:{
+        // In the order they were chosen. The first one decides the field.
+        classes:{
+            type: [String],
+            default: []
+        },
+        field:{
             type: String,
             default: ""
         },
-        xp:{
-            type: Number,
-            default: 0,
-            min: 0,
-            validate: {
-                validator: Number.isInteger,
-                message: "XP must be a whole number"
-            }
-        }
+        xp: wholeNumber("XP"),
+
+        agility: wholeNumber("Agility"),
+        brawn: wholeNumber("Brawn"),
+        cunning: wholeNumber("Cunning"),
+        intellect: wholeNumber("Intellect"),
+        presence: wholeNumber("Presence"),
+        willpower: wholeNumber("Willpower"),
+        meleeDefense: wholeNumber("Melee Defense"),
+        rangedDefense: wholeNumber("Ranged Defense"),
+
+        // hp and stamina are what the character has left. On a monster they are the maximum.
+        hp: wholeNumber("Hit Points"),
+        maxHp: wholeNumber("Maximum Hit Points"),
+        temporaryHp: optionalWholeNumber("Temporary HP"),
+        stamina: wholeNumber("Stamina"),
+        maxStamina: wholeNumber("Maximum Stamina"),
+        movementPoints: wholeNumber("Movement Points"),
+        healingResistance: wholeNumber("Healing Resistance"),
+        damageReduction: wholeNumber("Damage Reduction"),
+
+        // A resource that only some characters have, such as Devotion. Everyone else leaves it empty.
+        customName:{
+            type: String,
+            default: "",
+            trim: true
+        },
+        customValue: optionalWholeNumber("The custom value"),
+        customMax: optionalWholeNumber("The custom maximum"),
+
+        // Only the skills that the player has filled in
+        skills:{
+            type: [skillSchema],
+            default: []
+        },
+        // The blank Knowledge line, where the player types the skill's name
+        otherSkill:{
+            type: skillSchema,
+            default: () => ({})
+        },
+
+        // The same names as on a monster, so that the same code can read both
+        conditionImmunities:{
+            type: [String],
+            default: []
+        },
+        damageImmunities:{
+            type: [String],
+            default: []
+        },
+        customImmunities:{
+            type: String,
+            default: ""
+        },
+        resistWeakArray:{
+            type: [resistWeakSchema],
+            default: []
+        },
+
+        // Links to attacks in the database, both standard weapons and custom ones
+        attacks:[{
+            type: Schema.Types.ObjectId,
+            ref: "attack"
+        }]
     }
 )
 
