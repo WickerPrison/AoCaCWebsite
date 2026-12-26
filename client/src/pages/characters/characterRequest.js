@@ -26,6 +26,7 @@ async function sendRequest(method, id = "", body){
         if(response.ok) return {data: await response.json(), error: ""};
         if(response.status == 400) return {data: null, error: "One of the values isn't allowed."};
         if(response.status == 401) return {data: null, error: "Your login has expired. Please log in again."};
+        if(response.status == 403) return {data: null, error: "One of the attacks is now private. Remove it from the character."};
         if(response.status == 404) return {data: null, error: "That character could not be found."};
         return {data: null, error: "Something went wrong. Please try again."};
     }

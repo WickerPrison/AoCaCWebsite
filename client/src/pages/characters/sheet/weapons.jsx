@@ -7,12 +7,16 @@ import useAttackFields from '../../monsterBuilder/useAttackFields';
 import '../../../components/formFields.css';
 
 // The attacks this character uses, picked from the database or created here
-export default function Weapons(){
-    const [attacks, setAttacks] = useState([]);
+export default function Weapons({character, changeCharacter}){
+    const {attacks} = character;
     const [creating, setCreating] = useState(false);
 
+    function setAttacks(attacks){
+        changeCharacter({attacks});
+    }
+
     function addCreated(attack){
-        setAttacks(current => [...current, attack]);
+        setAttacks([...attacks, attack]);
         setCreating(false);
     }
 

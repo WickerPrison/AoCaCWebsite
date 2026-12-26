@@ -8,6 +8,7 @@ import Identity from './sheet/identity';
 import Stats from './sheet/stats';
 import Skills from './sheet/skills';
 import Resistances from './sheet/resistances';
+import cleanResistances from './sheet/cleanResistances';
 import Weapons from './sheet/weapons';
 import './characterSheet.css';
 
@@ -35,6 +36,9 @@ export default function CharacterSheet(){
         if(toSave.classes) toSave.classes = toSave.classes.filter(Boolean);
         // A character always has a name, so a blank one isn't saved
         if(toSave.name?.trim() === "") toSave.name = undefined;
+        if(toSave.resistWeakArray) toSave.resistWeakArray = cleanResistances(toSave.resistWeakArray);
+        // The page has the full attacks, but the character only stores links to them
+        if(toSave.attacks) toSave.attacks = toSave.attacks.map(attack => attack._id);
         save(toSave);
     }
 
@@ -62,8 +66,8 @@ export default function CharacterSheet(){
                     <Identity character={character} changeField={changeField} changeCharacter={changeCharacter}/>
                     <Stats character={character} changeCharacter={changeCharacter}/>
                     <Skills character={character} changeCharacter={changeCharacter}/>
-                    <Resistances/>
-                    <Weapons/>
+                    <Resistances character={character} changeCharacter={changeCharacter}/>
+                    <Weapons character={character} changeCharacter={changeCharacter}/>
                     <div className={`save-status ${problem ? "save-problem" : ""}`}>
                         <p role="status">{problem || progress}</p>
                         {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}

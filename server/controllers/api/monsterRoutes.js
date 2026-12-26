@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const {User, Attack, Monster, Part} = require('../../models');
+const {User, Attack, Monster, Part, Character} = require('../../models');
 const { authMiddleware, requireLogin } = require('../../Utils/auth');
 
 router.get("/", authMiddleware, async (req, res) => {
@@ -223,6 +223,7 @@ router.delete('/attack/:id', authMiddleware, requireLogin, async (req, res) => {
         await Attack.deleteOne({_id: attack._id});
         await Monster.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
         await Part.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
+        await Character.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
         res.json("Deleted");
     }
     catch(err){
