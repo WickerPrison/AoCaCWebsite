@@ -20,6 +20,9 @@ import MonsterBuilder from './pages/monsterBuilder/monsterBuilder.jsx';
 import Armor from './pages/Armor/armor.jsx';
 import Races from './pages/races.jsx';
 import Abilities from './pages/abilities.jsx';
+import Characters from './pages/characters/characters.jsx';
+import RequireLogin from './components/requireLogin.jsx';
+import {showCharacters} from './utils/features';
 
 
 const router = createBrowserRouter([
@@ -86,7 +89,7 @@ const router = createBrowserRouter([
       },
       {
         path:"/MonsterBuilder",
-        element:<MonsterBuilder/>
+        element:<RequireLogin><MonsterBuilder/></RequireLogin>
       },
       {
         path:"/Armor",
@@ -99,7 +102,11 @@ const router = createBrowserRouter([
       {
         path:"/Abilities",
         element:<Abilities/>
-      }
+      },
+      ...(showCharacters ? [{
+        path:"/Characters",
+        element:<RequireLogin><Characters/></RequireLogin>
+      }] : [])
     ],
   },
 ]);
