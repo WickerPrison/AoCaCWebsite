@@ -1,0 +1,382 @@
+/* Page 2 of the character sheet. The labels, numbers and boxes shared with page 1 are in characterSheet.css. */
+#character-sheet .equipment-top{
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    align-items: start;
+    gap: 0 1.5rem;
+}
+
+/* ---------- Worn items ---------- */
+/* the picture is in the middle, and the slots are placed around it */
+#character-sheet .worn-body{
+    --picture: 10rem;
+    --gap: .75rem;
+    position: relative;
+    height: calc(var(--picture) * 2.53);
+    margin: 1.75rem 1.25rem;
+}
+
+/* The picture only gives the shape. The color comes from the background, so it fits both light and dark mode. */
+#character-sheet .worn-body::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink-soft);
+    mask: url(/SVG/body.svg) center / contain no-repeat;
+}
+
+/* centered on its point of the body, with the text beside the picture */
+#character-sheet .worn-slot{
+    /* of the line to the body */
+    --length: calc(var(--picture) * var(--reach) + var(--gap) - .35rem);
+    position: absolute;
+    top: var(--y);
+    width: calc((100% - var(--picture)) / 2 - var(--gap));
+    transform: translateY(-50%);
+}
+
+#character-sheet .worn-slot.left{
+    left: 0;
+    text-align: right;
+}
+
+#character-sheet .worn-slot.right{
+    right: 0;
+}
+
+/* the line from the text to the body, with a dot at its end */
+#character-sheet .worn-slot::before, #character-sheet .worn-slot::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    background: var(--link);
+    transform: translateY(-50%);
+}
+
+#character-sheet .worn-slot::before{
+    width: var(--length);
+    height: 1px;
+}
+
+#character-sheet .worn-slot::after{
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+}
+
+#character-sheet .worn-slot.left::before{
+    right: calc(-.35rem - var(--length));
+}
+
+#character-sheet .worn-slot.left::after{
+    right: calc(-.55rem - var(--length));
+}
+
+#character-sheet .worn-slot.right::before{
+    left: calc(-.35rem - var(--length));
+}
+
+#character-sheet .worn-slot.right::after{
+    left: calc(-.55rem - var(--length));
+}
+
+#character-sheet .worn-slot dd{
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* ---------- Lists: headings and lines share one set of columns, so they line up ---------- */
+#character-sheet .list-row{
+    display: grid;
+    grid-template-columns: var(--columns);
+    align-items: start;
+    gap: .5rem;
+    padding: .3rem 1.25rem;
+}
+
+#character-sheet .list-headings{
+    padding-block: .7rem 0;
+}
+
+#character-sheet .injury-list{
+    --columns: 11rem 4rem minmax(0, 1fr) 2.5rem;
+}
+
+/* as tall as the name's dropdown, so that the number lines up with it */
+#character-sheet .injury-severity{
+    display: grid;
+    place-items: center;
+    height: 2.5rem;
+}
+
+#character-sheet .condition-list{
+    --columns: 8rem minmax(0, 1fr) 2.5rem;
+}
+
+#character-sheet .item-list{
+    --columns: minmax(0, 1.2fr) 4rem 4rem 3.5rem 10.5rem minmax(0, 2fr) 2.5rem;
+}
+
+#character-sheet .row-list textarea{
+    width: 100%;
+    min-height: 2.5rem;
+    padding-block: .45rem;
+    /* grows with the text instead of scrolling */
+    field-sizing: content;
+}
+
+/* the padding keeps the effects of two injuries apart */
+#character-sheet .long-text{
+    min-width: 0;
+    padding-bottom: .35rem;
+}
+
+/* the margin takes away the empty space above the first line, so that its letters start level with the top of the name's box */
+#character-sheet .long-text output{
+    margin-top: -.35rem;
+    line-height: 1.5;
+}
+
+#character-sheet .long-text .collapsed{
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+#character-sheet .show-more{
+    padding: .25rem 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: 700 .8125rem/1.4 var(--text);
+}
+
+#character-sheet .show-more:hover{
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+#character-sheet .row-list input[type='number']{
+    padding-inline: .25rem;
+    text-align: center;
+}
+
+#character-sheet .item-total{
+    line-height: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+#character-sheet .item-list .list-headings :nth-child(n + 2):nth-child(-n + 4){
+    text-align: center;
+}
+
+#character-sheet .remove-row{
+    min-width: 2.5rem;
+    padding-inline: .5rem;
+}
+
+#character-sheet .list-actions{
+    padding: .5rem 1.25rem 1.1rem;
+}
+
+/* ---------- The popup for custom locations ---------- */
+#character-sheet .location-form{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: .5rem;
+    padding: 1.1rem 1.25rem;
+}
+
+#character-sheet .location-form p{
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+#character-sheet .custom-locations{
+    margin: 0;
+    padding: 0 1.25rem 1.1rem;
+    list-style: none;
+}
+
+#character-sheet .custom-locations li{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .4rem;
+    border-top: 1px solid var(--rule);
+}
+
+/* the headings already name the columns, so the labels are only for screen readers */
+@media (min-width: 769px){
+    #character-sheet .list-row .sheet-field > .sheet-label{
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+/* ---------- Gold, encumbrance, experience ---------- */
+#character-sheet .totals{
+    display: grid;
+    /* gold and experience get more room, for their buttons */
+    grid-template-columns: 2fr 1fr 1fr 1.3fr 1.3fr;
+}
+
+#character-sheet .totals .stat + .stat{
+    border-left: 1px solid var(--rule);
+}
+
+#character-sheet .totals .stat-numbers input{
+    width: 6rem;
+}
+
+#character-sheet .totals .stepper{
+    grid-column: auto;
+}
+
+#character-sheet .totals .stepper input{
+    width: 4.25rem;
+    min-height: 2.75rem;
+    padding: 0;
+    font-size: 1.3rem;
+}
+
+#character-sheet .totals .stepper input::placeholder{
+    color: var(--ink-soft);
+    font-size: .875rem;
+    font-weight: 400;
+}
+
+#character-sheet .totals .stepper button:disabled{
+    background: var(--inset);
+    color: var(--ink-soft);
+    opacity: .5;
+}
+
+/* no box around it, because it can't be typed in */
+#character-sheet .total-encumbrance{
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 2.75rem;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px){
+    #character-sheet .equipment-top{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Gold on its own line */
+    #character-sheet .totals{
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #character-sheet .totals .gold{
+        grid-column: 1 / -1;
+    }
+
+    #character-sheet .totals .gold ~ .stat{
+        border-top: 1px solid var(--rule);
+    }
+
+    #character-sheet .totals .gold + .stat{
+        border-left: 0;
+    }
+}
+
+@media (max-width: 768px){
+    #character-sheet .list-headings{
+        display: none;
+    }
+
+    #character-sheet .list-row{
+        padding: .8rem 1rem;
+    }
+
+    /* level with the boxes instead of their labels */
+    #character-sheet .list-row .remove-row{
+        margin-top: 1.35rem;
+    }
+
+    #character-sheet .list-row + .list-row{
+        border-top: 1px solid var(--rule);
+    }
+
+    /* the name and severity, then the effects on a line of their own */
+    #character-sheet .injury-list{
+        --columns: minmax(0, 1fr) 4rem 2.5rem;
+    }
+
+    #character-sheet .injury-list .remove-row{
+        grid-area: 1 / 3;
+    }
+
+    #character-sheet .injury-effects{
+        grid-column: 1 / -1;
+    }
+
+    /* three lines for each item: its name, its numbers and location, then the notes */
+    #character-sheet .item-list{
+        --columns: 3.25rem 3.25rem 2.75rem minmax(0, 1fr) 2.5rem;
+    }
+
+    #character-sheet .item-name{
+        grid-column: 1 / 5;
+    }
+
+    #character-sheet .item-list .remove-row{
+        grid-area: 1 / 5;
+    }
+
+    #character-sheet .item-location{
+        grid-column: 4 / -1;
+    }
+
+    #character-sheet .item-notes{
+        grid-column: 1 / -1;
+    }
+
+    /* below Gold, the encumbrance pair and then the experience pair */
+    #character-sheet .totals{
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #character-sheet .totals .stat:nth-child(even){
+        border-left: 0;
+    }
+
+    #character-sheet .list-actions{
+        padding-inline: 1rem;
+    }
+
+    /* no box to line up with on phones, only the label above it */
+    #character-sheet .long-text output{
+        margin-top: 0;
+    }
+
+    #character-sheet .worn-body{
+        --picture: 7rem;
+        margin-inline: 1rem;
+    }
+
+    #character-sheet .worn-slot dd{
+        font-size: .875rem;
+    }
+}
+
+@media (max-width: 360px){
+    #character-sheet .worn-body{
+        --picture: 5.5rem;
+    }
+}

@@ -316,6 +316,16 @@
     padding: 1.1rem 1.25rem;
 }
 
+/* ---------- Notes, at the end of both pages ---------- */
+#character-sheet .notes textarea{
+    display: block;
+    width: calc(100% - 2.5rem);
+    min-height: 10rem;
+    margin: 1.1rem 1.25rem;
+    /* grows with the text instead of scrolling */
+    field-sizing: content;
+}
+
 /* at the end of the sheet */
 #character-sheet .save-status{
     display: flex;
@@ -434,6 +444,11 @@
 
     #character-sheet .resistances{
         padding-inline: 1rem;
+    }
+
+    #character-sheet .notes textarea{
+        width: calc(100% - 2rem);
+        margin: 1rem;
     }
 
     #character-sheet .resistances dl > div{

@@ -3,6 +3,7 @@ import Stats from './stats';
 import Skills from './skills';
 import Resistances from './resistances';
 import Weapons from './weapons';
+import Notes from './notes';
 
 // Page 1 of the character sheet
 export default function CharacterTab({character, changeField, changeCharacter}){
@@ -13,6 +14,7 @@ export default function CharacterTab({character, changeField, changeCharacter}){
             <Skills character={character} changeCharacter={changeCharacter}/>
             <Resistances character={character} changeCharacter={changeCharacter}/>
             <Weapons character={character} changeCharacter={changeCharacter}/>
+            <Notes/>
         </>
     );
 }
