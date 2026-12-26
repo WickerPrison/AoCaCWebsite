@@ -214,7 +214,7 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
                     {setupTalentsAbilities()}
 
                     {monster.specialFeatures 
-                    ? (<div className="talents-abilities"><strong>Special Features: </strong>{monster.specialFeatures}</div>)
+                    ? (<div className="special-features"><strong>Special Features: </strong>{monster.specialFeatures}</div>)
                     :(null)}
                 </div>
             </div>
