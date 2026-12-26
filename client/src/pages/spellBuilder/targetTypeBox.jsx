@@ -1,3 +1,5 @@
+import DieInput from "../../components/dieInput";
+
 const title={
     "SINGLE": "Single Target",
     "MULTI": "Multi-Target",
@@ -11,13 +13,15 @@ const text={
 }
 
 export default function TargetTypeBox({spellData, updateSpellData, myType}){
+    const selected = spellData.targetType == myType;
+
     return(
-        <div className={`box ${spellData.targetType == myType ? "selected":null}`} onClick={() => updateSpellData("targetType", myType)}>
-        <h4>{title[myType]}</h4>
-        {myType == "MULTI" ? (
-            <h4>Number of Targets: <input className="can-point" type="number" value={spellData.targetNum} min="2" onChange={e => updateSpellData("targetNum", e.target.value)}/></h4>
-        ):null}
-        <p>{text[myType]}</p>
-    </div>
+        <div className={`target-type ${selected ? "selected" : ""}`} onClick={() => updateSpellData("targetType", myType)}>
+            <button className="target-name" aria-pressed={selected}>{title[myType]}</button>
+            <p>{text[myType]}</p>
+            {myType == "MULTI" ? (
+                <DieInput label="Number of Targets" min={2} value={spellData.targetNum} onChange={value => updateSpellData("targetNum", value)}/>
+            ):null}
+        </div>
     )
 }

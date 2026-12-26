@@ -1,0 +1,21 @@
+import './dieInput.css';
+import { useId } from 'react';
+
+// A number field with the die it stands for, and buttons to step it up and down
+export default function DieInput({label, picture, className, value, min = 0, onChange}){
+    const id = useId();
+    const number = Number(value) || 0;
+    const step = change => onChange(min === null ? number + change : Math.max(min, number + change));
+
+    return (
+        <div className="die-input">
+            <span className="die-picture">{picture ? <img src={`/Dice/${picture}.png`} alt=""/> : null}</span>
+            <label htmlFor={id}>{label}</label>
+            <div className="stepper">
+                <button type="button" aria-label={`One less ${label}`} onClick={() => step(-1)}>−</button>
+                <input id={id} className={className} type="number" value={value} min={min ?? undefined} onChange={e => onChange(e.target.value)}/>
+                <button type="button" aria-label={`One more ${label}`} onClick={() => step(1)}>+</button>
+            </div>
+        </div>
+    )
+}

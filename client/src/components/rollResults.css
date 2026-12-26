@@ -1,0 +1,33 @@
+.results-holder{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    min-height: 6.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--felt);
+    color: var(--felt-ink);
+}
+
+.results-holder img{
+    height: 4.5rem;
+}
+
+.results-holder .square-die{
+    height: 3.6rem;
+}
+
+.results-holder p{
+    margin: 0;
+}
+
+@media (max-width: 768px){
+    .results-holder img{
+        height: 3.75rem;
+    }
+
+    .results-holder .square-die{
+        height: 3rem;
+    }
+}

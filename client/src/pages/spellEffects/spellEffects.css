@@ -1,13 +1,12 @@
-#spell-effects #effects-table{
-    margin-top: 20px;
-    display: flex;
-    flex-direction: column;
+#effects-table{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
 }
 
-#spell-effects .tier-heading{
-    min-width: var(--minScreenWidth);
-    margin: var(--baseTextSize) auto var(--baseTextSize) auto;
-    text-align: center;
-    font-size: var(--size3);
-    font-family: 'Quintessential', serif;
+#effects-table .tier-heading{
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+    color: var(--on-ground);
+    font-size: 1.6rem;
 }

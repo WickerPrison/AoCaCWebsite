@@ -1,247 +1,204 @@
-#spell-builder{
-    --outputDice: 3em;
+#spell-builder .spell-intro, #spell-builder .spell-step > p{
+    max-width: 75ch;
 }
 
-#spell-builder .heading-band{
-    font-weight: normal;
-    padding-left: 1.17em;
-    width: calc(100% - 1.17em);
+#spell-builder .spell-step{
+    padding-bottom: 1.1rem;
 }
 
-#spell-builder h3{
-    font-size: var(--size2);
-    font-family: var(--headerFont);
-    margin-top: 0;
-    margin-bottom: 0;
-    width: 100%;
-    background-color: var(--green);
-    color: white;
-    padding: 1% 0;
+#spell-builder .spell-step > p{
+    margin: 0;
+    padding: 1rem 1.25rem 0;
 }
 
-#spell-builder #clear-effects{
-    margin-top: 1em;
+#spell-builder .step-subheading{
+    margin: 1.1rem 0 0;
+    padding: .4rem 1.25rem;
+    background: var(--inset);
+    color: var(--heading);
+    font-size: 1.25rem;
 }
 
-#spell-builder .selected{
-    background-color: var(--green);
-    /* border-color: var(--green2); */
-    box-shadow: 0 0 5px 0.2px black;
+#spell-builder .step-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: 1rem 1.25rem 0;
 }
 
-#spell-builder > p{
-    margin: 1em 2.17em;
-    font-size: var(--baseTextSize);
+#spell-builder .roll-dice{
+    min-width: 11rem;
+}
+
+#spell-builder .results-holder{
+    margin-top: 1.1rem;
+}
+
+#spell-builder .range-choice{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .75rem;
+    padding: 1rem 1.25rem 0;
+}
+
+#spell-builder .range-choice label{
+    font-weight: 700;
+}
+
+#spell-builder .range-choice select{
+    min-height: 2.5rem;
 }
 
 #spell-builder #targeting-box{
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1.1rem 1.25rem 0;
 }
 
-#spell-builder #targeting-box button{
-    padding: 1em;
+#spell-builder .target-type{
+    padding: .8rem 1rem 1rem;
+    border-radius: 4px;
+    background: var(--inset);
+    box-shadow: inset 0 0 0 1px var(--chip-rule);
+    cursor: pointer;
 }
 
-#spell-builder #targeting-box button h4{
-    margin: 0.1em;
+#spell-builder .target-type:hover{
+    box-shadow: inset 0 0 0 2px var(--strong);
 }
 
-#spell-builder #add-effect{
-    display: block;
+#spell-builder .target-type.selected{
+    background: var(--strong);
+    box-shadow: none;
+    color: var(--strong-ink);
 }
 
-#spell-builder #spell-selection{
-    display:flex;
-    width: 90%;
-    max-width: 90%;
-    justify-content: space-between;
+#spell-builder .target-name{
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 400 1.35rem/1.3 var(--title);
 }
 
-#spell-builder #spell-selection *{
-    font-weight: normal;
+#spell-builder .target-type p{
+    margin: .3rem 0 0;
+    font-size: .9375rem;
 }
 
-#spell-builder #spell-selection ul{
-    padding: 0.2em;
+#spell-builder .target-type .die-input{
+    grid-template-columns: 1fr auto;
+    margin-top: .7rem;
 }
 
-#spell-builder #spell-selection ul h3{
-    border-bottom: .1em var(--green) solid;
-    font-size: var(--baseTextSize);
-    background-color: var(--green2);
-    padding-left: 0;
-    text-align: center;
-    width: 100%;
-}
-
-#spell-builder #spell-selection ul h3::after{
-    width: 0%;
-}
-
-#spell-builder .list-spacer{
+#spell-builder .target-type .die-picture{
     display: none;
 }
 
+#spell-builder .target-type .stepper{
+    grid-column: auto;
+}
+
+#spell-builder #chosen-effects{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+    padding: 1.1rem 1.25rem 0;
+}
+
+#spell-builder #chosen-effects .spell-card{
+    background: var(--inset);
+    box-shadow: none;
+}
+
+#spell-builder #spell-selection{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem 1.25rem;
+    padding: 1.1rem 1.25rem 0;
+}
+
+#spell-builder .spell-tier h3{
+    margin: 0 0 .35rem;
+    padding-bottom: .3rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--heading);
+    font-size: 1.25rem;
+}
+
 #spell-builder .menu-option{
-    font-size: calc(var(--baseTextSize) * 0.7);
+    width: 100%;
+    padding: .3rem .5rem;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--ink);
+    font: 400 .9375rem/1.35 var(--text);
+    text-align: left;
 }
 
 #spell-builder .menu-option:hover{
-    cursor: pointer;
-    color: var(--green3);
-}
-
-#spell-builder .effect-name{
-    font-size: var(--size2);
-    text-align: center;
-}
-
-#spell-builder .remove-effect{
-    position: absolute;
-    top: 0.8em;
-    left: 1em;
-    background-color: var(--green2);
-    border-radius: var(--cardCorner);
-    padding: 0.3em 0.6em;
-    box-shadow: 0 0 5px 0.2px black;
-    font-family: sans-serif;
-}
-
-#spell-builder .remove-effect:hover{
-    color: var(--link);
-}
-
-#spell-builder .description{
-    font-size: var(--baseTextSize);
-}
-
-#spell-builder #custom-modifiers{
-    width: 80%;
-    max-width: 80%;
-    padding-bottom: 1em;
-    margin-bottom: 1em;
-}
-
-#spell-builder #pool-box{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-}
-
-#spell-builder #pool-box input{
-    pointer-events: all;
-}
-
-#spell-builder .pool-column{
-    text-align: right;
+    background: var(--strong);
+    color: var(--strong-ink);
 }
 
 #spell-builder #clear-custom{
-    margin-top: 0.5em;
-    padding: 0.8em;
-    background-color: var(--green);
-    box-shadow: 0 0 5px 0.2px black;
+    justify-self: end;
 }
 
-#spell-builder #clear-custom h4{
-    margin: 0;
+#spell-builder #final-pool{
+    grid-template-columns: repeat(7, auto);
 }
 
-#spell-builder #assemble-pool{
-    font-size: var(--size2);
-    padding: 0.6em;
-}
-
-#spell-builder #output{
-    width: 80%;
-    max-width: 80%;
-    padding: 0;
-    padding-bottom: 1em;
-    margin-top: 1em;
-}
-
-#spell-builder #results-holder{
-    display: flex;
-    flex-wrap: wrap;
-    min-height: 6em;
-    background-color: var(--grey);
-    margin: -0.6em 0em 0;
-}
-
-#spell-builder #results-holder .square-die{
-    height: 4em;
-    margin-top: auto;
-    margin-bottom: auto;
-}
-
-#spell-builder #results-holder img{
-    height: 5em;
-    margin: 0.4em 0.7em;
-}
-
-#spell-builder #roll-results{
-    margin-top: 1.2em;
-    width: 80%;
-    max-width: 80%;
-}
-
-#spell-builder .output-box{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    width: 95%;
-    margin: 0.5em auto;
-    min-height: var(--outputDice);
-}
-
-@media screen and (max-width: 768px){
-
-    #spell-builder .box{
-        max-width: 90%;
+@media (max-width: 1150px){
+    #spell-builder #final-pool{
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        row-gap: 1rem;
     }
 
+    #spell-builder #final-pool .output-element{
+        justify-content: start;
+        border-left: 0;
+    }
+}
+
+@media (max-width: 900px){
     #spell-builder #targeting-box{
-        flex-direction: column;
-    }
-
-    #spell-builder #targeting-box .box{
-        margin: 0.3em auto;
-    }
-
-    #spell-builder #single-target{
-        width: 90%;
+        grid-template-columns: 1fr;
+        gap: .75rem;
     }
 
     #spell-builder #spell-selection{
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 
-    #spell-builder #spell-selection ul li{
-        display: inline;
+    #spell-builder .spell-tier ul{
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem;
+        padding-top: .3rem;
     }
 
-    #spell-builder .list-spacer{
-        display: inline;
-        margin: 0 0.1em;
+    #spell-builder .menu-option{
+        min-height: 2.4rem;
+        padding: .2rem .8rem;
+        box-shadow: inset 0 0 0 1px var(--chip-rule);
+    }
+}
+
+@media (max-width: 768px){
+    #spell-builder #final-pool{
+        grid-template-columns: 1fr 1fr;
     }
 
-    #spell-builder .remove-effect{
-        font-size: calc(var(--baseTextSize) * .7);
-        top: 1em;
-        left: 1.5em;
+    #spell-builder #clear-custom{
+        grid-column: 1 / -1;
+        justify-self: stretch;
     }
 
-    #spell-builder #results-holder{
-        min-height: 4em;
-    }
-    
-    #spell-builder #results-holder .square-die{
-        height: 3em;
-    }
-    
-    #spell-builder #results-holder img{
-        height: 4em;
-        margin: 0 0.4em;
+    #spell-builder #assemble-pool, #spell-builder .roll-dice, #spell-builder #add-effect{
+        flex: 1 0 100%;
+        min-height: 3rem;
     }
 }

@@ -1,3 +1,4 @@
+import DieInput from "../../components/dieInput";
 import { RollData } from "../../js/rollDice";
 
 export default function CustomModsBox({spellData, setSpellData}){
@@ -12,30 +13,28 @@ export default function CustomModsBox({spellData, setSpellData}){
         temp.customMods = new RollData();
         setSpellData(temp);
     }
-    
+
     return (
-        <div className="box" id="custom-modifiers">
-        <h4 className="box-header">Custom Modifiers</h4>
-        <div id="pool-box">
-            <div className="pool-column">
-                <h4>Proficiency: <input type="number" value={spellData.customMods.proficiency} min="0" onChange={e => updateCustomMods("proficiency", e.target.value)}/></h4>
-                <h4>Ability: <input type="number" value={spellData.customMods.ability} min="0" onChange={e => updateCustomMods("ability", e.target.value)}/></h4>
-                <h4>Boost: <input type="number" value={spellData.customMods.boost} min="0" onChange={e => updateCustomMods("boost", e.target.value)}/></h4>
-            </div>
-            <div className="pool-column">
-                <h4>Challenge: <input type="number" value={spellData.customMods.challenge} min="0" onChange={e => updateCustomMods("challenge", e.target.value)}/></h4>
-                <h4>Difficulty: <input type="number" value={spellData.customMods.difficulty} min="0" onChange={e => updateCustomMods("difficulty", e.target.value)}/></h4>
-                <h4>Penalty: <input type="number" value={spellData.customMods.penalty} min="0" onChange={e => updateCustomMods("penalty", e.target.value)}/></h4>
-            </div>
-            <div className="pool-column">
-                <h4>Upgrade Difficulty: <input type="number" value={spellData.customMods.upgradeDifficulty} min="0" onChange={e => updateCustomMods("upgradeDifficulty", e.target.value)}/></h4>
-                <h4>Upgrade Ability: <input type="number" value={spellData.customMods.upgradeAbility} min="0" onChange={e => updateCustomMods("upgradeAbility", e.target.value)}/></h4>
-                <h4>Automatic Successes: <input type="number" value={spellData.customMods.autoSuccess} onChange={e => updateCustomMods("autoSuccess", e.target.value)}/></h4>
+        <div id="custom-modifiers">
+            <h3 className="step-subheading">Custom Modifiers</h3>
+            <div className="input-box">
+                <div className="input-column">
+                    <DieInput label="Proficiency" picture="ProficiencyBlank" value={spellData.customMods.proficiency} onChange={value => updateCustomMods("proficiency", value)}/>
+                    <DieInput label="Ability" picture="AbilityBlank" value={spellData.customMods.ability} onChange={value => updateCustomMods("ability", value)}/>
+                    <DieInput label="Boost" picture="BoostBlank" value={spellData.customMods.boost} onChange={value => updateCustomMods("boost", value)}/>
+                    <DieInput label="Upgrade Ability" value={spellData.customMods.upgradeAbility} onChange={value => updateCustomMods("upgradeAbility", value)}/>
+                </div>
+                <div className="input-column">
+                    <DieInput label="Challenge" picture="ChallengeBlank" value={spellData.customMods.challenge} onChange={value => updateCustomMods("challenge", value)}/>
+                    <DieInput label="Difficulty" picture="DifficultyBlank" value={spellData.customMods.difficulty} onChange={value => updateCustomMods("difficulty", value)}/>
+                    <DieInput label="Penalty" picture="PenaltyBlank" value={spellData.customMods.penalty} onChange={value => updateCustomMods("penalty", value)}/>
+                    <DieInput label="Upgrade Difficulty" value={spellData.customMods.upgradeDifficulty} onChange={value => updateCustomMods("upgradeDifficulty", value)}/>
+                </div>
+                <div className="input-column plain">
+                    <DieInput label="Automatic Successes" min={null} value={spellData.customMods.autoSuccess} onChange={value => updateCustomMods("autoSuccess", value)}/>
+                    <button onClick={clearCustomMods} id="clear-custom" className="btn btn-quiet">Clear Custom Modifiers</button>
+                </div>
             </div>
         </div>
-        <button onClick={clearCustomMods} id="clear-custom" className="box can-point">
-            <h4>Clear Custom Modifiers</h4>
-        </button>
-    </div>
     )
 }
