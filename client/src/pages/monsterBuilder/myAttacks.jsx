@@ -52,7 +52,10 @@ export default function MyAttacks(){
         try{
             const response = await fetch(getUrl() + '/api/monsters/attacks/' + auth.getProfile().data.username, {
                 method: 'GET',
-                headers: { 'Content-Type': 'application/json' }
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': "token " + auth.getToken()
+                }
             })
 
             const data = await response.json();
@@ -68,8 +71,7 @@ export default function MyAttacks(){
     },[])
     
     function updateAttack(evt){
-        SubmitAttack(evt, "PUT", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, finesse, halfAttribute, properties, makePublic, official, getData, editAttack);
-        setEditAttack("");
+        SubmitAttack(evt, "PUT", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, finesse, halfAttribute, properties, makePublic, official, () => {setEditAttack(""); getData();}, editAttack);
     }
 
     async function deleteAttack(evt){
@@ -77,8 +79,17 @@ export default function MyAttacks(){
             try{
                 const response = await fetch(getUrl() + '/api/monsters/attack/' + editAttack, {
                     method: 'DELETE',
-                    headers: { 'Content-Type': 'application/json' }
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': "token " + auth.getToken()
+                    }
                 });
+
+                if(!response.ok){
+                    if(response.status == 401) alert("Your login has expired. Log in again in another tab, then come back here and try again.");
+                    else alert("The attack could not be deleted");
+                    return;
+                }
                 
                 setEditAttack("");
                 getData();

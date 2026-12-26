@@ -79,7 +79,10 @@ export default function AddAttacks({attacks, setAttacks}){
         try{
             const response = await fetch(getUrl() + '/api/monsters/attacks', {
                 method: 'GET',
-                headers: { 'Content-Type': 'application/json' }
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': "token " + auth.getToken()
+                }
             })
 
             const data = await response.json();

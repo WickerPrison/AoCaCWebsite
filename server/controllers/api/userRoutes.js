@@ -1,24 +1,12 @@
 const router = require('express').Router();
 const {User} = require('../../models');
-const { signToken, authMiddleware } = require('../../Utils/auth');
-
-router.get('/', async (req, res) => {
-    const users = await User.find().catch((err) =>{
-        res.json(err)
-    });
-    res.json(users);
-})
-
-router.get('/:id', async (req, res) => {
-    const users = await User.findById(req.params.id).catch((err) =>{
-        res.json(err)
-    });
-    res.json(users);
-})
+const { signToken } = require('../../Utils/auth');
 
 router.post('/', async (req, res) => {
     try{
-        const user = await User.create(req.body);
+        // Only these fields, so that nobody can sign up as an admin
+        const {email, username, password} = req.body;
+        const user = await User.create({email, username, password});
         const token = signToken(user);
         res.json(token);
     }
@@ -45,26 +33,6 @@ router.post('/login', async (req, res) => {
 
     const token = signToken(user);
     res.json(token);
-})
-
-router.put('/:id', async (req, res) => {
-    const users = await User.findByIdAndUpdate(req.params.id, 
-        {
-            username: req.body.username,
-            email: req.body.email
-        }, 
-        {new: true})
-        .catch((err) =>{
-        res.json(err)
-    });
-    res.json(users);
-})
-
-router.delete('/:id', async (req, res) =>{
-    const users = await User.findByIdAndDelete(req.params.id).catch((err) =>{
-        res.json(err)
-    });
-    res.json(users);
 })
 
 module.exports = router;

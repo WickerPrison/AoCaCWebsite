@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { User } = require('../models');
 require('dotenv').config();
 
 const secret = process.env.MY_SECRET;
@@ -13,7 +14,7 @@ module.exports = {
     }
 
     if (!token) {
-      return req;
+      return next();
     }
 
     try {
@@ -21,6 +22,23 @@ module.exports = {
       req.user = data;
     } catch {
       console.log('Invalid token');
+    }
+
+    next();
+  },
+  // Use after authMiddleware. Looks the user up so that a deleted account or a removed admin is caught right away
+  requireLogin: async function (req, res, next) {
+    try {
+      const user = req.user && await User.findById(req.user._id);
+      if (!user) {
+        res.status(401).json('Authentication Error');
+        return;
+      }
+      req.user = { _id: user._id, username: user.username, isAdmin: user.isAdmin === true };
+    } catch (err) {
+      console.log(err);
+      res.status(500).json('Server Error');
+      return;
     }
 
     next();

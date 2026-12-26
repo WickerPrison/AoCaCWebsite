@@ -14,17 +14,11 @@ export default function MonsterPart({part, monster, monsterData, updateMethods})
     }
 
     function setResistances(){
-        let outputString = "";
-        if(part.damageImmunities.length > 0){
-            outputString += "<strong>Immunities:</strong> " + part.damageImmunities.join(", ") + " ";
-        }
-        if(part.resistances){
-            outputString += "<strong>Resistances:</strong> " + part.resistances + " ";
-        }
-        if(part.weaknesses){
-            outputString += "<strong>Weaknesses:</strong> " + part.weaknesses + " ";
-        }
-        return outputString;
+        return (<>
+            {part.damageImmunities.length > 0 ? <><strong>Immunities:</strong> {part.damageImmunities.join(", ")} </> :null}
+            {part.resistances ? <><strong>Resistances:</strong> {part.resistances} </> :null}
+            {part.weaknesses ? <><strong>Weaknesses:</strong> {part.weaknesses} </> :null}
+        </>);
     }
 
     return (
@@ -49,7 +43,7 @@ export default function MonsterPart({part, monster, monsterData, updateMethods})
                     </div>
                 </div>
                 <div className="stat-text">
-                    <div className="immunities" dangerouslySetInnerHTML={{__html: setResistances()}}></div>
+                    <div className="immunities">{setResistances()}</div>
 
                     {part.specialFeatures 
                     ? (<div className="talents-abilities"><strong>Special Features: </strong>{part.specialFeatures}</div>)

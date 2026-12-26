@@ -1,6 +1,6 @@
 const router = require('express').Router();
 const {User, Attack, Monster, Part} = require('../../models');
-const { authMiddleware } = require('../../Utils/auth');
+const { authMiddleware, requireLogin } = require('../../Utils/auth');
 
 router.get("/", authMiddleware, async (req, res) => {
     let monsters;
@@ -19,19 +19,56 @@ router.get("/", authMiddleware, async (req, res) => {
     res.json(monsters)
 });
 
+function canEdit(user, doc){
+    return user.isAdmin || doc.username === user.username;
+}
+
+// Keeps only the fields the model defines. The server decides who the owner is, and only admins can mark things official
+function getFields(model, body, user, oldDoc = null){
+    const fields = {};
+    for(const key of Object.keys(model.schema.obj)){
+        if(body[key] !== undefined) fields[key] = body[key];
+    }
+
+    fields.username = oldDoc ? oldDoc.username : user.username;
+    if(!user.isAdmin) fields.official = oldDoc ? oldDoc.official : false;
+    return fields;
+}
+
+// True if the monster would gain a private attack that belongs to someone else
+async function addsPrivateAttack(body, user, oldMonster = null){
+    if(user.isAdmin) return false;
+
+    const ids = [body, ...(body.parts || [])].flatMap(entry => entry.attacks || []);
+    let oldIds = [];
+    if(oldMonster){
+        const oldParts = await Part.find({_id: {$in: oldMonster.parts}});
+        oldIds = [oldMonster, ...oldParts].flatMap(entry => entry.attacks);
+    }
+    return Boolean(await Attack.exists({
+        _id: {$in: ids, $nin: oldIds},
+        public: false,
+        username: {$ne: user.username}
+    }));
+}
+
 // Same shape as the duplicate key error from MongoDB, which the client already checks for
 const nameTaken = {code: 11000};
 
-router.post('/', async (req, res) => {
+router.post('/', authMiddleware, requireLogin, async (req, res) => {
     let newParts = [];
     try{
         if(await Monster.exists({name: req.body.name})){
             res.json(nameTaken);
             return;
         }
+        if(await addsPrivateAttack(req.body, req.user)){
+            res.status(403).json("Attack is private");
+            return;
+        }
 
         newParts = await saveParts(req.body.parts || []);
-        const monster = await Monster.create({...req.body, parts: newParts});
+        const monster = await Monster.create({...getFields(Monster, req.body, req.user), parts: newParts});
         res.json(monster);
     }
     catch(err){
@@ -41,7 +78,7 @@ router.post('/', async (req, res) => {
     }
 })
 
-router.put('/', async (req, res) => {
+router.put('/', authMiddleware, requireLogin, async (req, res) => {
     let newParts = [];
     try{
         const oldMonster = await Monster.findById(req.body._id);
@@ -49,13 +86,20 @@ router.put('/', async (req, res) => {
             res.status(404).json("Monster not found");
             return;
         }
+        if(!canEdit(req.user, oldMonster)){
+            res.status(403).json("Not your monster");
+            return;
+        }
+        if(await addsPrivateAttack(req.body, req.user, oldMonster)){
+            res.status(403).json("Attack is private");
+            return;
+        }
         if(await Monster.exists({name: req.body.name, _id: {$ne: oldMonster._id}})){
             res.json(nameTaken);
             return;
         }
 
-        const update = {...req.body};
-        delete update._id;
+        const update = getFields(Monster, req.body, req.user, oldMonster);
         let removedParts = [];
         // Leave the parts alone if the request doesn't mention them
         if(req.body.parts){
@@ -65,7 +109,7 @@ router.put('/', async (req, res) => {
             removedParts = oldParts.filter(id => !update.parts.includes(id));
         }
 
-        const monster = await Monster.findByIdAndUpdate(oldMonster._id, update, {new: true});
+        const monster = await Monster.findByIdAndUpdate(oldMonster._id, {$set: update}, {new: true});
         await deleteParts(removedParts);
         res.json(monster);
     }
@@ -98,29 +142,41 @@ async function deleteParts(ids){
     if(ids.length > 0) await Part.deleteMany({_id: {$in: ids}});
 }
 
-router.get('/attacks', async (req, res) => {
-    const attacks = await Attack.find().catch(err => {
+router.get('/attacks', authMiddleware, async (req, res) => {
+    try{
+        const filters = [{public: true}];
+        if(req.user) filters.push({username: req.user.username});
+        res.json(await Attack.find().or(filters));
+    }
+    catch(err){
         res.json(err);
-    })
-
-    res.json(attacks);
+    }
 });
 
-router.get('/attacks/:username', async (req, res) => {
-    const attacks = await Attack.find({username: req.params.username}).sort("name").catch(err => {
+// Everyone can see a user's public attacks, but only that user can see the private ones
+router.get('/attacks/:username', authMiddleware, async (req, res) => {
+    try{
+        res.json(await Attack.find(ownedBy(req)).sort("name"));
+    }
+    catch(err){
         res.json(err);
-    })
-    res.json(attacks);
+    }
 })
 
-router.post('/attack', async (req, res) => {
+function ownedBy(req){
+    const filter = {username: req.params.username};
+    if(!req.user || req.user.username !== req.params.username) filter.public = true;
+    return filter;
+}
+
+router.post('/attack', authMiddleware, requireLogin, async (req, res) => {
     try{
         if(await Attack.exists({name: req.body.name})){
             res.json("Attack name taken");
             return;
         }
         
-        const attack = await Attack.create(req.body);
+        const attack = await Attack.create(getFields(Attack, req.body, req.user));
         res.json(attack);
     }
     catch(err){
@@ -128,33 +184,50 @@ router.post('/attack', async (req, res) => {
     }
 });
 
-router.put('/attack', async (req, res) => {
-    const dbEntry = await Attack.findById(req.body._id);
-    if(dbEntry.name != req.body.name){
-        if(await Attack.exists({name: req.body.name})){
+router.put('/attack', authMiddleware, requireLogin, async (req, res) => {
+    try{
+        const oldAttack = await Attack.findById(req.body._id);
+        if(!oldAttack){
+            res.status(404).json("Attack not found");
+            return;
+        }
+        if(!canEdit(req.user, oldAttack)){
+            res.status(403).json("Not your attack");
+            return;
+        }
+        if(await Attack.exists({name: req.body.name, _id: {$ne: oldAttack._id}})){
             res.json("Attack name taken");
             return;
         }
-    }
 
-    const attack = await Attack.findByIdAndUpdate(req.body._id, req.body, {new: true}).catch(err => {
+        const update = getFields(Attack, req.body, req.user, oldAttack);
+        res.json(await Attack.findByIdAndUpdate(oldAttack._id, {$set: update}, {new: true}));
+    }
+    catch(err){
         res.json(err);
-    });
-    res.json(attack);
+    }
 })
 
-router.delete('/attack/:id', async (req, res) => {
-    const attack = await Attack.deleteOne({_id: req.params.id}).catch((err) => {
-        res.json(err);
-    });
+router.delete('/attack/:id', authMiddleware, requireLogin, async (req, res) => {
+    try{
+        const attack = await Attack.findById(req.params.id);
+        if(!attack){
+            res.status(404).json("Attack not found");
+            return;
+        }
+        if(!canEdit(req.user, attack)){
+            res.status(403).json("Not your attack");
+            return;
+        }
 
-    const monsters = await Monster.find({attacks: req.params.id});
-    for(let i = 0; i < monsters.length; i++){
-        monsters[i].attacks.splice(monsters[i].attacks.indexOf(req.params.id), 1);
-        monsters[i].save();
+        await Attack.deleteOne({_id: attack._id});
+        await Monster.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
+        await Part.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
+        res.json("Deleted");
     }
-    await Part.updateMany({attacks: req.params.id}, {$pull: {attacks: req.params.id}});
-    res.json("Deleted");
+    catch(err){
+        res.status(500).json(err);
+    }
 })
 
 router.get('/encounterBuilder', authMiddleware, async (req, res) => {
@@ -201,11 +274,13 @@ router.put('/encounterBuilder', authMiddleware, async (req, res) => {
     res.json("Monsters Saved");
 });
 
-router.get("/myMonsters/:username", async (req, res) => {
-    const monsters = await Monster.find({username: req.params.username}).populate('attacks').populate({path:'parts', populate:{path:'attacks'}}).sort("name").catch(err => {
+router.get("/myMonsters/:username", authMiddleware, async (req, res) => {
+    try{
+        res.json(await Monster.find(ownedBy(req)).populate('attacks').populate({path:'parts', populate:{path:'attacks'}}).sort("name"));
+    }
+    catch(err){
         res.json(err);
-    });
-    res.json(monsters);
+    }
 });
 
 module.exports = router;
