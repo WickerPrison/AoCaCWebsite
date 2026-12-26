@@ -21,6 +21,7 @@ const headerEntries = [
 ];
 
 const weaponData = {
+    sameForAll: ["Skill"],
     column1: ["Skill", "Damage", "Range", "Critical"],
     column2: ["Parts", "Encumbrance", "Material", "Price", "Rarity"],
     description: "Properties"
@@ -40,7 +41,7 @@ export default function Weapons(){
 
     if(weapons.brawl.length <= 0){
         return(
-            <main>
+            <main className="restyled">
                 <FixedHeader entries={headerEntries}/>
                 <PageHeading title="Weapons"/>
                 <Loading/>
@@ -49,7 +50,7 @@ export default function Weapons(){
     }
     else{
         return(
-            <main id="weapons">
+            <main id="weapons" className="restyled">
                 <FixedHeader entries={headerEntries}/>
                 <PageHeading title="Weapons"/>
                 <div id="brawl"></div>

@@ -1,95 +1,33 @@
-
-#weapons .weapon{
-    display: flex;
-    color: white;
-    border-top: 2px solid black;
-    border-bottom: 2px solid black;
+#modifications-table{
+    padding-bottom: .75rem;
 }
 
-#weapons .mod-header,
-#weapons .mod-part,
-#weapons .masterwork-entry{
-    display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0 2em;
-    margin: 0.5em 0;
-}
-
-#weapons .mod-explanation{
-    padding: 1em;
+.mod-explanation{
+    max-width: 75ch;
     margin: 0;
+    padding: 1rem 1.25rem .75rem;
 }
 
-#weapons .mod-header > div:first-child,
-#weapons .part-label{
-    flex-basis: 25%;
-    text-align: center;
-    margin: auto 0;
+.mod-part{
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0 1rem;
+    padding: .7rem 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: .9375rem;
 }
 
-#weapons .mod-header > div:nth-child(2),
-#weapons .mod-descriptions{
-    flex-basis: 75%;
+.mod-part .part-label{
+    color: var(--heading);
+    font-weight: 700;
 }
 
-#weapons .mod-part,
-#weapons .masterwork-entry{
-    border-top: 4px solid black;
+.mod-desc + .mod-desc{
+    margin-top: .35rem;
 }
 
-#modifications-table .table-header,
-#masterwork-table .table-header{
-    border: none;
-}
-
-#weapons .masterwork-entry{
-    padding-left: 5%;
-}
-
-#weapons .masterwork-entry div{
-    margin: 1em 0;
-}
-
-#weapons .masterwork-name{
-    flex-basis: 15%;
-    text-align: center;
-}
-
-#weapons .masterwork-parts{
-    flex-basis: 10%;
-    text-align: center;
-}
-
-#weapons .masterwork-description{
-    flex-basis: 68%;
-    padding-left: 2%;
-}
-
-#weapon-table-template,
-#weapon-template,
-#property-template,
-#mod-part-template,
-#masterwork-template{
-    display: none;
-}
-
-
-@media screen and (max-width: 768px){
-    #weapons .masterwork-name{
-        flex-basis: 40%;
-        text-align: left;
-    }
-    
-    #weapons .masterwork-parts{
-        flex-basis: 50%;
-        text-align: left;
-    }
-    
-    #weapons .masterwork-entry .masterwork-description{
-        flex-basis: 100%;
-        padding-left: 0;
-        margin: 0;
+@media (max-width: 768px){
+    .mod-part{
+        grid-template-columns: 1fr;
     }
 }

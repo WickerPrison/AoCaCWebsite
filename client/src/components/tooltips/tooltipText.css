@@ -1,48 +1,49 @@
-.tooltip-text:hover,
-.tooltip-text:active{
-    color: var(--link);
-    cursor: pointer;
+.tooltip-text{
     position: relative;
+    cursor: help;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--ink-soft);
+    text-underline-offset: .22em;
 }
 
 .tooltip-text .tooltip{
     display: none;
+}
+
+.tooltip-text:hover .tooltip, .tooltip-text:focus-within .tooltip{
+    display: block;
     position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 15;
+    width: 20rem;
+    max-width: 80vw;
+    padding: .75rem .9rem;
+    transform: translateX(-50%);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--pop);
+    box-shadow: 0 10px 28px rgb(0 0 0 / .35);
+    color: var(--pop-ink);
+    font: 400 .875rem/1.55 var(--text);
+    text-align: left;
 }
 
 .tooltip-link{
+    display: inline-block;
+    margin-top: .4rem;
     text-decoration: underline;
-    font-size: var(--baseTextSize);
-    padding: 0.3rem;
 }
 
-.tooltip-link:hover,
-.tooltip-text:active{
-    color: var(--link);
-}
-
-.tooltip-text:hover .tooltip,
-.tooltip-text:active .tooltip{
-    display: inline;
-    top: 1.3rem;
-    left: calc(-10rem + 50%);
-    box-sizing: border-box;
-    font-size: var(--baseTextSize);
-    background-color: var(--pop);
-    color: var(--pop-ink);
-    width: 20rem;
-    z-index: 2;
-    padding: 0.3rem;
-    border-radius: 5px;
-    box-shadow: 0 0px 5px 0.05px black;
-    position: absolute;
-}
-
-@media screen and (max-width: 768px){
-    .tooltip-text:hover .tooltip,
-    .tooltip-text:active .tooltip{
-        width: 10rem;
-        top: 0.9rem;
-        left:calc(-5rem + 50%)
+/* on a phone the text opens along the bottom edge, so it never runs off the side */
+@media (max-width: 768px){
+    .tooltip-text:hover .tooltip, .tooltip-text:focus-within .tooltip{
+        position: fixed;
+        inset: auto .75rem 1rem;
+        z-index: 30;
+        width: auto;
+        max-width: none;
+        transform: none;
+        font-size: .9375rem;
     }
 }

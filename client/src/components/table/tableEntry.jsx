@@ -3,10 +3,14 @@ import TooltipText from '../tooltips/tooltipText';
 import {abilities} from '../../data/abilities';
 import {talents} from '../../data/talents';
 
-export default function TableEntry({tableData, content, options = {}}){
+export default function TableEntry({columns, description: descriptionKey, content}){
+    // The sheet marks "does not apply" with a dash
+    const isNone = value => /^\s*[-–]?\s*$/.test(value ?? "");
+    const show = value => isNone(value) ? <span className="none">–</span> : value;
+
     function setUpDescription(){
-        if(!content.tags || content.tags.length  == 0) return content[tableData.description]
-        let output = content[tableData.description];
+        if(!content.tags || content.tags.length  == 0) return show(content[descriptionKey])
+        let output = content[descriptionKey];
 
         for(let i = 0; i < content.tags.length; i++){
             let description;
@@ -30,23 +34,10 @@ export default function TableEntry({tableData, content, options = {}}){
     }
     
     return (
-        <div className="table-entry">
-            <div className="table-label" style={options.nameBasis ? {flexBasis: options.nameBasis}:null}>{content.Name}</div>
-            {tableData.column1 ? (
-            <div className="column column-1">
-                {tableData.column1.map((property, index) => {
-                    return <p key={index}><strong>{property}: </strong>{content[property]}</p>
-                })}
-            </div>
-            ):null}
-            {tableData.column2 ?(
-            <div className="column column-2" style={options.column2Basis ? {flexBasis: options.column2Basis}: null}>
-                {tableData.column2.map((property, index) => {
-                    return <p key={index}><strong>{property}: </strong>{content[property]}</p>
-                })}
-            </div>
-            ): null}
-            <div className="table-description">{tableData.description ? setUpDescription() : content.Description}</div>
-        </div>
+        <tr>
+            <th scope="row">{content.Name}</th>
+            {columns.map(c => <td key={c.property} data-label={c.label} className={`${c.number ? "number" : ""} ${isNone(content[c.property]) ? "empty" : ""}`}>{show(content[c.property])}</td>)}
+            <td className="description">{setUpDescription()}</td>
+        </tr>
     )
 }

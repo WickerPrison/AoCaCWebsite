@@ -59,7 +59,7 @@ export default function ConsumableItems(){
 
     if(bombs.length <= 0){
         return(
-            <main>
+            <main className="restyled">
                 <FixedHeader/>
                 <PageHeading title="Consumable Items"/>
                 <Loading/>
@@ -68,13 +68,13 @@ export default function ConsumableItems(){
     }
     else{
         return (
-            <main>
+            <main className="restyled">
                 <FixedHeader/>
                 <PageHeading title="Consumable Items"/>
-                {bombs.length > 0 ? <Table tableData={bombsData} contentData={bombs} options={{column2Basis: "12%"}}/> : null}
-                {medicalItems.length > 0 ? <Table tableData={medicalItemsData} contentData={medicalItems} options={{column2Basis: "12%"}}/> : null}
-                {potions.length > 0 ? <Table tableData={potionsData} contentData={potions} options={{column2Basis: "12%"}}/> : null}
-                {misc.length > 0 ? <Table tableData={miscData} contentData={misc} options={{column2Basis: "12%"}}/> : null}
+                {bombs.length > 0 ? <Table tableData={bombsData} contentData={bombs}/> : null}
+                {medicalItems.length > 0 ? <Table tableData={medicalItemsData} contentData={medicalItems}/> : null}
+                {potions.length > 0 ? <Table tableData={potionsData} contentData={potions}/> : null}
+                {misc.length > 0 ? <Table tableData={miscData} contentData={misc}/> : null}
             </main>
         )
     }

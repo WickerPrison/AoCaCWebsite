@@ -1,81 +1,87 @@
-.filters select{
-    display: inline;
-    font-size: var(--baseTextSize);
-    background-color: var(--green2);
-    color: white;
-    border: none;
-    border-radius: 0.3em;
-    outline: white dashed 1px;
-    font-family: var(--bodyFont);
-    vertical-align: 0;
-    padding: 0 0 0 0.4em;
-}
-
 .filters{
-    overflow: auto;
-    padding-bottom: 0.7rem;
+    display: grid;
+    gap: .65rem;
+    padding: 1rem 1.25rem;
 }
 
-.filters .options-holder{
+.filters .options-holder, .filters .sort-options{
     display: flex;
     flex-wrap: wrap;
-    overflow: visible;
-    padding: 0 1rem;
+    align-items: center;
+    gap: .4rem;
 }
 
 .filters .options-label{
-    margin: 0.3rem;
-    font-size: var(--size2);
+    flex: 0 0 9rem;
+    color: var(--ink-soft);
+    font-weight: 700;
+    font-size: .9375rem;
 }
 
 .filters .option{
-    background-color: var(--green2);
-    padding: 0.3rem 0.7rem;
-    margin: 0.3rem;
-    border-radius: 15px;
+    min-height: 2rem;
+    padding: .2rem .8rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--chip-rule);
+    color: var(--ink);
+    font: 400 .9375rem/1.3 var(--text);
 }
 
 .filters .option:hover{
-    cursor: pointer;
-    color: var(--green3);
+    background: var(--inset);
 }
 
-.filters .selected{
-    background-color: var(--green);
-}
-
-.filters .sort-options{
-    position: relative;
-    float: left;
-    padding: 0 0.7rem;
-    margin: 0.3rem;
-}
-
-.filters .sort-options select{
-    margin: 0.3rem 0.4rem;
+.filters .option.selected{
+    background: var(--strong);
+    box-shadow: none;
+    color: var(--strong-ink);
 }
 
 .filters .more-less{
-    margin: auto 0.5rem;
-    color: white;
-    font-size: calc(var(--smallFont) * 1.3);
+    border: 0;
+    background: none;
+    color: var(--link);
+    font-size: .9375rem;
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
-.filters .more-less:hover{
-    color: var(--green3);
-    cursor: pointer;
-}
+@media (max-width: 768px){
+    .filters{
+        gap: .5rem;
+        padding: .9rem 0 1rem;
+    }
 
-@media screen and (max-width: 768px){
+    .filters .options-holder{
+        position: relative;
+        flex-wrap: nowrap;
+        padding: 1.6rem 1.25rem 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .filters .options-holder .options-label{
+        position: absolute;
+        top: 0;
+        left: 1.25rem;
+    }
+
+    .filters .sort-options{
+        padding: 0 1.25rem;
+    }
+
     .filters .options-label{
-        margin: auto 0;
-        font-size: calc(var(--baseTextSize) * 1.3);
+        flex-basis: 100%;
     }
 
     .filters .option{
-        background-color: var(--green2);
-        padding: 0.15rem 0.5rem;
-        margin: 0.15rem;
-        border-radius: 15px;
+        flex: none;
+        min-height: 2.4rem;
+    }
+
+    .filters .sort-options select{
+        flex: 1;
     }
 }

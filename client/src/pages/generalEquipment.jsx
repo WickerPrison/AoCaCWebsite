@@ -16,10 +16,10 @@ export default function GeneralEquipment(){
     let [equipmentList, setEquipmentList] = useState(equipment.general);
 
     return (
-        <main>
+        <main className="restyled">
             <FixedHeader/>
             <PageHeading title="General Equipment"/>
-            {equipmentList.length > 0 ? <Table tableData={tableData} contentData={equipmentList} options={{column2Basis: "12%"}}/> : <Loading/>}
+            {equipmentList.length > 0 ? <Table showTitle={false} tableData={tableData} contentData={equipmentList}/> : <Loading/>}
         </main>
     )
 }
