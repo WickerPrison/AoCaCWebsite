@@ -9,6 +9,7 @@ import InventoryTab from './sheet/inventoryTab';
 import TalentTreesTab from './sheet/talentTreesTab';
 import InnateTab from './sheet/innateTab';
 import ScholarlyTab from './sheet/scholarlyTab';
+import SpellBuilderTab from './sheet/spellBuilderTab';
 import cleanResistances from './sheet/cleanResistances';
 import {isBlankItem} from './sheet/blankItem';
 import {talentTrees} from '../../data/talentTrees';
@@ -19,17 +20,23 @@ const tabOptions = {
     INVENTORY: "INVENTORY",
     TALENT_TREES: "TALENT_TREES",
     INNATE: "INNATE",
-    SCHOLARLY: "SCHOLARLY"
+    SCHOLARLY: "SCHOLARLY",
+    SPELL_BUILDER: "SPELL_BUILDER"
 };
 
-// A tab with a field only shows when the character has a class from that field
+// A tab with a function at the end only shows when that function returns true for the character
 const tabs = [
     [tabOptions.STATS, "Stats"],
     [tabOptions.INVENTORY, "Inventory"],
     [tabOptions.TALENT_TREES, "Talent Trees"],
-    [tabOptions.INNATE, "Innate", "Innate Magic"],
-    [tabOptions.SCHOLARLY, "Scholarly", "Scholarly Magic"]
+    [tabOptions.INNATE, "Innate", character => hasClassFrom(character, "Innate Magic")],
+    [tabOptions.SCHOLARLY, "Scholarly", character => hasClassFrom(character, "Scholarly Magic")],
+    [tabOptions.SPELL_BUILDER, "Spell Builder", knowsSpellEffects]
 ];
+
+function knowsSpellEffects(character){
+    return character.knownSpellEffects.length > 0;
+}
 
 // Checks every class, because character.field only follows the first one
 function hasClassFrom(character, field){
@@ -93,7 +100,7 @@ export default function CharacterSheet(){
             {character ? (
                 <>
                     <div className="page-tabs">
-                        {tabs.filter(([, , field]) => !field || hasClassFrom(character, field)).map(([option, label]) => (
+                        {tabs.filter(([, , isShown]) => !isShown || isShown(character)).map(([option, label]) => (
                             <button key={option} type="button" className={`btn btn-page ${tab === option ? "selected" : ""}`} aria-pressed={tab === option} onClick={() => setTab(option)}>{label}</button>
                         ))}
                     </div>
@@ -102,6 +109,12 @@ export default function CharacterSheet(){
                     {tab === tabOptions.TALENT_TREES ? <TalentTreesTab character={character} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.INNATE ? <InnateTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.SCHOLARLY ? <ScholarlyTab character={character} changeCharacter={changeCharacter}/> : null}
+                    {/* Hidden instead of removed on the other tabs, so that the spell is still there when the player comes back */}
+                    {knowsSpellEffects(character) ? (
+                        <div hidden={tab !== tabOptions.SPELL_BUILDER}>
+                            <SpellBuilderTab character={character} changeCharacter={changeCharacter}/>
+                        </div>
+                    ) : null}
                     <div className={`save-status ${problem ? "save-problem" : ""}`}>
                         <p role="status">{problem || progress}</p>
                         {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}

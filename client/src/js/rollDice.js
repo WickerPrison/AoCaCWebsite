@@ -16,6 +16,9 @@ function ResultData(){
     this.calamities = 0;
     this.successes = 0;
     this.advantage = 0;
+    // The parts of successes and advantage that didn't come from a die
+    this.autoSuccess = 0;
+    this.autoAdvantage = 0;
     this.resultDice = [];
     this.addResultDie = function(dieName, squareDie = false){
         this.resultDice.push({dieName, squareDie});
@@ -50,8 +53,10 @@ function rollDice(rollData){
         results = rollPenalty(results);
     }
 
-    results.successes += Number(rollData.autoSuccess);
-    results.advantage += Number(rollData.autoAdvantage);
+    results.autoSuccess = Number(rollData.autoSuccess);
+    results.autoAdvantage = Number(rollData.autoAdvantage);
+    results.successes += results.autoSuccess;
+    results.advantage += results.autoAdvantage;
 
     return results;
 }
@@ -253,6 +258,15 @@ function rollPenalty(results){
     return results;
 }
 
+// Below 0, automatic successes count as failures and automatic advantage as disadvantage.
+// rolled is a dice pool or the result of a roll.
+function getAutoLabels(rolled){
+    return {
+        success: rolled.autoSuccess < 0 ? "Automatic Failures" : "Automatic Successes",
+        advantage: rolled.autoAdvantage < 0 ? "Automatic Disadvantage" : "Automatic Advantage"
+    };
+}
+
 function upgradeRoll(rollData){
     while(rollData.upgradeDifficulty > 0){
         if(rollData.difficulty > 0){
@@ -278,4 +292,4 @@ function upgradeRoll(rollData){
     return rollData;
 }
 
-export {RollData, ResultData, upgradeRoll, rollDice}
+export {getAutoLabels, RollData, ResultData, upgradeRoll, rollDice}

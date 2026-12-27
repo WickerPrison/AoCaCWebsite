@@ -24,10 +24,24 @@ const TargetTypes = {
     AREA: "AREA"
 }
 
-const modTypes = ["proficiency", "ability", "boost", "challenge", "difficulty", "penalty", "upgradeDifficulty", "upgradeAbility", "autoSuccess"]
+const modTypes = ["proficiency", "ability", "boost", "challenge", "difficulty", "penalty", "upgradeDifficulty", "upgradeAbility", "autoSuccess", "autoAdvantage"]
+
+// A spell before anything is chosen. customMods has the dice it starts with.
+function SpellData(customMods = new RollData()){
+    this.range = Ranges.ENGAGED;
+    this.targetType = TargetTypes.SINGLE;
+    this.targetNum = 2;
+    this.currentEffects = [];
+    this.customMods = customMods;
+}
+
+// Casting costs 1 Stamina, and each node of Overexert costs 1 more
+function getStaminaCost(spellData){
+    const overexerts = spellData.currentEffects.filter(effect => effect.Name === "Overexert");
+    return overexerts.reduce((cost, effect) => cost + Number(effect.nodes), 1);
+}
 
 function assembleDicePool(spellData){
-    console.log(spellData);
     let pool = new RollData();
     // ranges
     pool.difficulty += Number(RangeValues[spellData.range]);
@@ -106,6 +120,9 @@ function specialModifier(pool, spellData, i){
         case "success":
             pool.autoSuccess += Number(spellData.currentEffects[i].nodes);
             return pool;
+        case "upgradeAbility2":
+            pool.upgradeAbility += 2 * Number(spellData.currentEffects[i].nodes);
+            return pool;
         case "lock":
         case "languages":
             pool.difficulty += Number(spellData.currentEffects[i].special);
@@ -121,4 +138,4 @@ function specialModifier(pool, spellData, i){
     }
 }
 
-export {assembleDicePool, Ranges, TargetTypes}
+export {SpellData, getStaminaCost, assembleDicePool, Ranges, TargetTypes}

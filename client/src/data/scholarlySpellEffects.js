@@ -60,9 +60,9 @@ export const spellEffects = {
 			"Tier": "Metamagic",
 			"Duration": "Instantaneous",
 			"Difficulty": "0",
-			"Upgrades": "2",
+			"Upgrades": "0",
 			"Penalty": "0",
-			"SpecialModifier": "",
+			"SpecialModifier": "upgradeAbility2",
 			"Modifier": "Upgrade Ability 2 times",
 			"Description": "Until the end of your next turn, upgrade the Difficulty of all skill checks by 2. This spell effect has no effect out of combat."
 		},
