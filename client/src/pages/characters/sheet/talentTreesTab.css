@@ -1,33 +1,10 @@
-/* Page 3 of the character sheet. The trees themselves are styled in talentTree.css, shared with the class pages. */
-#character-sheet .tree-section{
-    margin-bottom: 2.25rem;
-}
-
-#character-sheet .tree-section h2{
-    margin-bottom: 1rem;
-    font-size: 1.6rem;
-}
-
+/* The Talent Trees tab of the character sheet. The trees themselves are styled in talentTree.css, shared with the class pages. */
 /* the section already leaves space below it */
 #character-sheet .class-skills{
     margin-bottom: 0;
 }
 
 /* ---------- Selecting talents ---------- */
-#character-sheet .talent-check{
-    display: flex;
-    align-items: flex-start;
-    gap: .6rem;
-    color: var(--heading);
-    font-weight: 700;
-    line-height: 1.5rem;
-    cursor: pointer;
-}
-
-#character-sheet .talent-check .checkbox{
-    flex: none;
-}
-
 #character-sheet .talent.is-selected{
     background: var(--strong);
     color: var(--strong-ink);

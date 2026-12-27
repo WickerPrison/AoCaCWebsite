@@ -16,7 +16,8 @@ const editableFields = [
     "criticalInjuries", "conditions",
     "gold", "carryingCapacity", "availableXp",
     "items", "customLocations",
-    "talents",
+    "talents", "knownInnateSpells", "magicksNatural", "magicksDeveloped",
+    "knownSpellEffects",
     "characterNotes", "equipmentNotes"
 ];
 

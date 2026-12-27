@@ -1,0 +1,35 @@
+/* The Innate tab of the character sheet. The cards themselves are styled in talentTree.css, shared with the class pages. */
+#character-sheet .innate-card .talent-check{
+    align-items: center;
+    color: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+/* ---------- One With the Magicks: a dropdown with the chosen spell below it ---------- */
+#character-sheet .spell-choice{
+    display: grid;
+    align-content: start;
+    gap: .8rem;
+}
+
+#character-sheet .spell-choice .sheet-label{
+    color: var(--on-ground);
+}
+
+/* ---------- Known spells ---------- */
+#character-sheet .innate-card.is-known{
+    background: var(--strong);
+    color: var(--strong-ink);
+}
+
+#character-sheet .innate-card.is-known h4{
+    color: inherit;
+}
+
+/* white, so that it stands out from the green card */
+#character-sheet .innate-card.is-known .checkbox:checked{
+    border-color: var(--strong-ink);
+    background: var(--strong-ink);
+    color: var(--strong);
+}

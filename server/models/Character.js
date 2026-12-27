@@ -120,6 +120,21 @@ const talentSchema = new Schema(
     { _id: false }
 );
 
+// One spell effect that the character can use in scholarly spells. Only Damage has a damage type, and it's blank until chosen.
+const spellEffectSchema = new Schema(
+    {
+        name:{
+            type: String,
+            required: true
+        },
+        damageType:{
+            type: String,
+            default: ""
+        }
+    },
+    { _id: false }
+);
+
 const characterSchema = new Schema(
     {
         owner:{
@@ -248,6 +263,28 @@ const characterSchema = new Schema(
             default: []
         },
 
+        // The names of the innate spells that the character knows, from all of their classes
+        knownInnateSpells:{
+            type: [String],
+            default: []
+        },
+
+        // The two spells from other classes that the talent One With the Magicks gives
+        magicksNatural:{
+            type: String,
+            default: ""
+        },
+        magicksDeveloped:{
+            type: String,
+            default: ""
+        },
+
+        // Damage can be in the list more than once, with a different damage type each time
+        knownSpellEffects:{
+            type: [spellEffectSchema],
+            default: []
+        },
+
         // The Notes box at the end of each tab of the sheet
         characterNotes:{
             type: String,
@@ -262,4 +299,4 @@ const characterSchema = new Schema(
 
 const Character = model('character', characterSchema);
 
-module.exports = Character;
+module.exports = Character;

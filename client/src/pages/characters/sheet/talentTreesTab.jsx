@@ -2,7 +2,7 @@ import TalentRows from '../../talentTree/talentRows';
 import {talentTrees} from '../../../data/talentTrees';
 import './talentTreesTab.css';
 
-// Page 3 of the character sheet: the skills that the character's classes give, then a talent tree for each class
+// The Talent Trees tab of the character sheet: the skills that the character's classes give, then a talent tree for each class
 export default function TalentTreesTab({character, changeCharacter}){
     // Each class once, in the order they were chosen. Lines where no class was chosen have no tree.
     const trees = [...new Set(character.classes)].map(name => talentTrees.find(tree => tree.Name === name)).filter(Boolean);
@@ -24,7 +24,7 @@ export default function TalentTreesTab({character, changeCharacter}){
 
     return (
         <>
-            <section className="tree-section">
+            <section className="tab-section">
                 <h2>Class Skills</h2>
                 <div className="sheet class-skills">
                     <dl>
@@ -34,7 +34,7 @@ export default function TalentTreesTab({character, changeCharacter}){
                 </div>
             </section>
             {trees.map(tree => (
-                <section key={tree.Name} className="tree-section">
+                <section key={tree.Name} className="tab-section">
                     <h2>{tree.Name}</h2>
                     <TalentRows talentNames={tree.Talents} selected={getSelected(tree.Name)} toggleSelected={position => toggleTalent(tree.Name, position)}/>
                 </section>

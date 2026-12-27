@@ -1,5 +1,5 @@
-/* Page 2 of the character sheet. The labels, numbers and boxes shared with page 1 are in characterSheet.css. */
-#character-sheet .equipment-top{
+/* The Inventory tab of the character sheet. The labels, numbers and boxes shared with the Stats tab are in characterSheet.css. */
+#character-sheet .inventory-top{
     display: grid;
     grid-template-columns: 1fr 1.25fr;
     align-items: start;
@@ -273,7 +273,7 @@
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1100px){
-    #character-sheet .equipment-top{
+    #character-sheet .inventory-top{
         grid-template-columns: minmax(0, 1fr);
     }
 
