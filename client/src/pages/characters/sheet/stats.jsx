@@ -1,10 +1,13 @@
+import {useState} from 'react';
 import NumberInput from './numberInput';
+import DamagePopup from '../../encounterBuilder/damagePopup';
 import {RollData} from '../../../js/rollDice';
 
 const attributes = ["Agility", "Brawn", "Cunning", "Intellect", "Presence", "Willpower"];
 
 // The numbers looked up most in play: attributes and defenses on top, then Hit Points, Stamina and the rest
 export default function Stats({character, changeCharacter, openRoll}){
+    const [takingDamage, setTakingDamage] = useState(false);
     // What every number box needs
     const sheet = {values: character, changeValues: changeCharacter};
 
@@ -14,6 +17,19 @@ export default function Stats({character, changeCharacter, openRoll}){
         roll.name = attribute;
         roll.ability = character[attribute.toLowerCase()];
         openRoll(roll);
+    }
+
+    // The popup is made for monsters. A character's defenses have the same names, but a character has no parts.
+    const damageData = {
+        monster: {...character, parts: []},
+        parts: [],
+        hp: character.hp,
+        tempHp: character.temporaryHp
+    };
+
+    // Temporary HP that is used up goes back to blank
+    function saveDamage({hp, tempHp}){
+        changeCharacter({hp, temporaryHp: tempHp || null});
     }
 
     return (
@@ -36,14 +52,22 @@ export default function Stats({character, changeCharacter, openRoll}){
                 </div>
             </div>
             <div className="stats-bottom">
-                <Stat label="Hit Points" name="hp" maxName="maxHp" {...sheet}/>
-                <Stat label="Temporary HP" name="temporaryHp" optional {...sheet}/>
+                <div className="health">
+                    <Stat label="Hit Points" name="hp" maxName="maxHp" {...sheet}/>
+                    <Stat label="Temporary HP" name="temporaryHp" optional {...sheet}/>
+                    <div className="health-actions">
+                        <button type="button" className="btn btn-quiet" onClick={() => setTakingDamage(true)}>Take Damage</button>
+                        {/* Doesn't do anything yet */}
+                        <button type="button" className="btn btn-quiet">Heal</button>
+                    </div>
+                </div>
                 <Stat label="Stamina" name="stamina" maxName="maxStamina" {...sheet}/>
                 <Stat label="Movement Points" name="movementPoints" {...sheet}/>
                 <Stat label="Healing Resistance" name="healingResistance" {...sheet}/>
                 <Stat label="Damage Reduction" name="damageReduction" {...sheet}/>
                 <CustomStat {...sheet}/>
             </div>
+            {takingDamage ? <DamagePopup title="Take Damage" monsterData={damageData} updateMonster={saveDamage} onClose={() => setTakingDamage(false)}/> : null}
         </section>
     );
 }

@@ -32,8 +32,8 @@ function describeResult(result, isSwarm){
     return `${damage} damage kills ${killed} ${killed == 1 ? "member" : "members"}. ${hpChange}`;
 }
 
-// A box over the page for one hit on a monster or one of its parts
-export default function DamagePopup({monsterData, updateMonster, onClose}){
+// A box over the page for one hit on a monster or one of its parts. The character sheet uses it too.
+export default function DamagePopup({monsterData, updateMonster, onClose, title = `Damage ${monsterData.monster.name}`}){
     const {monster, parts} = monsterData;
     const [partId, setPartId] = useState("");
     const [damages, setDamages] = useState([{type: "Physical", amount: ""}]);
@@ -72,7 +72,7 @@ export default function DamagePopup({monsterData, updateMonster, onClose}){
     }
 
     return (
-        <Picker title={`Damage ${monster.name}`} onClose={onClose} actions={<button type="submit" form={formId} className="btn btn-main">Submit</button>}>
+        <Picker title={title} onClose={onClose} actions={<button type="submit" form={formId} className="btn btn-main">Submit</button>}>
             <form className="damage-form" id={formId} onSubmit={submit}>
                 {monster.parts.length > 0
                 ? <label className="damage-field">Target
