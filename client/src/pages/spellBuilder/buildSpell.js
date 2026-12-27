@@ -120,6 +120,9 @@ function specialModifier(pool, spellData, i){
         case "success":
             pool.autoSuccess += Number(spellData.currentEffects[i].nodes);
             return pool;
+        case "upgradeAbility2":
+            pool.upgradeAbility += 2 * Number(spellData.currentEffects[i].nodes);
+            return pool;
         case "lock":
         case "languages":
             pool.difficulty += Number(spellData.currentEffects[i].special);

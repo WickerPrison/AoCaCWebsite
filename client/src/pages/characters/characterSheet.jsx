@@ -31,8 +31,12 @@ const tabs = [
     [tabOptions.TALENT_TREES, "Talent Trees"],
     [tabOptions.INNATE, "Innate", character => hasClassFrom(character, "Innate Magic")],
     [tabOptions.SCHOLARLY, "Scholarly", character => hasClassFrom(character, "Scholarly Magic")],
-    [tabOptions.SPELL_BUILDER, "Spell Builder", character => character.knownSpellEffects.length > 0]
+    [tabOptions.SPELL_BUILDER, "Spell Builder", knowsSpellEffects]
 ];
+
+function knowsSpellEffects(character){
+    return character.knownSpellEffects.length > 0;
+}
 
 // Checks every class, because character.field only follows the first one
 function hasClassFrom(character, field){
@@ -105,7 +109,12 @@ export default function CharacterSheet(){
                     {tab === tabOptions.TALENT_TREES ? <TalentTreesTab character={character} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.INNATE ? <InnateTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.SCHOLARLY ? <ScholarlyTab character={character} changeCharacter={changeCharacter}/> : null}
-                    {tab === tabOptions.SPELL_BUILDER ? <SpellBuilderTab character={character} changeCharacter={changeCharacter}/> : null}
+                    {/* Hidden instead of removed on the other tabs, so that the spell is still there when the player comes back */}
+                    {knowsSpellEffects(character) ? (
+                        <div hidden={tab !== tabOptions.SPELL_BUILDER}>
+                            <SpellBuilderTab character={character} changeCharacter={changeCharacter}/>
+                        </div>
+                    ) : null}
                     <div className={`save-status ${problem ? "save-problem" : ""}`}>
                         <p role="status">{problem || progress}</p>
                         {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}

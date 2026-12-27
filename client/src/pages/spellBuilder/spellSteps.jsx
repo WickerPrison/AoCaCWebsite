@@ -1,5 +1,5 @@
 import './spellBuilder.css';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {RollData, ResultData, rollDice, getAutoLabels} from '../../js/rollDice';
 import RangeSelector from './rangeSelector';
 import TargetTypeBox from './targetTypeBox';
@@ -27,6 +27,19 @@ export default function SpellSteps({spellList, startingDice = new RollData(), st
     const finalDicePool = assembleDicePool(spellData);
     const autoLabels = getAutoLabels(finalDicePool);
     const staminaCost = getStaminaCost(spellData);
+
+    // On the character sheet, the player can change the character while a spell is being built.
+    // New dice for the skill replace the old ones, and the other modifiers stay.
+    const {proficiency, ability} = startingDice;
+    useEffect(() => {
+        setSpellData(data => ({...data, customMods: {...data.customMods, proficiency, ability}}));
+    }, [proficiency, ability]);
+
+    // Effects that the character no longer knows leave the spell
+    const effectNames = Object.values(spellList).flat().map(effect => effect.Name);
+    useEffect(() => {
+        setSpellData(data => ({...data, currentEffects: data.currentEffects.filter(effect => effectNames.includes(effect.Name))}));
+    }, [effectNames.join()]);
 
     function updateSpellData(property, value){
         // one click on the target count changes the count and the targeting type, so build on the newest data
