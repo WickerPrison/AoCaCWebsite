@@ -1,4 +1,5 @@
 import {getCheckRoll, getHighestAttribute} from './skillRoll.js';
+import {addAttackRange} from './attackRange.js';
 import {skillsDict} from './skills.js';
 
 // The attribute that a character attacks with, by the same rules as a monster's attack:
@@ -16,8 +17,5 @@ export default function getAttackRoll(attack, character){
     const roll = getCheckRoll(attack.name, getAttackAttribute(attack, character), ranks, character);
     // Most standard weapons have no number for Accurate at all
     roll.boost = attack.accurate || 0;
-    // What a monster's attack starts with
-    roll.challenge = 1;
-    roll.difficulty = 1;
-    return roll;
+    return addAttackRange(roll, attack.skill);
 }

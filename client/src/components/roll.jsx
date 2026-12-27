@@ -1,6 +1,7 @@
 import './roll.css';
 import { useEffect, useState, useRef } from 'react';
 import { ResultData, RollData, rollDice, upgradeRoll } from '../js/rollDice';
+import {addAttackRange, changeRange, getRangeOptions} from '../js/attackRange';
 import DieInput from './dieInput';
 import RollResults from './rollResults';
 import RollStats from './rollStats';
@@ -47,6 +48,8 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, onR
         temp = new RollData();
         temp.name = roll.name;
         temp.index = roll.index;
+        // An attack goes back to the starting dice of its range, so that the dropdown and the dice still match
+        if(roll.range) temp = addAttackRange(temp, roll.skill, roll.range);
         update.updateRoll(temp);
     }
 
@@ -84,6 +87,15 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, onR
                 <input className="roll-title" type="text" aria-label="Name of this roll" value={roll.name} onChange={e => update.updateName(roll.index, e.target.value)}/>
                 <button className="close-button" aria-label="Remove this roll" onClick={e => update.removeRoll(roll.index)}>✕</button>
             </div>
+            {/* Only attack rolls have a range */}
+            {roll.range ? (
+                <label className="roll-range">
+                    <span>Range</span>
+                    <select value={roll.range} onChange={evt => update.updateRoll(changeRange(roll, evt.target.value))}>
+                        {getRangeOptions(roll.skill).map(([range, label]) => <option key={range} value={range}>{label}</option>)}
+                    </select>
+                </label>
+            ) : null}
             <div className="input-box">
                 <div className="input-column">
                     <DieInput label="Proficiency" picture="ProficiencyBlank" className="proficiency" value={roll.proficiency} onChange={value => updateRoll("proficiency", value)}/>

@@ -37,6 +37,15 @@
     margin-right: auto;
 }
 
+/* the dropdown of an attack roll, in line with the dice below it */
+.roll-box .roll-range{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .75rem;
+    padding: 1.1rem 1.25rem 0;
+}
+
 /* opened from a monster's stat block, over the page */
 .roll-box.roll-popup{
     position: fixed;
@@ -66,6 +75,10 @@
 
     .roll-box .input-column.plain .die-input > .checkbox{
         justify-self: start;
+    }
+
+    .roll-box .roll-range{
+        padding-inline: 1.1rem;
     }
 
     .roll-box .button-box .clear, .roll-box .button-box .apply-upgrades, .roll-box .button-box .view-stats{

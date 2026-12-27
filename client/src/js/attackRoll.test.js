@@ -43,8 +43,8 @@ describe('getAttackRoll', () => {
         assert.equal(getRoll({accurate: null}).boost, 0);
     });
 
-    test('starts with one Challenge and one Difficulty die, like a monster', () => {
-        const {challenge, difficulty} = getRoll({});
-        assert.deepEqual([challenge, difficulty], [1, 1]);
+    test("starts at Engaged, whatever the weapon's range is", () => {
+        const {range, challenge, difficulty} = getRoll({skill: "Ranged", range: "Long"});
+        assert.deepEqual({range, challenge, difficulty}, {range: "Engaged", challenge: 1, difficulty: 2});
     });
 });

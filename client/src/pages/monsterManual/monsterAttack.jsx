@@ -1,5 +1,6 @@
 import { RollData} from '../../js/rollDice';
 import {skillsDict} from "../../js/skills";
+import {addAttackRange} from '../../js/attackRange';
 import DamageToggle from '../../components/damageToggle';
 
 export default function MonsterAttack({attack, monster, setRoll, setShowRoll, monsterData}){
@@ -35,8 +36,6 @@ export default function MonsterAttack({attack, monster, setRoll, setShowRoll, mo
         let newRoll = new RollData();
         newRoll.monsterName = monster.name;
         newRoll.name = monster.name + " " + attack.name;
-        newRoll.challenge = 1;
-        newRoll.difficulty = 1;
         // Most standard weapons have no number for Accurate at all
         newRoll.boost = attack.accurate || 0;
         if(skillRanks > monster[attribute]){
@@ -47,7 +46,7 @@ export default function MonsterAttack({attack, monster, setRoll, setShowRoll, mo
             newRoll.ability = monster[attribute];
             newRoll.upgradeAbility = skillRanks;
         }
-        setRoll(newRoll);
+        setRoll(addAttackRange(newRoll, attack.skill));
         setShowRoll(true);
     }
     
