@@ -254,19 +254,19 @@
     border-color: var(--field-rule);
 }
 
-#character-sheet .skill-row .checkbox{
+#character-sheet :is(.skill-row, .talent-check) .checkbox{
     appearance: none;
     margin: 0;
     cursor: pointer;
 }
 
-#character-sheet .skill-row .checkbox:checked{
+#character-sheet :is(.skill-row, .talent-check) .checkbox:checked{
     background: var(--strong);
     border-color: var(--strong);
     color: var(--strong-ink);
 }
 
-#character-sheet .skill-row .checkbox:checked::before{
+#character-sheet :is(.skill-row, .talent-check) .checkbox:checked::before{
     content: "✔";
 }
 
