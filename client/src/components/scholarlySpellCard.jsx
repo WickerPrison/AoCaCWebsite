@@ -2,7 +2,10 @@ import './scholarlySpellCard.css';
 import {useEffect} from 'react';
 import DieInput from './dieInput';
 
-export default function ScholarlySpellCard({spell, index, updateMethods}){
+// updateMethods is for the Spell Builder, which also sets the number of nodes.
+// The character sheet passes onRemove for the ✕, and children for its own fields.
+export default function ScholarlySpellCard({spell, index, updateMethods, onRemove, children}){
+    const remove = updateMethods ? () => updateMethods.removeEffect(index) : onRemove;
 
     useEffect(() =>{
         if(!updateMethods) return;
@@ -51,15 +54,14 @@ export default function ScholarlySpellCard({spell, index, updateMethods}){
     return (
         <article className="spell-card scholarly">
             <h4 className="spell-name">{spell.Name}</h4>
+            {remove ? <button type="button" className="close-button" aria-label={`Remove ${spell.Name}`} onClick={remove}>✕</button> : null}
             {updateMethods ? (
-                <>
-                <button className="close-button" aria-label={`Remove ${spell.Name}`} onClick={() => updateMethods.removeEffect(index)}>✕</button>
                 <div className="spell-controls">
                     <DieInput label="Number of Nodes" className="node-num" min={1} value={spell.nodes} onChange={value => updateMethods.updateEffect(index, "nodes", value)}/>
                     {edgeCaseElements()}
                 </div>
-                </>
             ):null}
+            {children ? <div className="spell-controls">{children}</div> : null}
             <dl className="spell-facts">
                 <div>
                     <dt>Tier</dt>

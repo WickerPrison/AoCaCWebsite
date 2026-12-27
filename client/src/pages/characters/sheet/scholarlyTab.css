@@ -1,0 +1,37 @@
+/* The Scholarly tab of the character sheet. The cards themselves are styled in scholarlySpellCard.css. */
+#character-sheet .known-effects{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+}
+
+/* no gap above the button while the tier has no cards */
+#character-sheet .known-effects:not(:empty){
+    margin-bottom: 1rem;
+}
+
+/* ---------- The popup for adding effects ---------- */
+#character-sheet .effect-option{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .3rem 1rem;
+    padding: .8rem 0;
+}
+
+#character-sheet .effect-option h3{
+    margin: 0;
+    color: var(--heading);
+    font-size: 1.25rem;
+}
+
+#character-sheet .effect-option p{
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: .9375rem;
+}
+
+#character-sheet .effect-option .effect-facts{
+    color: var(--ink-soft);
+    font-size: .875rem;
+}

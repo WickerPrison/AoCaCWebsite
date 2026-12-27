@@ -120,6 +120,21 @@ const talentSchema = new Schema(
     { _id: false }
 );
 
+// One spell effect that the character can use in scholarly spells. Only Damage has a damage type, and it's blank until chosen.
+const spellEffectSchema = new Schema(
+    {
+        name:{
+            type: String,
+            required: true
+        },
+        damageType:{
+            type: String,
+            default: ""
+        }
+    },
+    { _id: false }
+);
+
 const characterSchema = new Schema(
     {
         owner:{
@@ -262,6 +277,12 @@ const characterSchema = new Schema(
         magicksDeveloped:{
             type: String,
             default: ""
+        },
+
+        // Damage can be in the list more than once, with a different damage type each time
+        knownSpellEffects:{
+            type: [spellEffectSchema],
+            default: []
         },
 
         // The Notes box at the end of each tab of the sheet
