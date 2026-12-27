@@ -24,7 +24,15 @@ export default function Weapons({character, changeCharacter, openRoll}){
     return (
         <section className="sheet weapons">
             <h2 className="sheet-cap">Weapons</h2>
-            {attacks.map(attack => <AttackDisplay key={attack._id} attack={attack} showToggle={false} onRoll={() => openRoll(getAttackRoll(attack, character))}/>)}
+            {attacks.map(attack => (
+                <AttackDisplay
+                    key={attack._id}
+                    attack={attack}
+                    showToggle={false}
+                    onRoll={() => openRoll(getAttackRoll(attack, character))}
+                    attacker={character}
+                />
+            ))}
             <div className="weapon-actions">
                 <AddAttacks attacks={attacks} setAttacks={setAttacks}/>
                 <button type="button" className="btn btn-quiet" onClick={() => setCreating(true)}>Create Custom Attack</button>

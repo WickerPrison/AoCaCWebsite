@@ -1,8 +1,9 @@
 import './attackDisplay.css';
 import CheckField from '../../components/checkField';
+import DamageToggle from '../../components/damageToggle';
 import OfficialIcon from '../../components/officialIcon';
 
-export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, showToggle=true, editButton=false, setEdit, onRoll}){
+export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, showToggle=true, editButton=false, setEdit, onRoll, attacker}){
 
     function isAdded(){
         return addedAttacks.findIndex(x => x._id == attack._id) >= 0
@@ -20,7 +21,7 @@ export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, s
         setAddedAttacks(temp);
     }
 
-    // Only the character sheet passes onRoll, which makes the name a button
+    // Only the character sheet passes onRoll and attacker. They make the name a button and add up the damage.
     const text = onRoll
         ? <button type="button" className="attack-roll" title={`Roll ${attack.name}`} onClick={onRoll}>{attack.name}</button>
         : attack.name;
@@ -33,7 +34,11 @@ export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, s
             </div>
             <dl className="attack-facts">
                 <div><dt>Skill</dt><dd>{attack.skill}</dd></div>
-                <div><dt>Damage</dt><dd>{attack.damage}{attack.attribute != "None" ? ` + ${attack.attribute}` : null}</dd></div>
+                <div><dt>Damage</dt><dd>
+                    {attacker
+                        ? <DamageToggle attack={attack} attacker={attacker}/>
+                        : <>{attack.damage}{attack.attribute != "None" ? ` + ${attack.attribute}` : null}</>}
+                </dd></div>
                 <div><dt>Range</dt><dd>{attack.range}</dd></div>
                 <div><dt>Crit</dt><dd>{attack.crit}</dd></div>
                 {attack.specialAttribute != "None" ? <div className="special-attribute"><dt>Special Attribute</dt><dd>{attack.specialAttribute}</dd></div> : null}

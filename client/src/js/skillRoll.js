@@ -21,9 +21,9 @@ export function getCheckRoll(name, attribute, ranks, character){
     return upgradeRoll(roll);
 }
 
-// The one that the character has the most of, or the first one when they are the same
+// The one that the character or monster has the most of, or the first one when they are the same
 export function getHighestAttribute(attributes, character){
-    const getValue = attribute => character[attribute.toLowerCase()];
+    const getValue = attribute => Number(character[attribute.toLowerCase()]);
     return attributes.reduce((highest, current) => getValue(current) > getValue(highest) ? current : highest);
 }
 

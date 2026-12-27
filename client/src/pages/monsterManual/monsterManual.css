@@ -247,18 +247,6 @@
     line-height: 1.4;
 }
 
-.monster-card .toggle-text{
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    text-decoration: underline dotted;
-    text-decoration-color: var(--ink-soft);
-    text-underline-offset: .22em;
-}
-
 .monster-card .attack-profile .properties{
     grid-column: 2;
     color: var(--ink-soft);
