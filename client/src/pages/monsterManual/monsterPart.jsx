@@ -18,6 +18,7 @@ export default function MonsterPart({part, monster, monsterData, updateMethods})
             <div className="part-name">{part.name}</div>
             <div className="vitals">
                 <Vital label="HP" value={part.hp} current={monsterPartData?.hp} onChange={value => updatePartStat("hp", value)}/>
+                {monsterPartData ? <Vital label="Temp HP" current={monsterPartData.tempHp || ""} onChange={value => updatePartStat("tempHp", value)}/> : null}
                 <Vital label="DR" value={part.damageReduction}/>
                 <Vital label="Def (M|R)" value={`${part.meleeDefense} | ${part.rangedDefense}`}/>
             </div>

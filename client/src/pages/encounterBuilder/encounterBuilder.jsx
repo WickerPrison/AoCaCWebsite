@@ -25,6 +25,7 @@ function MonsterData(){
     this.id;
     this.monster;
     this.hp;
+    this.tempHp;
     this.stamina;
     this.parts;
 }
@@ -32,6 +33,7 @@ function MonsterData(){
 function MonsterPartData(){
     this.id;
     this.hp;
+    this.tempHp;
 }
 
 export default function EncounterBuilder(){
@@ -70,6 +72,7 @@ export default function EncounterBuilder(){
                     newMonster.id = crypto.randomUUID();
                     newMonster.monster = monster;
                     newMonster.hp = data.encounterData[i].hp;
+                    newMonster.tempHp = data.encounterData[i].tempHp;
                     newMonster.stamina = data.encounterData[i].stamina;
                     newMonster.parts = [];
                     // The monster's parts may have changed since the encounter was saved
@@ -79,6 +82,7 @@ export default function EncounterBuilder(){
                         let part = new MonsterPartData();
                         part.id = monsterParts[j]._id;
                         part.hp = savedPart ? savedPart.hp : monsterParts[j].hp;
+                        part.tempHp = savedPart?.tempHp;
                         newMonster.parts.push(part);
                     }
                     loadedMonsters.push(newMonster);
@@ -138,6 +142,7 @@ export default function EncounterBuilder(){
         for(let i = 0; i < monsters.length; i++){
             let newObject = {
                 hp: monsters[i].hp,
+                tempHp: monsters[i].tempHp,
                 stamina: monsters[i].stamina,
                 monster: monsters[i].monster._id,
                 partsData: []
@@ -145,6 +150,7 @@ export default function EncounterBuilder(){
             for(let j = 0; j < monsters[i].parts.length; j++){
                 let newPart = {
                     hp: monsters[i].parts[j].hp,
+                    tempHp: monsters[i].parts[j].tempHp,
                     id: monsters[i].parts[j].id
                 }
                 newObject.partsData.push(newPart);

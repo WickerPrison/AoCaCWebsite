@@ -5,6 +5,9 @@ const monsterPartDataSchema = new Schema(
         hp:{
             type: Number
         },
+        tempHp:{
+            type: Number
+        },
         id:{
             type: String
         }

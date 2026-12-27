@@ -72,6 +72,28 @@
     border-left: 1px solid var(--rule);
 }
 
+/* In the encounter builder: the three numbers that can be edited, then the other four */
+.monster-card .vitals.with-temp-hp{
+    grid-auto-flow: row;
+    grid-template-columns: repeat(12, 1fr);
+}
+
+.monster-card .with-temp-hp .vital{
+    grid-column: span 3;
+}
+
+.monster-card .with-temp-hp .vital:nth-child(-n + 3){
+    grid-column: span 4;
+}
+
+.monster-card .with-temp-hp .vital:nth-child(4){
+    border-left: 0;
+}
+
+.monster-card .with-temp-hp .vital:nth-child(n + 4){
+    border-top: 1px solid var(--rule);
+}
+
 .monster-card .vital-label{
     color: var(--ink-soft);
     font-size: .8125rem;
@@ -343,6 +365,11 @@
 
     .monster-card .vital:nth-child(n + 4){
         border-top: 1px solid var(--rule);
+    }
+
+    /* With Temp HP a part has four numbers, so the last one gets its own row */
+    .monster-card .monster-part-display .vital:nth-child(4){
+        grid-column: 1 / -1;
     }
 
     .monster-card .attributes{
