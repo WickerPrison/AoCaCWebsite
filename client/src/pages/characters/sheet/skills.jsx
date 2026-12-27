@@ -1,4 +1,5 @@
 import NumberInput from './numberInput';
+import getSkillRoll from '../../../js/skillRoll';
 
 // The groups, their order and the two columns follow page 1 of the paper character sheet
 const columns = [
@@ -28,7 +29,7 @@ const columns = [
 // What a skill looks like before the player fills anything in
 const blankSkill = {classSkill: false, specialProficiency: false, ranks: 0, notes: ""};
 
-export default function Skills({character, changeCharacter}){
+export default function Skills({character, changeCharacter, openRoll}){
     // The character only has the skills with something filled in
     function getSkill(name){
         return character.skills.find(skill => skill.name === name) ?? {name, ...blankSkill};
@@ -46,11 +47,16 @@ export default function Skills({character, changeCharacter}){
         changeCharacter({otherSkill: {...character.otherSkill, ...changes}});
     }
 
+    // skillName is the title of the roll
+    function rollSkill(skillName, attribute, skill){
+        openRoll(getSkillRoll(skillName, attribute, skill.ranks, character));
+    }
+
     // A skill without a name is the blank line, where the player writes one in
     function getRow([name, attribute]){
         return name
-            ? <SkillRow key={name} label={name} attribute={attribute} skill={getSkill(name)} changeSkill={changes => changeSkill(name, changes)}/>
-            : <SkillRow key="other" label="Other skill" attribute={attribute} skill={character.otherSkill} changeSkill={changeOtherSkill} canRename/>;
+            ? <SkillRow key={name} label={name} attribute={attribute} skill={getSkill(name)} changeSkill={changes => changeSkill(name, changes)} rollSkill={rollSkill}/>
+            : <SkillRow key="other" label="Other skill" attribute={attribute} skill={character.otherSkill} changeSkill={changeOtherSkill} rollSkill={rollSkill} canRename/>;
     }
 
     return (
@@ -79,13 +85,19 @@ function SkillGroup({name, children}){
     );
 }
 
-function SkillRow({label, attribute, skill, changeSkill, canRename = false}){
+function SkillRow({label, attribute, skill, changeSkill, rollSkill, canRename = false}){
+    const skillName = canRename && skill.name ? skill.name : label;
+
     return (
         <div className="skill-line skill-row">
             <span className="skill-name">
                 {canRename
                     ? <input type="text" aria-label="Name of another Knowledge skill" placeholder="Other" value={skill.name} onChange={evt => changeSkill({name: evt.target.value})}/>
-                    : label} <small>({attribute})</small>
+                    : null}
+                <button type="button" className="skill-roll" title={`Roll ${skillName}`} aria-label={`Roll ${skillName}`} onClick={() => rollSkill(skillName, attribute, skill)}>
+                    {canRename ? "Roll" : label}
+                </button>
+                <small>({attribute})</small>
             </span>
             <input type="checkbox" className="checkbox" aria-label={`${label}: Class skill`} checked={skill.classSkill} onChange={evt => changeSkill({classSkill: evt.target.checked})}/>
             <input type="checkbox" className="checkbox" aria-label={`${label}: Special Proficiency`} checked={skill.specialProficiency} onChange={evt => changeSkill({specialProficiency: evt.target.checked})}/>

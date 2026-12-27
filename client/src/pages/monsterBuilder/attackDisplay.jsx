@@ -2,7 +2,7 @@ import './attackDisplay.css';
 import CheckField from '../../components/checkField';
 import OfficialIcon from '../../components/officialIcon';
 
-export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, showToggle=true, editButton=false, setEdit}){
+export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, showToggle=true, editButton=false, setEdit, onRoll}){
 
     function isAdded(){
         return addedAttacks.findIndex(x => x._id == attack._id) >= 0
@@ -20,7 +20,11 @@ export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, s
         setAddedAttacks(temp);
     }
 
-    const name = <>{attack.official ? <OfficialIcon/> : null} {attack.name}</>;
+    // Only the character sheet passes onRoll, which makes the name a button
+    const text = onRoll
+        ? <button type="button" className="attack-roll" title={`Roll ${attack.name}`} onClick={onRoll}>{attack.name}</button>
+        : attack.name;
+    const name = <>{attack.official ? <OfficialIcon/> : null} {text}</>;
 
     return (
         <div className="attack-row">
