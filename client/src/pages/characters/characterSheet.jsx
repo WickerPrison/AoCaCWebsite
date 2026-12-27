@@ -7,21 +7,34 @@ import useAutoSave, {SaveStatus} from './useAutoSave';
 import CharacterTab from './sheet/characterTab';
 import EquipmentTab from './sheet/equipmentTab';
 import TalentTreesTab from './sheet/talentTreesTab';
+import InnateTab from './sheet/innateTab';
+import ScholarlyTab from './sheet/scholarlyTab';
 import cleanResistances from './sheet/cleanResistances';
 import {isBlankItem} from './sheet/blankItem';
+import {talentTrees} from '../../data/talentTrees';
 import './characterSheet.css';
 
 const tabOptions = {
     CHARACTER: "CHARACTER",
     EQUIPMENT: "EQUIPMENT",
-    TALENT_TREES: "TALENT_TREES"
+    TALENT_TREES: "TALENT_TREES",
+    INNATE: "INNATE",
+    SCHOLARLY: "SCHOLARLY"
 };
 
+// A tab with a field only shows when the character has a class from that field
 const tabs = [
     [tabOptions.CHARACTER, "Character"],
     [tabOptions.EQUIPMENT, "Equipment"],
-    [tabOptions.TALENT_TREES, "Talent Trees"]
+    [tabOptions.TALENT_TREES, "Talent Trees"],
+    [tabOptions.INNATE, "Innate", "Innate Magic"],
+    [tabOptions.SCHOLARLY, "Scholarly", "Scholarly Magic"]
 ];
+
+// Checks every class, because character.field only follows the first one
+function hasClassFrom(character, field){
+    return talentTrees.some(tree => tree.Field === field && character.classes.includes(tree.Name));
+}
 
 export default function CharacterSheet(){
     const {id} = useParams();
@@ -80,13 +93,15 @@ export default function CharacterSheet(){
             {character ? (
                 <>
                     <div className="page-tabs">
-                        {tabs.map(([option, label]) => (
+                        {tabs.filter(([, , field]) => !field || hasClassFrom(character, field)).map(([option, label]) => (
                             <button key={option} type="button" className={`btn btn-page ${tab === option ? "selected" : ""}`} aria-pressed={tab === option} onClick={() => setTab(option)}>{label}</button>
                         ))}
                     </div>
                     {tab === tabOptions.CHARACTER ? <CharacterTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.EQUIPMENT ? <EquipmentTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.TALENT_TREES ? <TalentTreesTab character={character} changeCharacter={changeCharacter}/> : null}
+                    {tab === tabOptions.INNATE ? <InnateTab/> : null}
+                    {tab === tabOptions.SCHOLARLY ? <ScholarlyTab/> : null}
                     <div className={`save-status ${problem ? "save-problem" : ""}`}>
                         <p role="status">{problem || progress}</p>
                         {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}
