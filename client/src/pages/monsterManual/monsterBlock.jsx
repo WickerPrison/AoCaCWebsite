@@ -7,8 +7,7 @@ import { getAbilityDescription, loadAbility } from "../../js/numberedAbilities";
 import { talents } from "../../data/talents";
 import TooltipText from "../../components/tooltips/tooltipText";
 import MonsterSpell from "./monsterSpell";
-import {SpellData} from "../spellBuilder/spellBuilder"
-import { assembleDicePool, TargetTypes, Ranges } from "../spellBuilder/buildSpell";
+import { SpellData, assembleDicePool, TargetTypes, Ranges } from "../spellBuilder/buildSpell";
 import MonsterPart from "./monsterPart";
 import Vital from "./vital";
 

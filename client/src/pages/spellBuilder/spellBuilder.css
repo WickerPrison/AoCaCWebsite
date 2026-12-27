@@ -148,12 +148,12 @@
 }
 
 #spell-builder #final-pool{
-    grid-template-columns: repeat(7, auto);
+    grid-template-columns: repeat(8, auto);
 }
 
-@media (max-width: 1150px){
+@media (max-width: 1300px){
     #spell-builder #final-pool{
-        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        grid-template-columns: repeat(4, 1fr);
         row-gap: 1rem;
     }
 
@@ -197,7 +197,7 @@
         justify-self: stretch;
     }
 
-    #spell-builder #assemble-pool, #spell-builder .roll-dice, #spell-builder #add-effect{
+    #spell-builder .roll-dice, #spell-builder #add-effect{
         flex: 1 0 100%;
         min-height: 3rem;
     }

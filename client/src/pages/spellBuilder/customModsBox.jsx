@@ -1,7 +1,6 @@
 import DieInput from "../../components/dieInput";
-import { RollData } from "../../js/rollDice";
 
-export default function CustomModsBox({spellData, setSpellData}){
+export default function CustomModsBox({spellData, setSpellData, startingDice}){
     function updateCustomMods(dieType, value){
         let temp = {...spellData};
         temp.customMods[dieType] = value;
@@ -10,7 +9,7 @@ export default function CustomModsBox({spellData, setSpellData}){
 
     function clearCustomMods(){
         let temp = {...spellData};
-        temp.customMods = new RollData();
+        temp.customMods = {...startingDice};
         setSpellData(temp);
     }
 
@@ -32,6 +31,7 @@ export default function CustomModsBox({spellData, setSpellData}){
                 </div>
                 <div className="input-column plain">
                     <DieInput label="Automatic Successes" min={null} value={spellData.customMods.autoSuccess} onChange={value => updateCustomMods("autoSuccess", value)}/>
+                    <DieInput label="Automatic Advantage" min={null} value={spellData.customMods.autoAdvantage} onChange={value => updateCustomMods("autoAdvantage", value)}/>
                     <button onClick={clearCustomMods} id="clear-custom" className="btn btn-quiet">Clear Custom Modifiers</button>
                 </div>
             </div>
