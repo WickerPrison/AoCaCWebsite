@@ -24,7 +24,7 @@ export default function TalentTreesTab({character, changeCharacter}){
 
     return (
         <>
-            <section className="tree-section">
+            <section className="tab-section">
                 <h2>Class Skills</h2>
                 <div className="sheet class-skills">
                     <dl>
@@ -34,7 +34,7 @@ export default function TalentTreesTab({character, changeCharacter}){
                 </div>
             </section>
             {trees.map(tree => (
-                <section key={tree.Name} className="tree-section">
+                <section key={tree.Name} className="tab-section">
                     <h2>{tree.Name}</h2>
                     <TalentRows talentNames={tree.Talents} selected={getSelected(tree.Name)} toggleSelected={position => toggleTalent(tree.Name, position)}/>
                 </section>

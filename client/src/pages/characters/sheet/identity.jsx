@@ -1,4 +1,5 @@
 import Field from './field';
+import NameSelect from './nameSelect';
 import {races} from '../../../data/races';
 import {talentTrees} from '../../../data/talentTrees';
 
@@ -55,16 +56,5 @@ function Classes({classes, changeClasses}){
                 </div>
             ))}
         </div>
-    );
-}
-
-function NameSelect({value, names, ...rest}){
-    // Keeps a saved choice in the list even if the game data has renamed it since
-    const options = !value || names.includes(value) ? names : [value, ...names];
-    return (
-        <select value={value} {...rest}>
-            <option value="">Not chosen</option>
-            {options.map(name => <option key={name}>{name}</option>)}
-        </select>
     );
 }

@@ -248,6 +248,22 @@ const characterSchema = new Schema(
             default: []
         },
 
+        // The names of the innate spells that the character knows, from all of their classes
+        knownInnateSpells:{
+            type: [String],
+            default: []
+        },
+
+        // The two spells from other classes that the talent One With the Magicks gives
+        magicksNatural:{
+            type: String,
+            default: ""
+        },
+        magicksDeveloped:{
+            type: String,
+            default: ""
+        },
+
         // The Notes box at the end of each tab of the sheet
         characterNotes:{
             type: String,
@@ -262,4 +278,4 @@ const characterSchema = new Schema(
 
 const Character = model('character', characterSchema);
 
-module.exports = Character;
+module.exports = Character;

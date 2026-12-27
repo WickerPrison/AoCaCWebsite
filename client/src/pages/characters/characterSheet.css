@@ -254,6 +254,20 @@
     border-color: var(--field-rule);
 }
 
+#character-sheet .talent-check{
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    color: var(--heading);
+    font-weight: 700;
+    line-height: 1.5rem;
+    cursor: pointer;
+}
+
+#character-sheet .talent-check .checkbox{
+    flex: none;
+}
+
 #character-sheet :is(.skill-row, .talent-check) .checkbox{
     appearance: none;
     margin: 0;
@@ -268,6 +282,16 @@
 
 #character-sheet :is(.skill-row, .talent-check) .checkbox:checked::before{
     content: "✔";
+}
+
+/* ---------- Headed sections, on the Talent Trees and Innate tabs ---------- */
+#character-sheet .tab-section{
+    margin-bottom: 2.25rem;
+}
+
+#character-sheet .tab-section h2{
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
 }
 
 /* ---------- Immunities, resistances, weaknesses ---------- */
