@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import NumberInput from './numberInput';
+import HealPopup from './healPopup';
 import DamagePopup from '../../encounterBuilder/damagePopup';
 import {RollData} from '../../../js/rollDice';
 
@@ -8,6 +9,7 @@ const attributes = ["Agility", "Brawn", "Cunning", "Intellect", "Presence", "Wil
 // The numbers looked up most in play: attributes and defenses on top, then Hit Points, Stamina and the rest
 export default function Stats({character, changeCharacter, openRoll}){
     const [takingDamage, setTakingDamage] = useState(false);
+    const [healing, setHealing] = useState(false);
     // What every number box needs
     const sheet = {values: character, changeValues: changeCharacter};
 
@@ -57,8 +59,7 @@ export default function Stats({character, changeCharacter, openRoll}){
                     <Stat label="Temporary HP" name="temporaryHp" optional {...sheet}/>
                     <div className="health-actions">
                         <button type="button" className="btn btn-quiet" onClick={() => setTakingDamage(true)}>Take Damage</button>
-                        {/* Doesn't do anything yet */}
-                        <button type="button" className="btn btn-quiet">Heal</button>
+                        <button type="button" className="btn btn-quiet" onClick={() => setHealing(true)}>Heal</button>
                     </div>
                 </div>
                 <Stat label="Stamina" name="stamina" maxName="maxStamina" {...sheet}/>
@@ -68,6 +69,7 @@ export default function Stats({character, changeCharacter, openRoll}){
                 <CustomStat {...sheet}/>
             </div>
             {takingDamage ? <DamagePopup title="Take Damage" monsterData={damageData} updateMonster={saveDamage} onClose={() => setTakingDamage(false)}/> : null}
+            {healing ? <HealPopup character={character} changeCharacter={changeCharacter} onClose={() => setHealing(false)}/> : null}
         </section>
     );
 }
