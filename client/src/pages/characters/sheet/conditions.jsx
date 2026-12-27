@@ -1,9 +1,13 @@
+import {useState} from 'react';
 import Field from './field';
+import InjuryRoller from './injuryRoller';
 import LongText from './longText';
+import NumberInput from './numberInput';
 import RowList from './rowList';
 import {criticalInjuries} from '../../../data/criticalInjuries';
+import {getCritRange} from '../../../js/critRoll';
 
-const injuryNames = criticalInjuries.map(injury => injury.Name);
+const injuryOptions = criticalInjuries.map(injury => ({name: injury.Name, label: `${injury.Name} (${getCritRange(injury)})`}));
 
 // Only the name is kept, because the severity and effects always come from the table
 const blankInjury = {name: ""};
@@ -18,34 +22,50 @@ function getInjury(name){
 
 // Keeps a saved injury in the dropdown even if the table has renamed it since
 function getOptions(name){
-    return !name || injuryNames.includes(name) ? injuryNames : [name, ...injuryNames];
+    return !name || injuryOptions.some(option => option.name === name) ? injuryOptions : [{name, label: name}, ...injuryOptions];
 }
 
 // What is wrong with the character at the moment. Everything here is saved.
 export default function Conditions({character, changeCharacter}){
+    const [rolling, setRolling] = useState(false);
     // The character has only the names of the injuries, such as ["Crippled"]
-    const savedInjuries = character.criticalInjuries.map(name => ({name}));
+    const injuries = character.criticalInjuries.map(name => ({name}));
+    // A line where no injury was picked yet doesn't count
+    const injuryCount = character.criticalInjuries.filter(Boolean).length;
     // An empty list shows one blank line to fill in
-    const injuries = savedInjuries.length > 0 ? savedInjuries : [blankInjury];
     const conditions = character.conditions.length > 0 ? character.conditions : [blankCondition];
 
     function setInjuries(rows){
         changeCharacter({criticalInjuries: rows.map(({name}) => name)});
     }
 
+    function addInjury(name){
+        changeCharacter({criticalInjuries: [...character.criticalInjuries, name]});
+    }
+
     function setConditions(rows){
         changeCharacter({conditions: rows});
     }
 
+    const injuryActions = (
+        <>
+            <button type="button" className="btn btn-quiet" onClick={() => setRolling(true)}>Roll New Injury</button>
+            <label className="permanent-modifier">
+                <span className="sheet-label">Permanent Modifiers</span>
+                <NumberInput name="permanentInjuryModifier" allowNegative step="10" values={character} changeValues={changeCharacter}/>
+            </label>
+        </>
+    );
+
     return (
         <div className="conditions">
-            <RowList title="Critical Injuries" headings={["Name", "Severity", "Effects"]} rowName="Injury" className="injury-list" rows={injuries} setRows={setInjuries} blankRow={blankInjury}>
+            <RowList title="Critical Injuries" headings={["Name", "Severity", "Effects"]} rowName="Injury" className="injury-list" rows={injuries} setRows={setInjuries} blankRow={blankInjury} actions={injuryActions}>
                 {(injury, changeInjury) => (
                     <>
                         <Field label="Name">
                             <select value={injury.name} onChange={evt => changeInjury({name: evt.target.value})}>
                                 <option value=""></option>
-                                {getOptions(injury.name).map(name => <option key={name}>{name}</option>)}
+                                {getOptions(injury.name).map(({name, label}) => <option key={name} value={name}>{label}</option>)}
                             </select>
                         </Field>
                         <Field label="Severity"><output className="injury-severity">{getInjury(injury.name).severity}</output></Field>
@@ -64,6 +84,7 @@ export default function Conditions({character, changeCharacter}){
                     </>
                 )}
             </RowList>
+            {rolling ? <InjuryRoller injuryCount={injuryCount} permanentModifier={character.permanentInjuryModifier} addInjury={addInjury} onClose={() => setRolling(false)}/> : null}
         </div>
     );
 }

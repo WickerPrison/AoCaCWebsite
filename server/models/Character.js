@@ -240,6 +240,15 @@ const characterSchema = new Schema(
             type: [String],
             default: []
         },
+        // Always added to the d100 when the character gets a critical injury. It can be negative, such as -10 for Durable.
+        permanentInjuryModifier:{
+            type: Number,
+            default: 0,
+            validate: {
+                validator: Number.isInteger,
+                message: "Permanent Modifiers must be a whole number"
+            }
+        },
         conditions:{
             type: [conditionSchema],
             default: []

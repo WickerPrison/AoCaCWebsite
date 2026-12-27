@@ -22,7 +22,7 @@ export default function StatsTab({character, changeField, changeCharacter}){
     return (
         <>
             <Identity character={character} changeField={changeField} changeCharacter={changeCharacter}/>
-            <Stats character={character} changeCharacter={changeCharacter}/>
+            <Stats character={character} changeCharacter={changeCharacter} openRoll={setRoll}/>
             <Skills character={character} changeCharacter={changeCharacter} openRoll={setRoll}/>
             <Resistances character={character} changeCharacter={changeCharacter}/>
             <Weapons character={character} changeCharacter={changeCharacter} openRoll={setRoll}/>

@@ -1,24 +1,33 @@
 import NumberInput from './numberInput';
+import {RollData} from '../../../js/rollDice';
 
 const attributes = ["Agility", "Brawn", "Cunning", "Intellect", "Presence", "Willpower"];
 
 // The numbers looked up most in play: attributes and defenses on top, then Hit Points, Stamina and the rest
-export default function Stats({character, changeCharacter}){
+export default function Stats({character, changeCharacter, openRoll}){
     // What every number box needs
     const sheet = {values: character, changeValues: changeCharacter};
+
+    // One Ability die for each point, without any skill
+    function rollAttribute(attribute){
+        const roll = new RollData();
+        roll.name = attribute;
+        roll.ability = character[attribute.toLowerCase()];
+        openRoll(roll);
+    }
 
     return (
         <section className="sheet stats" aria-label="Attributes and health">
             <div className="stats-top">
                 <div className="sheet-attributes">
                     {attributes.map(attribute => (
-                        <label key={attribute} className="sheet-attribute">
-                            <span className="attribute-die">
+                        <div key={attribute} className="sheet-attribute">
+                            <label className="attribute-die">
                                 <img src="/SVG/d8.svg" alt=""/>
-                                <NumberInput name={attribute.toLowerCase()} {...sheet}/>
-                            </span>
-                            {attribute}
-                        </label>
+                                <NumberInput name={attribute.toLowerCase()} aria-label={attribute} {...sheet}/>
+                            </label>
+                            <button type="button" className="attribute-roll" title={`Roll ${attribute}`} onClick={() => rollAttribute(attribute)}>{attribute}</button>
+                        </div>
                     ))}
                 </div>
                 <div className="sheet-defenses">

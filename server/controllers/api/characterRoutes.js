@@ -13,7 +13,7 @@ const editableFields = [
     "skills", "otherSkill",
     "conditionImmunities", "damageImmunities", "customImmunities", "resistWeakArray",
     "attacks",
-    "criticalInjuries", "conditions",
+    "criticalInjuries", "permanentInjuryModifier", "conditions",
     "gold", "carryingCapacity", "availableXp",
     "items", "customLocations",
     "talents", "knownInnateSpells", "magicksNatural", "magicksDeveloped",

@@ -222,8 +222,8 @@
     gap: .35rem;
 }
 
-/* the name of a skill or weapon opens the dice roller */
-#character-sheet :is(.skill-roll, .attack-roll){
+/* the name of an attribute, skill or weapon opens the dice roller */
+#character-sheet :is(.attribute-roll, .skill-roll, .attack-roll){
     padding: 0;
     border: 0;
     background: none;
@@ -232,7 +232,7 @@
     text-align: left;
 }
 
-#character-sheet :is(.skill-roll, .attack-roll):hover{
+#character-sheet :is(.attribute-roll, .skill-roll, .attack-roll):hover{
     text-decoration: underline;
     text-underline-offset: .2em;
 }
