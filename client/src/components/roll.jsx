@@ -5,7 +5,8 @@ import DieInput from './dieInput';
 import RollResults from './rollResults';
 import RollStats from './rollStats';
 
-export default function Roll({roll, update, fixedCard=false, initStuff=null}){
+// onRoll is optional, and runs each time the player presses Roll Dice
+export default function Roll({roll, update, fixedCard=false, initStuff=null, onRoll}){
     let [results, setResults] = useState(new ResultData());
     let [d10val, setd10val] = useState('-');
     let [useForInit, setUseForInit] = useState(false);
@@ -26,6 +27,7 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null}){
     }
 
     function performRoll(){
+        onRoll?.();
         setResults(new ResultData());
         setTimeout(() => {
             let results = rollDice(roll);

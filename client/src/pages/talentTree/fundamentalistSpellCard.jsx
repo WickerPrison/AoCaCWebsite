@@ -1,7 +1,8 @@
 import TalentCheckbox from './talentCheckbox';
+import SpellRollButton from './spellRollButton';
 
-// isKnown and toggleKnown are only for the character sheet
-export default function FundamentalistSpellCard({spell, isKnown = false, toggleKnown}){
+// isKnown, toggleKnown and caster are only for the character sheet
+export default function FundamentalistSpellCard({spell, isKnown = false, toggleKnown, caster}){
     return (
         <article className={`sheet innate-card ${isKnown ? "is-known" : ""}`}>
             <div className="sheet-cap">
@@ -11,8 +12,10 @@ export default function FundamentalistSpellCard({spell, isKnown = false, toggleK
             </div>
             <h4>Positive Version</h4>
             <p>{spell.Positive}</p>
+            <SpellRollButton name={`${spell.Name}, Positive`} difficulty={spell.PosDifficulty} stamina={spell.Stamina} caster={caster}/>
             <h4>Negative Version</h4>
             <p>{spell.Negative}</p>
+            <SpellRollButton name={`${spell.Name}, Negative`} difficulty={spell.NegDifficulty} stamina={spell.Stamina} caster={caster}/>
         </article>
     )
 }

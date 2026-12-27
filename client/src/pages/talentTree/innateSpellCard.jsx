@@ -1,7 +1,8 @@
 import TalentCheckbox from './talentCheckbox';
+import SpellRollButton from './spellRollButton';
 
-// isKnown and toggleKnown are only for the character sheet
-export default function InnateSpellCard({spell, isKnown = false, toggleKnown}){
+// isKnown, toggleKnown and caster are only for the character sheet
+export default function InnateSpellCard({spell, isKnown = false, toggleKnown, caster}){
     return (
         <article className={`sheet innate-card ${isKnown ? "is-known" : ""}`}>
             <div className="sheet-cap">
@@ -9,6 +10,7 @@ export default function InnateSpellCard({spell, isKnown = false, toggleKnown}){
                 <span className="cap-note">Stamina: {spell.Stamina}</span>
             </div>
             <p>{spell.Description}</p>
+            <SpellRollButton name={spell.Name} difficulty={spell.Difficulty} stamina={spell.Stamina} caster={caster}/>
         </article>
     )
 }

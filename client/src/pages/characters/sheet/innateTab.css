@@ -28,8 +28,38 @@
 }
 
 /* white, so that it stands out from the green card */
-#character-sheet .innate-card.is-known .checkbox:checked{
+#character-sheet .innate-card.is-known .checkbox:is(:checked, .show-check){
     border-color: var(--strong-ink);
     background: var(--strong-ink);
     color: var(--strong);
+}
+
+/* the roll button, with the box for spending Stamina next to it */
+#character-sheet .spell-roll{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1rem;
+    padding: 1rem 1.25rem 0;
+}
+
+/* white on the green card, like the checked box */
+#character-sheet .spell-roll .btn{
+    background: var(--strong-ink);
+    color: var(--strong);
+}
+
+#character-sheet .spell-roll .btn:hover{
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+/* the last button stays at the bottom of the card, so that the buttons in a row line up */
+#character-sheet .innate-card{
+    display: flex;
+    flex-direction: column;
+}
+
+#character-sheet .innate-card p:has(+ .spell-roll:last-child){
+    margin-bottom: auto;
 }

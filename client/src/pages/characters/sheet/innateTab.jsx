@@ -1,6 +1,7 @@
 import InnateSpellCard from '../../talentTree/innateSpellCard';
 import FundamentalistSpellCard from '../../talentTree/fundamentalistSpellCard';
 import OneWithTheMagicks from './oneWithTheMagicks';
+import useRollPopup from './useRollPopup';
 import {innateSpells} from '../../../data/innateSpells';
 import {fundamentalistSpells} from '../../../data/fundamentalist';
 import '../../talentTree/talentTree.css';
@@ -26,10 +27,18 @@ function getAvailableSpells(classes){
 export default function InnateTab({character, changeField, changeCharacter}){
     const spells = getAvailableSpells(character.classes);
     const known = character.knownInnateSpells;
+    const {openRoll, rollPopup} = useRollPopup(spendStamina);
 
     function toggleKnown(name){
         changeCharacter({knownInnateSpells: known.includes(name) ? known.filter(other => other !== name) : [...known, name]});
     }
+
+    function spendStamina(cost){
+        changeCharacter({stamina: Math.max(0, character.stamina - cost)});
+    }
+
+    // What a card needs for its roll button. Only the spells that the character knows get it.
+    const caster = {character, openRoll};
 
     const sections = tiers.map(([tier, heading]) => {
         const tierSpells = spells.filter(spell => spell.Tier === tier);
@@ -42,7 +51,16 @@ export default function InnateTab({character, changeField, changeCharacter}){
                     {tierSpells.map(spell => {
                         // Fundamentalist spells have a positive and a negative version, so they have their own card
                         const Card = spell.Positive ? FundamentalistSpellCard : InnateSpellCard;
-                        return <Card key={spell.Name} spell={spell} isKnown={known.includes(spell.Name)} toggleKnown={() => toggleKnown(spell.Name)}/>
+                        const isKnown = known.includes(spell.Name);
+                        return (
+                            <Card
+                                key={spell.Name}
+                                spell={spell}
+                                isKnown={isKnown}
+                                toggleKnown={() => toggleKnown(spell.Name)}
+                                caster={isKnown ? caster : undefined}
+                            />
+                        );
                     })}
                 </div>
             </section>
@@ -52,7 +70,8 @@ export default function InnateTab({character, changeField, changeCharacter}){
     return (
         <>
             {sections}
-            <OneWithTheMagicks character={character} changeField={changeField} classSpells={spells}/>
+            <OneWithTheMagicks character={character} changeField={changeField} classSpells={spells} caster={caster}/>
+            {rollPopup}
         </>
     );
 }
