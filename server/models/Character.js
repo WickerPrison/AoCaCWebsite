@@ -107,6 +107,19 @@ const itemSchema = new Schema(
     { _id: false }
 );
 
+// One talent that the character has. A tree can hold the same talent more than once, so its place tells them apart:
+// 0 is the first talent of the first row, 4 is the first of the second row.
+const talentSchema = new Schema(
+    {
+        className:{
+            type: String,
+            required: true
+        },
+        position: wholeNumber("Position")
+    },
+    { _id: false }
+);
+
 const characterSchema = new Schema(
     {
         owner:{
@@ -226,6 +239,12 @@ const characterSchema = new Schema(
         // The places that the player added to the items' Location dropdown, such as Backpack
         customLocations:{
             type: [String],
+            default: []
+        },
+
+        // The talents selected in the talent trees, from all of the character's classes
+        talents:{
+            type: [talentSchema],
             default: []
         },
 

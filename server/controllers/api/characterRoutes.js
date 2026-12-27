@@ -16,6 +16,7 @@ const editableFields = [
     "criticalInjuries", "conditions",
     "gold", "carryingCapacity", "availableXp",
     "items", "customLocations",
+    "talents",
     "characterNotes", "equipmentNotes"
 ];
 

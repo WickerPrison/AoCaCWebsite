@@ -1,0 +1,72 @@
+/* Page 3 of the character sheet. The trees themselves are styled in talentTree.css, shared with the class pages. */
+#character-sheet .tree-section{
+    margin-bottom: 2.25rem;
+}
+
+#character-sheet .tree-section h2{
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+}
+
+/* the section already leaves space below it */
+#character-sheet .class-skills{
+    margin-bottom: 0;
+}
+
+/* ---------- Selecting talents ---------- */
+#character-sheet .talent-check{
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    color: var(--heading);
+    font-weight: 700;
+    line-height: 1.5rem;
+    cursor: pointer;
+}
+
+#character-sheet .talent-check .checkbox{
+    flex: none;
+}
+
+#character-sheet .talent.is-selected{
+    background: var(--strong);
+    color: var(--strong-ink);
+}
+
+#character-sheet .talent.is-selected :is(.talent-check, .talent-open, .talent-more){
+    color: inherit;
+}
+
+/* white, so that it stands out from the green tile */
+#character-sheet .talent.is-selected .checkbox:checked{
+    border-color: var(--strong-ink);
+    background: var(--strong-ink);
+    color: var(--strong);
+}
+
+/* On a phone, green means selected. An open talent gets an outline instead, and its box is with the description. */
+@media (max-width: 900px){
+    #character-sheet .talent .talent-check{
+        display: none;
+    }
+
+    #character-sheet .talent.is-open{
+        box-shadow: inset 0 0 0 3px var(--heading);
+    }
+
+    #character-sheet .talent.is-open:not(.is-selected){
+        background: var(--sheet);
+    }
+
+    #character-sheet .talent.is-open:not(.is-selected) .talent-open{
+        color: var(--heading);
+    }
+
+    #character-sheet .talent.is-open.is-selected{
+        box-shadow: inset 0 0 0 3px var(--on-ground);
+    }
+
+    #character-sheet .talent-mark{
+        display: block;
+    }
+}

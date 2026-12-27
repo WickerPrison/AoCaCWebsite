@@ -6,18 +6,21 @@ import characterRequest from './characterRequest';
 import useAutoSave, {SaveStatus} from './useAutoSave';
 import CharacterTab from './sheet/characterTab';
 import EquipmentTab from './sheet/equipmentTab';
+import TalentTreesTab from './sheet/talentTreesTab';
 import cleanResistances from './sheet/cleanResistances';
 import {isBlankItem} from './sheet/blankItem';
 import './characterSheet.css';
 
 const tabOptions = {
     CHARACTER: "CHARACTER",
-    EQUIPMENT: "EQUIPMENT"
+    EQUIPMENT: "EQUIPMENT",
+    TALENT_TREES: "TALENT_TREES"
 };
 
 const tabs = [
     [tabOptions.CHARACTER, "Character"],
-    [tabOptions.EQUIPMENT, "Equipment"]
+    [tabOptions.EQUIPMENT, "Equipment"],
+    [tabOptions.TALENT_TREES, "Talent Trees"]
 ];
 
 export default function CharacterSheet(){
@@ -83,6 +86,7 @@ export default function CharacterSheet(){
                     </div>
                     {tab === tabOptions.CHARACTER ? <CharacterTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.EQUIPMENT ? <EquipmentTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
+                    {tab === tabOptions.TALENT_TREES ? <TalentTreesTab character={character} changeCharacter={changeCharacter}/> : null}
                     <div className={`save-status ${problem ? "save-problem" : ""}`}>
                         <p role="status">{problem || progress}</p>
                         {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}
