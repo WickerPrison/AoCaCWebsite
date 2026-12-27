@@ -1,39 +1,8 @@
-import {useState} from 'react';
 import { RollData} from '../../js/rollDice';
 import {skillsDict} from "../../js/skills";
+import DamageToggle from '../../components/damageToggle';
 
 export default function MonsterAttack({attack, monster, setRoll, setShowRoll, monsterData}){
-    let [damageDisplay, setDamageDisplay] = useState(false);
-
-    function getDamageAttribute(){
-        if(attack.attribute == "None" && attack.halfAttribute == "None") return 0;
-
-        let attribute = 0;
-        if(attack.attribute != "None"){
-            if(attack.finesse && Number(monster.agility) > Number(monster[attack.attribute.toLowerCase()])){
-                attribute += Number(monster.agility);
-            }
-            else{
-                attribute += Number(monster[attack.attribute.toLowerCase()]);
-            }
-        }
-
-        if(attack.halfAttribute != "None"){
-            if(attack.finesse && Number(monster.agility) > Number(monster[attack.halfAttribute.toLowerCase()])){
-                attribute += Math.ceil(Number(monster.agility) / 2);
-            }
-            else{
-                attribute += Math.ceil(Number(monster[attack.halfAttribute.toLowerCase()]) / 2);
-            }
-        }
-        return attribute;
-    }
-
-    function getDamageAttributeDisplay(){
-        if(attack.halfAttribute == "None") return attack.attribute;
-        return attack.halfAttribute + "/2";
-    }
-
     function attackRoll(){
         let skills = monster.skills;
         let skillAttribute = skillsDict[attack.skill].reduce(
@@ -68,6 +37,8 @@ export default function MonsterAttack({attack, monster, setRoll, setShowRoll, mo
         newRoll.name = monster.name + " " + attack.name;
         newRoll.challenge = 1;
         newRoll.difficulty = 1;
+        // Most standard weapons have no number for Accurate at all
+        newRoll.boost = attack.accurate || 0;
         if(skillRanks > monster[attribute]){
             newRoll.ability = skillRanks;
             newRoll.upgradeAbility = monster[attribute];
@@ -87,9 +58,7 @@ export default function MonsterAttack({attack, monster, setRoll, setShowRoll, mo
             </button>
             <dl className="attack-stats">
                 <div><dt>Skill</dt><dd>{attack.skill}</dd></div>
-                <div><dt>Damage</dt><dd><button className="toggle-text" title="Show how the damage adds up" onClick={() => setDamageDisplay(!damageDisplay)}>
-                    {damageDisplay ? `${attack.damage} + ${getDamageAttributeDisplay()}` : Number(attack.damage) + getDamageAttribute()}
-                </button></dd></div>
+                <div><dt>Damage</dt><dd><DamageToggle attack={attack} attacker={monster}/></dd></div>
                 <div><dt>Range</dt><dd>{attack.range}</dd></div>
                 <div><dt>Crit</dt><dd>{attack.crit}</dd></div>
             </dl>

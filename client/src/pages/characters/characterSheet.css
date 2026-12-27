@@ -216,6 +216,27 @@
     border-top: 1px solid var(--rule);
 }
 
+#character-sheet .skill-row .skill-name{
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+/* the name of an attribute, skill or weapon opens the dice roller */
+#character-sheet :is(.attribute-roll, .skill-roll, .attack-roll){
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    text-align: left;
+}
+
+#character-sheet :is(.attribute-roll, .skill-roll, .attack-roll):hover{
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
 #character-sheet .skill-name small{
     color: var(--ink-soft);
     font-size: .8125rem;
@@ -223,6 +244,7 @@
 
 #character-sheet .skill-name input{
     width: 7.5rem;
+    min-width: 0;
 }
 
 #character-sheet .skill-row input:not(.checkbox){

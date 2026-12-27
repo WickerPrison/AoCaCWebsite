@@ -4,10 +4,11 @@ import AddAttacks from '../../monsterBuilder/addAttacks';
 import AttackDisplay from '../../monsterBuilder/attackDisplay';
 import EditAttack from '../../monsterBuilder/editAttack';
 import useAttackFields from '../../monsterBuilder/useAttackFields';
+import getAttackRoll from '../../../js/attackRoll';
 import '../../../components/formFields.css';
 
 // The attacks this character uses, picked from the database or created here
-export default function Weapons({character, changeCharacter}){
+export default function Weapons({character, changeCharacter, openRoll}){
     const {attacks} = character;
     const [creating, setCreating] = useState(false);
 
@@ -23,7 +24,15 @@ export default function Weapons({character, changeCharacter}){
     return (
         <section className="sheet weapons">
             <h2 className="sheet-cap">Weapons</h2>
-            {attacks.map(attack => <AttackDisplay key={attack._id} attack={attack} showToggle={false}/>)}
+            {attacks.map(attack => (
+                <AttackDisplay
+                    key={attack._id}
+                    attack={attack}
+                    showToggle={false}
+                    onRoll={() => openRoll(getAttackRoll(attack, character))}
+                    attacker={character}
+                />
+            ))}
             <div className="weapon-actions">
                 <AddAttacks attacks={attacks} setAttacks={setAttacks}/>
                 <button type="button" className="btn btn-quiet" onClick={() => setCreating(true)}>Create Custom Attack</button>

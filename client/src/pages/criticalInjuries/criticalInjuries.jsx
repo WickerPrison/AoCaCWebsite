@@ -6,6 +6,7 @@ import Loading from "../../components/loading";
 import {useState, useEffect} from 'react';
 import getUrl from '../../utils/getUrl';
 import {criticalInjuries} from '../../data/criticalInjuries';
+import {getCrit, getCritRange, rollD100} from '../../js/critRoll';
 
 // The deadliest result has no severity number
 function Severity({value}){
@@ -57,26 +58,13 @@ export default function CriticalInjuries(){
 
         const data = criticalInjuries;
         for(let i = 0; i < data.length; i++){
-            let string = "";
-            if(data[i].d100min == -1){
-                string += 1;
-            }
-            else string += data[i].d100min;
-            
-            if(data[i].d100max == -1){
-                string += "+";
-            }
-            else{
-                string += "-" + data[i].d100max;
-            }
-
-            data[i].d100 = string;
+            data[i].d100 = getCritRange(data[i]);
         }
         setInjuries(data);
     },[])
 
     function rollCrit(){
-        const randInt = Math.floor(Math.random() * 100) + 1;
+        const randInt = rollD100();
         setResult(randInt);
         setRolledCrit(getCrit(Number(vicious) + Number(randInt))) 
     }
@@ -84,23 +72,6 @@ export default function CriticalInjuries(){
     function updateVicious(newValue){
         setVicious(newValue);
         setRolledCrit(getCrit(Number(newValue) + Number(result)));
-    }
-
-    function getCrit(value){
-        if(value < 1){
-            return injuries[0];
-        }
-
-        let crit = injuries.find((injury) => {
-            return value <= Number(injury.d100max);
-        })
-
-        if(crit){
-            return crit;
-        }
-        else{
-            return injuries[injuries.length - 1]
-        }
     }
 
     if(injuries.length <= 0){

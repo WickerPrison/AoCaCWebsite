@@ -104,7 +104,7 @@
 }
 
 #character-sheet .injury-list{
-    --columns: 11rem 4rem minmax(0, 1fr) 2.5rem;
+    --columns: 15.5rem 4rem minmax(0, 1fr) 2.5rem;
 }
 
 /* as tall as the name's dropdown, so that the number lines up with it */
@@ -183,7 +183,72 @@
 }
 
 #character-sheet .list-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
     padding: .5rem 1.25rem 1.1rem;
+}
+
+#character-sheet .permanent-modifier{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+#character-sheet .permanent-modifier input{
+    width: 4rem;
+    min-height: 2.5rem;
+}
+
+/* with an empty list, the buttons come right after the title */
+#character-sheet .sheet-cap + .list-actions{
+    padding-top: 1.1rem;
+}
+
+/* ---------- The popup that rolls an injury ---------- */
+#character-sheet .picker:has(.injury-roll){
+    max-width: 32rem;
+}
+
+#character-sheet .injury-roll{
+    display: grid;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+}
+
+/* the roll, the modifier and the total read as one sum */
+#character-sheet .injury-sum{
+    display: flex;
+    align-items: end;
+    gap: .9rem;
+    font-size: 1.3rem;
+    line-height: 2.5rem;
+}
+
+#character-sheet .injury-sum :is(div, label){
+    display: grid;
+}
+
+#character-sheet .injury-sum input{
+    width: 4.5rem;
+    min-height: 2.5rem;
+    font-size: inherit;
+    font-weight: 700;
+    text-align: center;
+}
+
+#character-sheet .injury-roll :is(h3, p){
+    margin: 0;
+}
+
+#character-sheet .injury-roll h3{
+    color: var(--heading);
+    font-size: 1.3rem;
+}
+
+#character-sheet .injury-roll p + p{
+    margin-top: .4rem;
 }
 
 /* ---------- The popup for custom locations ---------- */
