@@ -146,8 +146,24 @@
     text-align: center;
 }
 
-#character-sheet .stats-bottom .stat + .stat{
+#character-sheet .stats-bottom .stat:not(:first-child){
     border-left: 1px solid var(--rule);
+}
+
+/* Hit Points and Temporary HP, with their buttons under both */
+#character-sheet .health{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column: span 2;
+}
+
+#character-sheet .health-actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    grid-column: 1 / -1;
+    padding: 0 .75rem 1rem;
 }
 
 /* looks like the other names, with a line under it to show it can be typed in */
@@ -419,11 +435,11 @@
         grid-template-columns: repeat(4, 1fr);
     }
 
-    #character-sheet .stats-bottom .stat:nth-child(n + 5){
+    #character-sheet .stats-bottom > .stat:nth-child(n + 4){
         border-top: 1px solid var(--rule);
     }
 
-    #character-sheet .stats-bottom .stat:nth-child(5){
+    #character-sheet .stats-bottom > .stat:nth-child(4){
         border-left: 0;
     }
 
@@ -457,16 +473,16 @@
         height: 4.4rem;
     }
 
-    /* Hit Points and Stamina hold two numbers, so they get a wider row of their own */
+    /* two in each row, after the health at the top */
     #character-sheet .stats-bottom{
         grid-template-columns: repeat(2, 1fr);
     }
 
-    #character-sheet .stats-bottom .stat:nth-child(odd){
+    #character-sheet .stats-bottom > .stat:nth-child(even){
         border-left: 0;
     }
 
-    #character-sheet .stats-bottom .stat:nth-child(n + 3){
+    #character-sheet .stats-bottom > .stat{
         border-top: 1px solid var(--rule);
     }
 

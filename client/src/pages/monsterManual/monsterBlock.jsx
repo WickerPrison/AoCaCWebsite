@@ -145,8 +145,9 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
             </div>
             <p className="monster-meta">{setupCreatureTypes()}<span>Made by {monster.username}</span></p>
 
-            <div className="vitals">
+            <div className={monsterData ? "vitals with-temp-hp" : "vitals"}>
                 <Vital label="HP" value={monster.hp} current={monsterData?.hp} onChange={value => updateMonsterStat("hp", value)}/>
+                {monsterData ? <Vital label="Temp HP" current={monsterData.tempHp || ""} onChange={value => updateMonsterStat("tempHp", value)}/> : null}
                 <Vital label="Stamina" value={monster.stamina} current={monsterData?.stamina} onChange={value => updateMonsterStat("stamina", value)}/>
                 <Vital label="DR" value={monster.damageReduction}/>
                 <Vital label="Def (M|R)" value={`${monster.meleeDefense} | ${monster.rangedDefense}`}/>

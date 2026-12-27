@@ -10,6 +10,9 @@ const monsterDataSchema = new Schema(
         hp:{
             type: Number
         },
+        tempHp:{
+            type: Number
+        },
         stamina:{
             type: Number
         },

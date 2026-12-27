@@ -17,14 +17,31 @@ export function loseHp(hp, damage, {isSwarm = false, wholeSwarm = false} = {}){
     return Math.max(0, hp - damage);
 }
 
+// Takes damage off the temporary HP first, then takes what is left of it off the HP.
+// Temporary HP works the same for a swarm. Only the damage that gets past it can kill members.
+export function takeDamage(hp, damage, {tempHp = 0, ignoreTempHp = false, ...swarm} = {}){
+    const hpBefore = loseHp(hp, 0);
+    const tempHpBefore = loseHp(tempHp, 0);
+    const absorbed = ignoreTempHp ? 0 : Math.min(tempHpBefore, damage);
+    // The part of the damage that temporary HP didn't stop
+    const hpDamage = damage - absorbed;
+    return {
+        hpDamage,
+        hpBefore,
+        hpAfter: loseHp(hpBefore, hpDamage, swarm),
+        tempHpBefore,
+        tempHpAfter: tempHpBefore - absorbed
+    };
+}
+
 // Works out what one hit does to a monster or to one of its parts.
 // damages is a list of {type, amount} with each type at most once. Damage Reduction comes off once, after the types are added up.
-export function dealDamage({damages, pierce = 0, ignoreReduction = false, wholeSwarm = false}, target, hp, isSwarm = false){
+export function dealDamage({damages, pierce = 0, ignoreReduction = false, wholeSwarm = false, tempHp = 0, ignoreTempHp = false}, target, hp, isSwarm = false){
     const types = damages.map(damage => applyDefenses(damage, target));
     const reduction = ignoreReduction
         ? 0
         : Math.max(0, (Number(target.damageReduction) || 0) - Math.max(0, Number(pierce) || 0));
     const damage = Math.max(0, types.reduce((sum, {total}) => sum + total, 0) - reduction);
 
-    return {types, reduction, damage, hpBefore: loseHp(hp, 0), hpAfter: loseHp(hp, damage, {isSwarm, wholeSwarm})};
+    return {types, reduction, damage, ...takeDamage(hp, damage, {tempHp, ignoreTempHp, isSwarm, wholeSwarm})};
 }

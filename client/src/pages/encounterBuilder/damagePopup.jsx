@@ -17,21 +17,29 @@ function describeReduction(target, pierce, ignoreReduction, reduction){
     return `Damage Reduction: ${reduction}`;
 }
 
-function describeResult({damage, hpBefore, hpAfter}, isSwarm){
-    if(damage == 0) return `No damage gets through. HP stays at ${hpBefore}.`;
+function describeHp({hpBefore, hpAfter, tempHpBefore, tempHpAfter}){
     const hpChange = `HP\u00a0${hpBefore}\u00a0→\u00a0${hpAfter}`;
-    if(!isSwarm) return `${damage} damage. ${hpChange}`;
+    if(tempHpBefore == tempHpAfter) return hpChange;
+    return `Temp\u00a0HP\u00a0${tempHpBefore}\u00a0→\u00a0${tempHpAfter}, ${hpChange}`;
+}
+
+function describeResult(result, isSwarm){
+    const {damage, hpBefore, hpAfter} = result;
+    if(damage == 0) return `No damage gets through. HP stays at ${hpBefore}.`;
+    const hpChange = describeHp(result);
     const killed = hpBefore - hpAfter;
+    if(!isSwarm || killed == 0) return `${damage} damage. ${hpChange}`;
     return `${damage} damage kills ${killed} ${killed == 1 ? "member" : "members"}. ${hpChange}`;
 }
 
-// A box over the page for one hit on a monster or one of its parts
-export default function DamagePopup({monsterData, updateMonster, onClose}){
+// A box over the page for one hit on a monster or one of its parts. The character sheet uses it too.
+export default function DamagePopup({monsterData, updateMonster, onClose, title = `Damage ${monsterData.monster.name}`}){
     const {monster, parts} = monsterData;
     const [partId, setPartId] = useState("");
     const [damages, setDamages] = useState([{type: "Physical", amount: ""}]);
     const [pierce, setPierce] = useState("");
     const [ignoreReduction, setIgnoreReduction] = useState(false);
+    const [ignoreTempHp, setIgnoreTempHp] = useState(false);
     const [wholeSwarm, setWholeSwarm] = useState(false);
     const [damageMain, setDamageMain] = useState(true);
     const firstAmount = useRef(null);
@@ -42,12 +50,12 @@ export default function DamagePopup({monsterData, updateMonster, onClose}){
 
     // An empty partId is the monster itself
     const target = partId ? monster.parts.find(part => part._id == partId) : monster;
-    const hp = partId ? parts.find(part => part.id == partId).hp : monsterData.hp;
+    const {hp, tempHp} = partId ? parts.find(part => part.id == partId) : monsterData;
     const isSwarm = !partId && monster.tier == "Swarm";
-    const result = dealDamage({damages, pierce, ignoreReduction, wholeSwarm}, target, hp, isSwarm);
-    // A hit on a part can take the same damage off the monster's main HP
+    const result = dealDamage({damages, pierce, ignoreReduction, wholeSwarm, tempHp, ignoreTempHp}, target, hp, isSwarm);
+    // A hit on a part can also hurt the main body. What gets past the part's temporary HP comes straight off the main HP, even if the main body has temporary HP.
     const mainHp = loseHp(monsterData.hp, 0);
-    const mainHpAfter = loseHp(monsterData.hp, result.damage, {isSwarm: monster.tier == "Swarm"});
+    const mainHpAfter = loseHp(monsterData.hp, result.hpDamage, {isSwarm: monster.tier == "Swarm"});
     const hasDamage = damages.some(({amount}) => Number(amount) > 0);
     const unusedTypes = damageTypes.filter(type => !damages.some(damage => damage.type == type));
 
@@ -58,13 +66,13 @@ export default function DamagePopup({monsterData, updateMonster, onClose}){
     function submit(evt){
         evt.preventDefault();
         updateMonster(partId
-            ? {...monsterData, hp: damageMain ? mainHpAfter : monsterData.hp, parts: parts.map(part => part.id == partId ? {...part, hp: result.hpAfter} : part)}
-            : {...monsterData, hp: result.hpAfter});
+            ? {...monsterData, hp: damageMain ? mainHpAfter : monsterData.hp, parts: parts.map(part => part.id == partId ? {...part, hp: result.hpAfter, tempHp: result.tempHpAfter} : part)}
+            : {...monsterData, hp: result.hpAfter, tempHp: result.tempHpAfter});
         onClose();
     }
 
     return (
-        <Picker title={`Damage ${monster.name}`} onClose={onClose} actions={<button type="submit" form={formId} className="btn btn-main">Submit</button>}>
+        <Picker title={title} onClose={onClose} actions={<button type="submit" form={formId} className="btn btn-main">Submit</button>}>
             <form className="damage-form" id={formId} onSubmit={submit}>
                 {monster.parts.length > 0
                 ? <label className="damage-field">Target
@@ -101,6 +109,7 @@ export default function DamagePopup({monsterData, updateMonster, onClose}){
                     </label>
                     <div className="damage-checks">
                         <CheckField label="Ignore Damage Reduction" checked={ignoreReduction} onChange={() => setIgnoreReduction(!ignoreReduction)}/>
+                        {result.tempHpBefore > 0 ? <CheckField label="Ignore Temporary HP" checked={ignoreTempHp} onChange={() => setIgnoreTempHp(!ignoreTempHp)}/> : null}
                         {isSwarm ? <CheckField label="Hits the whole swarm" checked={wholeSwarm} onChange={() => setWholeSwarm(!wholeSwarm)}/> : null}
                     </div>
                 </div>
@@ -115,7 +124,7 @@ export default function DamagePopup({monsterData, updateMonster, onClose}){
                         <strong>{describeResult(result, isSwarm)}</strong>
                         {partId && damageMain && result.damage > 0 ? <strong>{`Main HP\u00a0${mainHp}\u00a0→\u00a0${mainHpAfter}`}</strong> : null}
                     </>
-                    : `HP ${result.hpBefore}. Enter the damage to see what it does.`}
+                    : `HP ${result.hpBefore}${result.tempHpBefore > 0 ? ` and ${result.tempHpBefore} temporary` : ""}. Enter the damage to see what it does.`}
                 </div>
             </form>
         </Picker>
