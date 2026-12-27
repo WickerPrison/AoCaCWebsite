@@ -4,8 +4,8 @@ import SiteHeader from '../../components/headerComponents/siteHeader';
 import PageHeading from '../../components/headerComponents/pageHeading';
 import characterRequest from './characterRequest';
 import useAutoSave, {SaveStatus} from './useAutoSave';
-import CharacterTab from './sheet/characterTab';
-import EquipmentTab from './sheet/equipmentTab';
+import StatsTab from './sheet/statsTab';
+import InventoryTab from './sheet/inventoryTab';
 import TalentTreesTab from './sheet/talentTreesTab';
 import InnateTab from './sheet/innateTab';
 import ScholarlyTab from './sheet/scholarlyTab';
@@ -15,8 +15,8 @@ import {talentTrees} from '../../data/talentTrees';
 import './characterSheet.css';
 
 const tabOptions = {
-    CHARACTER: "CHARACTER",
-    EQUIPMENT: "EQUIPMENT",
+    STATS: "STATS",
+    INVENTORY: "INVENTORY",
     TALENT_TREES: "TALENT_TREES",
     INNATE: "INNATE",
     SCHOLARLY: "SCHOLARLY"
@@ -24,8 +24,8 @@ const tabOptions = {
 
 // A tab with a field only shows when the character has a class from that field
 const tabs = [
-    [tabOptions.CHARACTER, "Character"],
-    [tabOptions.EQUIPMENT, "Equipment"],
+    [tabOptions.STATS, "Stats"],
+    [tabOptions.INVENTORY, "Inventory"],
     [tabOptions.TALENT_TREES, "Talent Trees"],
     [tabOptions.INNATE, "Innate", "Innate Magic"],
     [tabOptions.SCHOLARLY, "Scholarly", "Scholarly Magic"]
@@ -40,7 +40,7 @@ export default function CharacterSheet(){
     const {id} = useParams();
     const [character, setCharacter] = useState(null);
     const [loadError, setLoadError] = useState("");
-    const [tab, setTab] = useState(tabOptions.CHARACTER);
+    const [tab, setTab] = useState(tabOptions.STATS);
     const {save, saveNow, status, error} = useAutoSave(id);
 
     useEffect(() => {
@@ -97,8 +97,8 @@ export default function CharacterSheet(){
                             <button key={option} type="button" className={`btn btn-page ${tab === option ? "selected" : ""}`} aria-pressed={tab === option} onClick={() => setTab(option)}>{label}</button>
                         ))}
                     </div>
-                    {tab === tabOptions.CHARACTER ? <CharacterTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
-                    {tab === tabOptions.EQUIPMENT ? <EquipmentTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
+                    {tab === tabOptions.STATS ? <StatsTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
+                    {tab === tabOptions.INVENTORY ? <InventoryTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.TALENT_TREES ? <TalentTreesTab character={character} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.INNATE ? <InnateTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.SCHOLARLY ? <ScholarlyTab character={character} changeCharacter={changeCharacter}/> : null}

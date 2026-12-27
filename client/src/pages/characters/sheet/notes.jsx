@@ -1,4 +1,4 @@
-// Room for anything that has no field of its own, at the end of both pages. Everything passed in goes to the text box.
+// Room for anything that has no field of its own, at the end of the Stats and Inventory tabs. Everything passed in goes to the text box.
 export default function Notes(props){
     return (
         <section className="sheet notes">

@@ -340,7 +340,7 @@
     padding: 1.1rem 1.25rem;
 }
 
-/* ---------- Notes, at the end of both pages ---------- */
+/* ---------- Notes, at the end of the Stats and Inventory tabs ---------- */
 #character-sheet .notes textarea{
     display: block;
     width: calc(100% - 2.5rem);

@@ -2,7 +2,7 @@ import TalentRows from '../../talentTree/talentRows';
 import {talentTrees} from '../../../data/talentTrees';
 import './talentTreesTab.css';
 
-// Page 3 of the character sheet: the skills that the character's classes give, then a talent tree for each class
+// The Talent Trees tab of the character sheet: the skills that the character's classes give, then a talent tree for each class
 export default function TalentTreesTab({character, changeCharacter}){
     // Each class once, in the order they were chosen. Lines where no class was chosen have no tree.
     const trees = [...new Set(character.classes)].map(name => talentTrees.find(tree => tree.Name === name)).filter(Boolean);

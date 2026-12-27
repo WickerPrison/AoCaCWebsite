@@ -1,7 +1,7 @@
 import {useLayoutEffect, useRef, useState} from 'react';
 import Field from './field';
 
-// How many lines show while the text is collapsed. The number of lines in equipmentTab.css has to match.
+// How many lines show while the text is collapsed. The number of lines in inventoryTab.css has to match.
 const collapsedLines = 2;
 
 // Text that only shows its first lines until the player expands it
