@@ -1,7 +1,7 @@
 import auth from '../../utils/auth';
 import getUrl from '../../utils/getUrl';
 
-export default async function SubmitAttack(evt, method, name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, makePublic, official, callback, _id=""){
+export default async function SubmitAttack(evt, method, name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, isWeapon, weaponParts, makePublic, official, callback, _id=""){
     evt.preventDefault();
 
     if(!name){
@@ -25,6 +25,9 @@ export default async function SubmitAttack(evt, method, name, skill, specialAttr
         underpowered: underpowered,
         unwieldy: unwieldy,
         properties: properties,
+        isWeapon: isWeapon,
+        // Parts chosen before Weapon was unticked don't count
+        weaponParts: isWeapon ? weaponParts : [],
         public: makePublic,
         official: official
     }

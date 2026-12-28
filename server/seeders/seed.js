@@ -15,6 +15,11 @@ async function makeRoom(name){
   await attack.save();
 }
 
+// Turns the Parts column of a weapon, such as "Blade, Grip", into a list. Weapons without parts have a dash there.
+function getWeaponParts(row){
+  return row.Parts.split(",").map(part => part.trim()).filter(part => part && part != "-");
+}
+
 // Adds an official attack, or updates the one that already has its name. The fields are the columns of a row in the sheet.
 async function saveOfficialAttack(row, isWeapon){
   let newAttack = {};
@@ -29,6 +34,7 @@ async function saveOfficialAttack(row, isWeapon){
   newAttack.public = true;
   newAttack.official = true;
   newAttack.isWeapon = isWeapon;
+  newAttack.weaponParts = isWeapon ? getWeaponParts(row) : [];
   await makeRoom(newAttack.name);
   await Attack.findOneAndUpdate({name: newAttack.name, public: true}, newAttack, {upsert: true});
 }
