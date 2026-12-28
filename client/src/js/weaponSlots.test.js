@@ -1,8 +1,8 @@
 import {describe, test} from 'node:test';
 import assert from 'node:assert/strict';
-import {MASTERWORK, changeMod, getMod, getModOptions, getModsText, getSlots} from './weaponSlots.js';
+import {MASTERWORK, changeMod, getMod, getModOptions, getModdedName, getModsText, getSlots} from './weaponSlots.js';
 
-const longsword = {_id: "1", isWeapon: true, weaponParts: ["Blade", "Grip"]};
+const longsword = {_id: "1", name: "Longsword", isWeapon: true, weaponParts: ["Blade", "Grip"]};
 const shield = {_id: "2", isWeapon: true, weaponParts: ["Boss"]};
 const names = options => options.map(option => option.value);
 
@@ -47,10 +47,23 @@ describe("changeMod", () => {
     });
 });
 
+describe("getModdedName", () => {
+    test("starts with the masterwork mod, and leaves out the others", () => {
+        const mods = [{slot: "Blade", mod: "Vicious +1"}, {slot: MASTERWORK, mod: "Agile"}];
+        assert.equal(getModdedName({attack: longsword, mods}), "Agile Longsword");
+        assert.equal(getModdedName({attack: longsword, mods: mods.slice(0, 1)}), "Longsword");
+    });
+
+    test("is only the attack's name when the attack can't have mods anymore", () => {
+        const attack = {...longsword, weaponParts: []};
+        assert.equal(getModdedName({attack, mods: [{slot: MASTERWORK, mod: "Agile"}]}), "Longsword");
+    });
+});
+
 describe("getModsText", () => {
     test("lists the mods in the order of the slots", () => {
         const mods = [{slot: MASTERWORK, mod: "Agile"}, {slot: "Blade", mod: "Vicious +1"}];
-        assert.equal(getModsText({attack: longsword, mods}), "Vicious +1 (Blade), Agile: Accurate +2 (Masterwork)");
+        assert.equal(getModsText({attack: longsword, mods}), "Vicious +1 (Blade), Masterwork: Accurate +2");
         assert.equal(getModsText({attack: longsword, mods: []}), "");
     });
 

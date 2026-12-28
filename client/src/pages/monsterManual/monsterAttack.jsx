@@ -2,11 +2,12 @@ import { RollData} from '../../js/rollDice';
 import getAttackAttribute from '../../js/attackAttribute';
 import {startAttackRoll} from '../../js/attackRange';
 import getAttackProperties from '../../js/attackProperties';
-import {getModsText} from '../../js/weaponSlots';
+import {getModdedName, getModsText} from '../../js/weaponSlots';
 import DamageToggle from '../../components/damageToggle';
 
 export default function MonsterAttack({entry, monster, setRoll, setShowRoll, monsterData}){
     const {attack} = entry;
+    const name = getModdedName(entry);
 
     function attackRoll(){
         let skills = monster.skills;
@@ -24,7 +25,7 @@ export default function MonsterAttack({entry, monster, setRoll, setShowRoll, mon
         newRoll.monsterName = monster.name;
         // Only the encounter builder has this, to know whose Stamina to spend
         newRoll.monsterId = monsterData?.id;
-        newRoll.name = monster.name + " " + attack.name;
+        newRoll.name = monster.name + " " + name;
         if(skillRanks > monster[attribute]){
             newRoll.ability = skillRanks;
             newRoll.upgradeAbility = monster[attribute];
@@ -42,8 +43,8 @@ export default function MonsterAttack({entry, monster, setRoll, setShowRoll, mon
 
     return (
         <div className="attack-profile">
-            <button className="attack-name" title={`Roll ${attack.name}`} onClick={attackRoll}>
-                <img src="/Dice/ProficiencyBlank.png" alt=""/>{attack.name}
+            <button className="attack-name" title={`Roll ${name}`} onClick={attackRoll}>
+                <img src="/Dice/ProficiencyBlank.png" alt=""/>{name}
             </button>
             <dl className="attack-stats">
                 <div><dt>Skill</dt><dd>{attack.skill}</dd></div>

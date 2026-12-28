@@ -1,5 +1,5 @@
 import Picker from './checklist/picker';
-import {changeMod, getMod, getModOptions, getSlots} from '../js/weaponSlots';
+import {changeMod, getMod, getModOptions, getModdedName, getSlots} from '../js/weaponSlots';
 import './formFields.css';
 
 // A popup with a dropdown for each part of a weapon, and one for its masterwork mod. entry is {attack, mods}.
@@ -7,7 +7,7 @@ export default function ModPicker({entry, setMods, onClose}){
     const {attack, mods} = entry;
 
     return (
-        <Picker title={`${attack.name} Mods`} onClose={onClose}>
+        <Picker title={`${getModdedName(entry)} Mods`} onClose={onClose}>
             <div className="form-fields">
                 {getSlots(attack).map(slot => (
                     <ModField

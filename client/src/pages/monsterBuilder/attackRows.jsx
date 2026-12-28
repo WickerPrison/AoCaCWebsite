@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import AttackDisplay from './attackDisplay';
 import ModPicker from '../../components/modPicker';
-import {getModsText, getSlots} from '../../js/weaponSlots';
+import {getModdedName, getModsText, getSlots} from '../../js/weaponSlots';
 
 // The attacks of a character, a monster or one of its parts, with buttons to change their mods and remove them.
 // Each entry is {attack, mods}. getRollProps is only for characters, whose attacks can be rolled here.
@@ -19,17 +19,21 @@ export default function AttackRows({entries, setEntries, getRollProps = () => ({
 
     return (
         <>
-            {entries.map((entry, index) => (
-                <AttackDisplay
-                    key={index}
-                    attack={entry.attack}
-                    showToggle={false}
-                    modsText={getModsText(entry)}
-                    onEditMods={getSlots(entry.attack).length > 0 ? () => setModding(index) : null}
-                    onRemove={() => removeEntry(index)}
-                    {...getRollProps(entry.attack)}
-                />
-            ))}
+            {entries.map((entry, index) => {
+                // Only shown, so the saved attack keeps its own name
+                const attack = {...entry.attack, name: getModdedName(entry)};
+                return (
+                    <AttackDisplay
+                        key={index}
+                        attack={attack}
+                        showToggle={false}
+                        modsText={getModsText(entry)}
+                        onEditMods={getSlots(attack).length > 0 ? () => setModding(index) : null}
+                        onRemove={() => removeEntry(index)}
+                        {...getRollProps(attack)}
+                    />
+                );
+            })}
             {modding !== null ? <ModPicker entry={entries[modding]} setMods={setMods} onClose={() => setModding(null)}/> : null}
         </>
     );

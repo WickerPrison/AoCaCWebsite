@@ -9,15 +9,16 @@ export function getSlots(attack){
 }
 
 // The mods that fit in a slot. value is what gets saved, which is the description for mods without a name.
+// label is for the list to choose from.
 export function getModOptions(attack, slot){
     if(slot !== MASTERWORK){
         return weaponMods.regular
             .filter(mod => mod.Parts.includes(slot))
-            .map(({Description}) => ({value: Description, label: Description}));
+            .map(({Description}) => ({value: Description, label: Description, description: Description}));
     }
     return weaponMods.masterwork
         .filter(mod => mod.Parts === "Any" || attack.weaponParts.some(part => mod.Parts.includes(part)))
-        .map(({Name, Description}) => ({value: Name, label: `${Name}: ${Description}`}));
+        .map(({Name, Description}) => ({value: Name, label: `${Name}: ${Description}`, description: Description}));
 }
 
 // The mod that is saved in a slot, or blank
@@ -31,13 +32,19 @@ export function changeMod(mods, slot, mod){
     return mod ? [...others, {slot, mod}] : others;
 }
 
-// Such as "Accurate +1 (Blade), Agile: Accurate +2 (Masterwork)", or blank without mods
+// The attack's name with its masterwork mod in front, such as "Brutal Battle Axe"
+export function getModdedName({attack, mods}){
+    const masterwork = getSlots(attack).includes(MASTERWORK) ? getMod(mods, MASTERWORK) : "";
+    return [masterwork, attack.name].filter(Boolean).join(" ");
+}
+
+// Such as "Accurate +1 (Blade), Masterwork: Vicious +2", or blank without mods. A masterwork mod's name is in the weapon's name instead.
 export function getModsText({attack, mods}){
     return getSlots(attack).map(slot => {
         const mod = getMod(mods, slot);
         if(!mod) return "";
         // A mod that is no longer in the spreadsheet still shows what was saved
-        const label = getModOptions(attack, slot).find(option => option.value === mod)?.label ?? mod;
-        return `${label} (${slot})`;
+        const description = getModOptions(attack, slot).find(option => option.value === mod)?.description ?? mod;
+        return slot === MASTERWORK ? `${slot}: ${description}` : `${description} (${slot})`;
     }).filter(Boolean).join(", ");
 }
