@@ -34,7 +34,7 @@ module.exports = {
         res.status(401).json('Authentication Error');
         return;
       }
-      req.user = { _id: user._id, username: user.username, isAdmin: user.isAdmin === true };
+      req.user = { _id: user._id, username: user.username, isAdmin: user.isAdmin === true, loginTime: req.user.loginTime };
     } catch (err) {
       console.log(err);
       res.status(500).json('Server Error');
@@ -43,8 +43,9 @@ module.exports = {
 
     next();
   },
-  signToken: function ({ email, username, _id, isAdmin = false }) {
-    const payload = { email, username, _id, isAdmin };
+  // loginTime is when the password was typed. Renewing a login keeps the old one.
+  signToken: function ({ email, username, _id, isAdmin = false }, loginTime = Date.now()) {
+    const payload = { email, username, _id, isAdmin, loginTime };
     return jwt.sign({ data: payload }, secret, { expiresIn: expiration });
   },
 };

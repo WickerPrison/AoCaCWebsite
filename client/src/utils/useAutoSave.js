@@ -1,5 +1,4 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import characterRequest from './characterRequest';
 
 // How long to wait after the last change, so that typing a word is one save instead of one per letter
 const delay = 800;
@@ -10,8 +9,9 @@ export const SaveStatus = {
     FAILED: "failed"
 };
 
-// Sends changes to a character shortly after they are made
-export default function useAutoSave(id){
+// Sends changes to the server shortly after they are made.
+// sendChanges does the sending and returns {error}. It has to stay the same function between redraws, because a new one makes unsent changes save right away.
+export default function useAutoSave(sendChanges){
     const [status, setStatus] = useState(SaveStatus.SAVED);
     const [error, setError] = useState("");
     // Refs instead of state, because changing these shouldn't redraw the page
@@ -29,7 +29,7 @@ export default function useAutoSave(id){
             const changes = unsent.current;
             unsent.current = {};
             setStatus(SaveStatus.WAITING);
-            const {error} = await characterRequest('PUT', id, changes);
+            const {error} = await sendChanges(changes);
             if(error){
                 // Kept for the next try, unless the same field was changed again in the meantime
                 unsent.current = {...changes, ...unsent.current};
@@ -41,7 +41,7 @@ export default function useAutoSave(id){
         }
         sending.current = false;
         setStatus(SaveStatus.SAVED);
-    }, [id]);
+    }, [sendChanges]);
 
     // changes holds only the fields that changed, such as {race: "Human"}
     function save(changes){

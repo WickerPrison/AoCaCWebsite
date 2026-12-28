@@ -4,11 +4,12 @@ import FixedHeader from "../../components/headerComponents/fixedHeader";
 import PageHeading from "../../components/headerComponents/pageHeading";
 import MonsterBlock from '../monsterManual/monsterBlock';
 import Roll from "../../components/roll";
-import { useEffect, useState, useRef } from 'react';
-import { multipleFetch, singleFetch } from '../../js/getData';
+import { useEffect, useState } from 'react';
 import { RollData } from '../../js/rollDice';
-import getUrl from '../../utils/getUrl';
+import AutoSaveStatus from '../../components/autoSaveStatus';
 import auth from '../../utils/auth';
+import apiRequest from '../../utils/apiRequest';
+import useAutoSave from '../../utils/useAutoSave';
 import InitiativeTracker from './initiativeTracker';
 import DamagePopup from './damagePopup';
 
@@ -36,6 +37,25 @@ function MonsterPartData(){
     this.tempHp;
 }
 
+function sendEncounter(changes){
+    return apiRequest('PUT', '/api/monsters/encounterBuilder', changes);
+}
+
+// Only what the encounter keeps about a monster. The rest is loaded from the monster itself.
+function getSavedMonster({monster, hp, tempHp, stamina, parts}){
+    return {
+        hp,
+        tempHp,
+        stamina,
+        monster: monster._id,
+        partsData: parts.map(({id, hp, tempHp}) => ({id, hp, tempHp}))
+    };
+}
+
+function getSavedEntry({name, team, successes, advantage, conquests}){
+    return {name, team, successes, advantage, conquests};
+}
+
 export default function EncounterBuilder(){
     let [monsters, setMonsters] = useState([]);
     let [roll, setRoll] = useState(new RollData());
@@ -45,20 +65,20 @@ export default function EncounterBuilder(){
     let [initEntries, setInitEntries] = useState([]);
     let [damagedId, setDamagedId] = useState(null);
 
-    let hasLoaded = useRef(false);
+    // Checked once, so that the save status is still there to say when the login has expired
+    let [loggedIn] = useState(() => auth.loggedIn());
+    let [loadError, setLoadError] = useState("");
+    // Only once the saved encounter is on the page, because saving replaces it
+    let [canSave, setCanSave] = useState(false);
+    const autoSave = useAutoSave(sendEncounter);
 
     useEffect(() => {
         async function getData(){
-            const response = await fetch(getUrl() + '/api/monsters/encounterBuilder',{
-                method: 'GET',
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'Authorization':"token " + auth.getToken()
-                }
-            }).catch(err => {
-                console.log(err);
-            })
-            const data = await response.json();
+            const {data, error} = await apiRequest('GET', '/api/monsters/encounterBuilder');
+            if(error){
+                setLoadError(error);
+                return;
+            }
 
             if(data.encounterData){
                 let loadedMonsters = [];
@@ -103,6 +123,8 @@ export default function EncounterBuilder(){
                 });
                 setInitEntries(loadInitData);
             }
+            // Visitors get the monsters without an encounter
+            setCanSave(Boolean(data.encounterData));
         }
         getData();
     }, [])
@@ -118,13 +140,13 @@ export default function EncounterBuilder(){
                 }
                 return m;
             });
-            setMonsters(updatedMonsters);
+            changeMonsters(updatedMonsters);
         },
         removeMonster(id){
             const updatedMonsters = monsters.filter(monster => {
                 return monster.id !== id
             })
-            setMonsters(updatedMonsters);
+            changeMonsters(updatedMonsters);
         }
     }
 
@@ -137,58 +159,19 @@ export default function EncounterBuilder(){
         }
     }
 
-    async function save(){
-        let saveArray = [];
-        for(let i = 0; i < monsters.length; i++){
-            let newObject = {
-                hp: monsters[i].hp,
-                tempHp: monsters[i].tempHp,
-                stamina: monsters[i].stamina,
-                monster: monsters[i].monster._id,
-                partsData: []
-            }
-            for(let j = 0; j < monsters[i].parts.length; j++){
-                let newPart = {
-                    hp: monsters[i].parts[j].hp,
-                    tempHp: monsters[i].parts[j].tempHp,
-                    id: monsters[i].parts[j].id
-                }
-                newObject.partsData.push(newPart);
-            }
-            saveArray.push(newObject);
-        }
+    // Every change to the monsters or the initiative goes through one of these two, so that all of them are saved
+    function changeMonsters(newMonsters){
+        setMonsters(newMonsters);
+        if(canSave) autoSave.save({monsters: newMonsters.map(getSavedMonster)});
+    }
 
-        let initiativeTracker = [];
-        for(let i = 0; i < initEntries.length; i++){
-            let newObject = {
-                name: initEntries[i].name,
-                team: initEntries[i].team,
-                successes: initEntries[i].successes,
-                advantage: initEntries[i].advantage,
-                conquests: initEntries[i].conquests
-            }
-            initiativeTracker.push(newObject);
-        }
+    function changeInitEntries(newEntries){
+        setInitEntries(newEntries);
+        if(canSave) autoSave.save({initiativeTracker: newEntries.map(getSavedEntry)});
+    }
 
-        let saveObject = {
-            monsters: saveArray,
-            initiativeTracker: initiativeTracker
-        }
-        console.log(saveObject);
-        const response = await fetch(getUrl() + '/api/monsters/encounterBuilder', {
-            method: 'PUT',
-            mode: 'cors',
-            headers: { 
-                'Content-Type': 'application/json',
-                'Authorization':"token " + auth.getToken()
-            },
-            body: JSON.stringify(saveObject)
-        })
-
-        if(response.ok){
-            let res = await response.json();
-            console.log(res);
-        }
+    function clearAll(){
+        if(confirm("Are you sure you want to remove every monster from this encounter?")) changeMonsters([]);
     }
 
     const addNewMonster = (name) => {
@@ -212,7 +195,7 @@ export default function EncounterBuilder(){
             newPart.hp = monster.parts[i].hp;
             newMonster.parts.push(newPart);
         }
-        setMonsters([...monsters, newMonster])
+        changeMonsters([...monsters, newMonster]);
     }
 
     // The monster whose attack is in the dice roller
@@ -229,10 +212,10 @@ export default function EncounterBuilder(){
             <FixedHeader/>
             <PageHeading title="Encounter Builder"/>
             <div id="encounter">
-                <InitiativeTracker initEntries={initEntries} setInitEntries={setInitEntries} initData={initData}/>
+                <InitiativeTracker initEntries={initEntries} setInitEntries={changeInitEntries} initData={initData}/>
                 <div id="top-buttons" className="page-actions">
-                    {auth.loggedIn() ? <button id="save-button" className="btn btn-page" onClick={save}>Save</button>: null }
-                    {monsters.length > 0 ? <button id="clear-all" className="btn btn-page" onClick={() => setMonsters([])}>Clear All</button>: null }
+                    {monsters.length > 0 ? <button id="clear-all" className="btn btn-page" onClick={clearAll}>Clear All</button>: null }
+                    {loggedIn ? <AutoSaveStatus autoSave={autoSave} problem={loadError && `Your encounter didn't load, so changes aren't being saved. ${loadError}`}/> : null}
                 </div>
 
                 <section id="monster-list">
@@ -251,7 +234,7 @@ export default function EncounterBuilder(){
                     <button id="add-monster" className="btn" onClick={() => addNewMonster(currentMonster)}>+ Add Monster</button>
                 </div>
             </div>
-            {showRoll ? <Roll roll={roll} fixedCard={true} update={updateRollMethods} initStuff={{initData: initData, initEntries: initEntries, setInitEntries: setInitEntries}} stamina={rollingMonster?.stamina} setStamina={rollingMonster ? setRollingStamina : undefined}/>:null}
+            {showRoll ? <Roll roll={roll} fixedCard={true} update={updateRollMethods} initStuff={{initData: initData, initEntries: initEntries, setInitEntries: changeInitEntries}} stamina={rollingMonster?.stamina} setStamina={rollingMonster ? setRollingStamina : undefined}/>:null}
             {damagedMonster ? <DamagePopup monsterData={damagedMonster} updateMonster={updateMethods.updateMonster} onClose={() => setDamagedId(null)}/> : null}
             <footer></footer>
         </main>

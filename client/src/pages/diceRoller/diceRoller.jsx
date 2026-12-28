@@ -3,13 +3,25 @@ import FixedHeader from '../../components/headerComponents/fixedHeader';
 import PageHeading from '../../components/headerComponents/pageHeading';
 import Roll from '../../components/roll';
 import {RollData} from '../../js/rollDice';
+import AutoSaveStatus from '../../components/autoSaveStatus';
 import auth from '../../utils/auth';
-import getUrl from '../../utils/getUrl';
+import apiRequest from '../../utils/apiRequest';
+import useAutoSave from '../../utils/useAutoSave';
+
+function sendRolls(changes){
+    return apiRequest('PUT', '/api/rolls', changes);
+}
 
 export default function DiceRoller() {
     let [rolls, setRolls] = useState([]);
 
-    let hasLoaded = useRef(false);
+    // Checked once, so that the save status is still there to say when the login has expired
+    let [loggedIn] = useState(() => auth.loggedIn());
+    let [loadError, setLoadError] = useState("");
+    const autoSave = useAutoSave(sendRolls);
+
+    // Only once the saved rolls are on the page, because saving replaces all of them
+    let canSave = useRef(false);
     let rollsHolder = useRef(null);
     let addedRoll = useRef(false);
 
@@ -22,44 +34,28 @@ export default function DiceRoller() {
 
     useEffect(() => {
         async function getData(){
-            const response = await fetch(getUrl() + '/api/rolls',{
-                method: 'GET',
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'Authorization':"token " + auth.getToken()
-                }
-            }).catch(err => {
-                console.log(err);
-            })
-            const data = await response.json();
-            for(let i = 0; i < data.length; i++){
-                data[i].index = i;
+            const {data, error} = await apiRequest('GET', '/api/rolls');
+            if(error){
+                setLoadError(error);
+                return;
             }
-            setRolls(data);
+            setRolls(data.map((roll, index) => ({...roll, index})));
+            canSave.current = true;
         }
 
-        if(auth.loggedIn()){
-            getData(); 
+        if(loggedIn){
+            getData();
         }
     }, [])
 
-    async function saveRolls(){
-        const response = await fetch(getUrl() + '/api/rolls', {
-            method: 'PUT',
-            mode: 'cors',
-            headers: { 
-                'Content-Type': 'application/json',
-                'Authorization':"token " + auth.getToken()
-            },
-            body: JSON.stringify({
-                rolls: rolls
-            })
-        })
+    // Every change to the list goes through here, so that all of them are saved
+    function changeRolls(newRolls){
+        setRolls(newRolls);
+        if(canSave.current) autoSave.save({rolls: newRolls});
+    }
 
-        if(response.ok){
-            let res = await response.json();
-            console.log(res);
-        }
+    function clearAll(){
+        if(confirm("Are you sure you want to remove all of your rolls?")) changeRolls([]);
     }
 
     function createRollFromButton(){
@@ -67,7 +63,7 @@ export default function DiceRoller() {
         newRoll.name = "New Roll";
         newRoll.index = rolls.length;
         addedRoll.current = true;
-        setRolls([...rolls, newRoll]);
+        changeRolls([...rolls, newRoll]);
     }
 
     const updateMethods = {
@@ -81,7 +77,7 @@ export default function DiceRoller() {
                     return r;
                 }
             });
-            setRolls(updatedRolls);
+            changeRolls(updatedRolls);
         },
         updateName(index, name){
             const updatedRolls = rolls.map((r) => {
@@ -93,7 +89,7 @@ export default function DiceRoller() {
                     return r;
                 }
             });
-           setRolls(updatedRolls);
+           changeRolls(updatedRolls);
         },
         removeRoll(index){
             const updatedRolls = rolls.filter((roll) => {
@@ -102,7 +98,7 @@ export default function DiceRoller() {
             for(let i = 0; i < updatedRolls.length; i++){
                 updatedRolls[i].index = i;
             }
-            setRolls(updatedRolls);
+            changeRolls(updatedRolls);
         }
     }
 
@@ -113,8 +109,8 @@ export default function DiceRoller() {
 
             <div className="page-actions">
                 <button id="new-roll" className="btn btn-main" onClick={createRollFromButton}>+ New Roll</button>
-                {auth.loggedIn() ? <button id="save" className="btn" onClick={saveRolls}>Save Rolls</button> : null}
-                {rolls.length > 0 ? <button id="clear-all" className="btn btn-page" onClick={() => setRolls([])}>Clear All</button> : null}
+                {rolls.length > 0 ? <button id="clear-all" className="btn btn-page" onClick={clearAll}>Clear All</button> : null}
+                {loggedIn ? <AutoSaveStatus autoSave={autoSave} problem={loadError && `Your saved rolls didn't load, so changes aren't being saved. ${loadError}`}/> : null}
             </div>
 
             <section id="rolls-holder" ref={rollsHolder}>

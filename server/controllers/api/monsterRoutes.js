@@ -278,22 +278,19 @@ router.get('/encounterBuilder', authMiddleware, async (req, res) => {
     res.json(data);
 });
 
-router.put('/encounterBuilder', authMiddleware, async (req, res) => {    
-    if(!req.user) {
-        res.json("Authentication Error");
-        return;
-    }
-    const user = await User.findByIdAndUpdate(req.user._id,
-        {
+router.put('/encounterBuilder', authMiddleware, requireLogin, async (req, res) => {
+    try{
+        // Only what changed is sent, and a list that is left out stays as it was
+        await User.findByIdAndUpdate(req.user._id, {
             encounterData: req.body.monsters,
             initiativeTracker: req.body.initiativeTracker
-        },
-        {new: true})
-        .catch((err) => {
-            res.json(err);
-        }
-    );
-    res.json("Monsters Saved");
+        });
+        res.json("Encounter Saved");
+    }
+    catch(err){
+        console.log(err);
+        res.status(err.name === "CastError" ? 400 : 500).json("Encounter Not Saved");
+    }
 });
 
 router.get("/myMonsters/:username", authMiddleware, async (req, res) => {
