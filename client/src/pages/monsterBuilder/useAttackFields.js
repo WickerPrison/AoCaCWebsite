@@ -11,6 +11,7 @@ export default function useAttackFields(publicByDefault = true){
     const [range, setRange] = useState("Engaged");
     const [crit, setCrit] = useState(5);
     const [accurate, setAccurate] = useState(0);
+    const [stamina, setStamina] = useState(0);
     const [finesse, setFinesse] = useState(false);
     const [halfAttribute, setHalfAttribute] = useState("None");
     const [properties, setProperties] = useState("");
@@ -19,8 +20,8 @@ export default function useAttackFields(publicByDefault = true){
 
     function getStates(){
         return {
-            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, finesse, halfAttribute, properties, makePublic, official,
-            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setFinesse, setHalfAttribute, setProperties, setMakePublic, setOfficial
+            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, stamina, finesse, halfAttribute, properties, makePublic, official,
+            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setStamina, setFinesse, setHalfAttribute, setProperties, setMakePublic, setOfficial
         }
     }
 
@@ -33,6 +34,7 @@ export default function useAttackFields(publicByDefault = true){
         setRange("Engaged");
         setCrit(5);
         setAccurate(0);
+        setStamina(0);
         setFinesse(false);
         setHalfAttribute("None");
         setProperties("");
@@ -41,7 +43,7 @@ export default function useAttackFields(publicByDefault = true){
 
     // Saves the attack in the database, then passes the saved attack to onCreated
     function createAttack(evt, onCreated){
-        return SubmitAttack(evt, "POST", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, finesse, halfAttribute, properties, makePublic, official, onCreated);
+        return SubmitAttack(evt, "POST", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, stamina, finesse, halfAttribute, properties, makePublic, official, onCreated);
     }
 
     return {getStates, resetStates, createAttack};

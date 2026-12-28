@@ -54,6 +54,7 @@ export default function EditAttack({getStates, privateOnly = false}){
                 <DieInput label="Damage" value={data.damage} onChange={data.setDamage}/>
                 <DieInput label="Crit Rating" value={data.crit} onChange={data.setCrit}/>
                 <DieInput label="Accurate" value={data.accurate} onChange={data.setAccurate}/>
+                <DieInput label="Stamina Cost" value={data.stamina} onChange={data.setStamina}/>
                 <CheckField label="Finesse" checked={data.finesse} onChange={() => data.setFinesse(!data.finesse)}/>
             </div>
             <label className="field">Properties

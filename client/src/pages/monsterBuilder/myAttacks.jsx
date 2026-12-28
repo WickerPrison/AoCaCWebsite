@@ -18,6 +18,7 @@ export default function MyAttacks(){
     const [range, setRange] = useState("Engaged");
     const [crit, setCrit] = useState(5);
     const [accurate, setAccurate] = useState(0);
+    const [stamina, setStamina] = useState(0);
     const [finesse, setFinesse] = useState(false);
     const [halfAttribute, setHalfAttribute] = useState("None");
     const [properties, setProperties] = useState("");
@@ -26,8 +27,8 @@ export default function MyAttacks(){
 
     function getStates(){
         return {
-            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, finesse, halfAttribute, properties, makePublic, official,
-            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setFinesse, setHalfAttribute, setProperties, setMakePublic, setOfficial
+            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, stamina, finesse, halfAttribute, properties, makePublic, official,
+            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setStamina, setFinesse, setHalfAttribute, setProperties, setMakePublic, setOfficial
         }
     }
 
@@ -41,6 +42,7 @@ export default function MyAttacks(){
         setRange(attack.range);
         setCrit(attack.crit);
         setAccurate(attack.accurate);
+        setStamina(attack.stamina);
         setFinesse(attack.finesse);
         setHalfAttribute(attack.halfAttribute);
         setProperties(attack.properties);
@@ -73,7 +75,7 @@ export default function MyAttacks(){
     },[])
     
     function updateAttack(evt){
-        SubmitAttack(evt, "PUT", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, finesse, halfAttribute, properties, makePublic, official, () => {setEditAttack(""); getData();}, editAttack);
+        SubmitAttack(evt, "PUT", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, stamina, finesse, halfAttribute, properties, makePublic, official, () => {setEditAttack(""); getData();}, editAttack);
     }
 
     async function deleteAttack(evt){
