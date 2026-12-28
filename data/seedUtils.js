@@ -38,4 +38,19 @@ async function standardWrite(filename, varName, data){
     fs.writeFile(filename, output, () => {});
 }
 
-module.exports = {getData, standardWrite}
+// The number of a property, such as "2" for "Accurate 2", or blank when the text doesn't have it
+function getPropertyValue(properties, name){
+    return properties.match(new RegExp(`\\b${name} (\\d+)`))?.[1] ?? "";
+}
+
+// Fills in what the site applies by itself, from the Properties text of a weapon or attack
+function addProperties(row){
+    row.Finesse = row.Properties.includes("Finesse");
+    row.Underpowered = row.Properties.includes("Underpowered");
+    row.Unwieldy = row.Properties.includes("Unwieldy");
+    // The Attacks tab also has a column for Accurate, which counts when the text has no number for it
+    row.Accurate = getPropertyValue(row.Properties, "Accurate") || row.Accurate || "";
+    row.Inaccurate = getPropertyValue(row.Properties, "Inaccurate");
+}
+
+module.exports = {getData, standardWrite, addProperties}

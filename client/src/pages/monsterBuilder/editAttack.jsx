@@ -9,7 +9,6 @@ const damageAttributes = ["None", "Agility", "Brawn", "Cunning", "Intellect", "P
 const ranges = ["Engaged", "Extended", "Short", "Medium", "Long", "Extreme", "Ballistic", "Artillery"];
 
 const specialAttributeInfo = "Rarely used. Uses non-standard attribute for roll but not damage."
-const halfAttributeInfo = "Add half of this attribute (rounded up) to damage. Will use Agility instead if attack has Finesse."
 
 export default function EditAttack({getStates, privateOnly = false}){
     const data = getStates();
@@ -49,12 +48,15 @@ export default function EditAttack({getStates, privateOnly = false}){
                 {selectField("Skill", data.skill, data.setSkill, Object.keys(skillsDict))}
                 {selectField("Range", data.range, data.setRange, ranges)}
                 {selectField("Damage Attribute", data.damageAttribute, data.setDamageAttribute, damageAttributes)}
-                {selectField(<>Half Attribute <Info content={halfAttributeInfo}/></>, data.halfAttribute, data.setHalfAttribute, attributes)}
                 {selectField(<>Special Attribute <Info content={specialAttributeInfo}/></>, data.specialAttribute, data.setSpecialAttribute, attributes)}
                 <DieInput label="Damage" value={data.damage} onChange={data.setDamage}/>
                 <DieInput label="Crit Rating" value={data.crit} onChange={data.setCrit}/>
                 <DieInput label="Accurate" value={data.accurate} onChange={data.setAccurate}/>
+                <DieInput label="Inaccurate" value={data.inaccurate} onChange={data.setInaccurate}/>
+                <DieInput label="Stamina Cost" value={data.stamina} onChange={data.setStamina}/>
                 <CheckField label="Finesse" checked={data.finesse} onChange={() => data.setFinesse(!data.finesse)}/>
+                <CheckField label="Underpowered" checked={data.underpowered} onChange={() => data.setUnderpowered(!data.underpowered)}/>
+                <CheckField label="Unwieldy" checked={data.unwieldy} onChange={() => data.setUnwieldy(!data.unwieldy)}/>
             </div>
             <label className="field">Properties
                 <input type="text" value={data.properties} onChange={e => data.setProperties(e.target.value)}/>

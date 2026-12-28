@@ -1,4 +1,4 @@
-const {getData, standardWrite} = require('./seedUtils');
+const {getData, standardWrite, addProperties} = require('./seedUtils');
 
 function getWeaponData(){
     writeWeapons();
@@ -27,21 +27,7 @@ async function getWeapons(){
         }
         data[i].Damage = data[i].Damage.replace("*","");
 
-        if(data[i].Properties.includes("Unwieldy") || data[i].Properties.includes("Underpowered")){
-            data[i].HalfAttribute = "Brawn";
-        }
-        data[i].Finesse = data[i].Properties.includes("Finesse");
-        let index = data[i].Properties.indexOf("Accurate ");
-        let accurateVal = "";
-        if(index != -1){
-            index += 9;
-            while(data[i].Properties[index] && data[i].Properties[index] != "," && data[i].Properties[index] != " "){
-                accurateVal += data[i].Properties[index];
-                index += 1;
-            }
-        }
-        data[i].Accurate = accurateVal;
-
+        addProperties(data[i]);
 
         switch(data[i].Skill){
             case "Brawl":

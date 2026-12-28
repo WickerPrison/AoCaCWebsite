@@ -107,7 +107,7 @@ export default function CharacterSheet(){
                     {tab === tabOptions.STATS ? <StatsTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.INVENTORY ? <InventoryTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.TALENT_TREES ? <TalentTreesTab character={character} changeCharacter={changeCharacter}/> : null}
-                    {tab === tabOptions.INNATE ? <InnateTab character={character} changeField={changeField} changeCharacter={changeCharacter}/> : null}
+                    {tab === tabOptions.INNATE ? <InnateTab character={character} changeCharacter={changeCharacter}/> : null}
                     {tab === tabOptions.SCHOLARLY ? <ScholarlyTab character={character} changeCharacter={changeCharacter}/> : null}
                     {/* Hidden instead of removed on the other tabs, so that the spell is still there when the player comes back */}
                     {knowsSpellEffects(character) ? (

@@ -1,4 +1,5 @@
 import './attackDisplay.css';
+import getAttackProperties from '../../js/attackProperties';
 import CheckField from '../../components/checkField';
 import DamageToggle from '../../components/damageToggle';
 import OfficialIcon from '../../components/officialIcon';
@@ -27,6 +28,8 @@ export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, s
         : attack.name;
     const name = <>{attack.official ? <OfficialIcon/> : null} {text}</>;
 
+    const properties = getAttackProperties(attack);
+
     return (
         <div className="attack-row">
             <div className="attack-name">
@@ -43,7 +46,7 @@ export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, s
                 <div><dt>Crit</dt><dd>{attack.crit}</dd></div>
                 {attack.specialAttribute != "None" ? <div className="special-attribute"><dt>Special Attribute</dt><dd>{attack.specialAttribute}</dd></div> : null}
             </dl>
-            {attack.properties ? <div className="properties">{attack.properties}</div> : null}
+            {properties ? <div className="properties">{properties}</div> : null}
             {editButton ? <button type="button" className="btn btn-quiet edit-button" aria-label={`Edit ${attack.name}`} onClick={() => setEdit(attack)}>Edit</button> : null}
         </div>
     )

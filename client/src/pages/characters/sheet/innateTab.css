@@ -6,6 +6,14 @@
     line-height: inherit;
 }
 
+/* only there to switch off everything inside it at once, so it has no look of its own */
+#character-sheet .spell-choices{
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
 /* ---------- One With the Magicks: a dropdown with the chosen spell below it ---------- */
 #character-sheet .spell-choice{
     display: grid;
@@ -28,8 +36,39 @@
 }
 
 /* white, so that it stands out from the green card */
-#character-sheet .innate-card.is-known .checkbox:checked{
+#character-sheet .innate-card.is-known .checkbox:is(:checked, .show-check){
     border-color: var(--strong-ink);
     background: var(--strong-ink);
     color: var(--strong);
+}
+
+/* the roll button, or the note of a spell attack */
+#character-sheet .spell-roll{
+    padding: 1rem 1.25rem 0;
+}
+
+/* takes the button's place on a spell attack */
+#character-sheet .spell-note{
+    font-style: italic;
+}
+
+/* white on the green card, like the checked box */
+#character-sheet .spell-roll .btn{
+    background: var(--strong-ink);
+    color: var(--strong);
+}
+
+#character-sheet .spell-roll .btn:hover{
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+/* the last button stays at the bottom of the card, so that the buttons in a row line up */
+#character-sheet .innate-card{
+    display: flex;
+    flex-direction: column;
+}
+
+#character-sheet .innate-card p:has(+ .spell-roll:last-child){
+    margin-bottom: auto;
 }

@@ -16,22 +16,22 @@ function hasTalent({classes, talents}){
 }
 
 // The talent gives one Natural and one Developed spell from the other innate classes. Fundamentalist's spells aren't in innateSpells.
-export default function OneWithTheMagicks({character, changeField, classSpells}){
+export default function OneWithTheMagicks({character, changeField, classSpells, caster}){
     if(!hasTalent(character)) return null;
 
     return (
         <section className="tab-section">
             <h2>{talentName}</h2>
             <div className="innate-spells">
-                <SpellChoice tier="Natural" name="magicksNatural" value={character.magicksNatural} onChange={changeField} classSpells={classSpells}/>
-                <SpellChoice tier="Developed" name="magicksDeveloped" value={character.magicksDeveloped} onChange={changeField} classSpells={classSpells}/>
+                <SpellChoice tier="Natural" name="magicksNatural" value={character.magicksNatural} onChange={changeField} classSpells={classSpells} caster={caster}/>
+                <SpellChoice tier="Developed" name="magicksDeveloped" value={character.magicksDeveloped} onChange={changeField} classSpells={classSpells} caster={caster}/>
             </div>
         </section>
     );
 }
 
 // A dropdown of the spells that the character's own classes don't have, and the card of the chosen one
-function SpellChoice({tier, name, value, onChange, classSpells}){
+function SpellChoice({tier, name, value, onChange, classSpells, caster}){
     const names = innateSpells.filter(spell => spell.Tier === tier && !classSpells.includes(spell)).map(spell => spell.Name);
     const chosen = innateSpells.find(spell => spell.Name === value);
 
@@ -40,7 +40,7 @@ function SpellChoice({tier, name, value, onChange, classSpells}){
             <Field label={`${tier} Spell`}>
                 <NameSelect name={name} value={value} names={names} onChange={onChange}/>
             </Field>
-            {chosen ? <InnateSpellCard spell={chosen} isKnown/> : null}
+            {chosen ? <InnateSpellCard spell={chosen} isKnown caster={caster}/> : null}
         </div>
     );
 }

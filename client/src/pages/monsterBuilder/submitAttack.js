@@ -1,7 +1,7 @@
 import auth from '../../utils/auth';
 import getUrl from '../../utils/getUrl';
 
-export default async function SubmitAttack(evt, method, name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, finesse, halfAttribute, properties, makePublic, official, callback, _id=""){
+export default async function SubmitAttack(evt, method, name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, makePublic, official, callback, _id=""){
     evt.preventDefault();
 
     if(!name){
@@ -18,8 +18,12 @@ export default async function SubmitAttack(evt, method, name, skill, specialAttr
         range: range,
         crit: crit,
         accurate: accurate,
+        // An emptied box counts as 0
+        inaccurate: inaccurate || 0,
+        stamina: stamina || 0,
         finesse: finesse,
-        halfAttribute: halfAttribute,
+        underpowered: underpowered,
+        unwieldy: unwieldy,
         properties: properties,
         public: makePublic,
         official: official

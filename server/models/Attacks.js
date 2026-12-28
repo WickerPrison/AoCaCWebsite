@@ -34,12 +34,25 @@ const attackSchema = new Schema(
             type: Number,
             default: 0
         },
-        halfAttribute:{
-            type: String,
-            default: "None"
+        inaccurate:{
+            type: Number,
+            default: 0
+        },
+        // What it costs to make the attack
+        stamina:{
+            type: Number,
+            default: 0
         },
         finesse:{
             type:Boolean,
+            default: false
+        },
+        underpowered:{
+            type: Boolean,
+            default: false
+        },
+        unwieldy:{
+            type: Boolean,
             default: false
         },
         properties:{
