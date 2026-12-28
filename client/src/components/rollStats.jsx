@@ -1,6 +1,6 @@
 import './rollStats.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { chanceOfAtLeastOne, countDice, listDice, netChances, rollStats, spendResults } from '../js/diceStats';
+import { addAdvantageOnSuccess, chanceOfAtLeastOne, countDice, listDice, netChances, rollStats, spendResults } from '../js/diceStats';
 import CheckField from './checkField';
 import Picker from './checklist/picker';
 import ResultDie from './resultDie';
@@ -42,7 +42,9 @@ export default function RollStats({roll, onClose}){
     const rolled = useMemo(() => {
         return diceCount > 0 && diceCount <= MAX_DICE ? rollStats(roll) : null;
     }, [roll, diceCount]);
-    const stats = rolled ? spendResults(rolled, {conquests: spendConquests, calamities: spendCalamities}) : null;
+    const stats = rolled
+        ? addAdvantageOnSuccess(spendResults(rolled, {conquests: spendConquests, calamities: spendCalamities}), roll.advOnSuccess)
+        : null;
 
     const chances = stats ? netChances(stats, chart.type) : [];
     const highest = Math.max(...chances.map(({chance}) => chance));

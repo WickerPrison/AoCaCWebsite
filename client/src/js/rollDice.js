@@ -56,6 +56,8 @@ function rollDice(rollData){
     results.autoSuccess = Number(rollData.autoSuccess);
     results.autoAdvantage = Number(rollData.autoAdvantage);
     results.successes += results.autoSuccess;
+    // Only attacks with a mod for it have advOnSuccess
+    if(results.successes > 0) results.autoAdvantage += rollData.advOnSuccess || 0;
     results.advantage += results.autoAdvantage;
 
     return results;
