@@ -62,6 +62,10 @@ const attackSchema = new Schema(
             type: Boolean,
             default: false
         },
+        weaponParts:{
+            type: [String],
+            default: []
+        },
         public:{
             type: Boolean,
             default: true

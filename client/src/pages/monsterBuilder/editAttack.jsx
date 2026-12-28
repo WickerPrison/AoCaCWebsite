@@ -1,8 +1,10 @@
 import {skillsDict} from "../../js/skills";
+import weaponPartNames from '../../js/weaponPartNames';
 import auth from '../../utils/auth';
 import CheckField from '../../components/checkField';
 import DieInput from '../../components/dieInput';
 import Info from '../../components/info';
+import ToggleChips from './toggleChips';
 
 const attributes = ["None", "Agility", "Brawn", "Cunning", "Intellect", "Presence", "Willpower"];
 const damageAttributes = ["None", "Agility", "Brawn", "Cunning", "Intellect", "Presence", "Willpower"];
@@ -26,6 +28,11 @@ export default function EditAttack({getStates, privateOnly = false}){
         if(!data.official){
             data.setMakePublic(true); 
         }
+    }
+
+    function toggleWeaponPart(part){
+        const {weaponParts} = data;
+        data.setWeaponParts(weaponParts.includes(part) ? weaponParts.filter(x => x != part) : [...weaponParts, part]);
     }
 
     function selectField(label, value, setValue, options){
@@ -57,7 +64,9 @@ export default function EditAttack({getStates, privateOnly = false}){
                 <CheckField label="Finesse" checked={data.finesse} onChange={() => data.setFinesse(!data.finesse)}/>
                 <CheckField label="Underpowered" checked={data.underpowered} onChange={() => data.setUnderpowered(!data.underpowered)}/>
                 <CheckField label="Unwieldy" checked={data.unwieldy} onChange={() => data.setUnwieldy(!data.unwieldy)}/>
+                <CheckField label="Weapon" checked={data.isWeapon} onChange={() => data.setIsWeapon(!data.isWeapon)}/>
             </div>
+            {data.isWeapon ? <ToggleChips label="Weapon Parts" options={weaponPartNames} selected={data.weaponParts} onToggle={toggleWeaponPart}/> : null}
             <label className="field">Properties
                 <input type="text" value={data.properties} onChange={e => data.setProperties(e.target.value)}/>
             </label>

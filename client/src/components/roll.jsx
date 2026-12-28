@@ -55,6 +55,7 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, sta
         temp.monsterName = roll.monsterName;
         temp.monsterId = roll.monsterId;
         temp.staminaCost = roll.staminaCost;
+        temp.advOnSuccess = roll.advOnSuccess;
         // An attack goes back to the starting dice of its range, so that the dropdown and the dice still match
         if(roll.range) temp = addAttackRange(temp, roll.skill, roll.range, roll.encumbrance);
         update.updateRoll(temp);
@@ -108,6 +109,12 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, sta
                 <div className="roll-range">
                     <DieInput label="Encumbrance" value={roll.encumbrance} onChange={value => update.updateRoll(changeEncumbrance(roll, value))}/>
                     <span>Unwieldy: Disorient {Number(roll.encumbrance)} on a hit</span>
+                </div>
+            ) : null}
+            {/* Only attacks with a mod for it */}
+            {roll.advOnSuccess > 0 ? (
+                <div className="roll-range">
+                    <span>+{roll.advOnSuccess} automatic Advantage if the attack succeeds</span>
                 </div>
             ) : null}
             {canSpendStamina ? (

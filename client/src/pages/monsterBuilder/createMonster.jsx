@@ -247,7 +247,7 @@ export default function CreateMonster({editMonster, resetStateFunction = null}){
             </FormSection>
 
             <FormSection title="Attacks">
-                <AttackList attacks={attacks} setAttacks={setAttacks}/>
+                <AttackList entries={attacks} setEntries={setAttacks}/>
             </FormSection>
 
             <FormSection title="Scholarly Magic">

@@ -2,9 +2,13 @@ import { RollData} from '../../js/rollDice';
 import getAttackAttribute from '../../js/attackAttribute';
 import {startAttackRoll} from '../../js/attackRange';
 import getAttackProperties from '../../js/attackProperties';
+import getModdedAttack from '../../js/moddedAttack';
+import {getModsText} from '../../js/weaponSlots';
 import DamageToggle from '../../components/damageToggle';
 
-export default function MonsterAttack({attack, monster, setRoll, setShowRoll, monsterData}){
+export default function MonsterAttack({entry, monster, setRoll, setShowRoll, monsterData}){
+    const attack = getModdedAttack(entry);
+
     function attackRoll(){
         let skills = monster.skills;
         let attribute = getAttackAttribute(attack, monster).toLowerCase();
@@ -35,6 +39,7 @@ export default function MonsterAttack({attack, monster, setRoll, setShowRoll, mo
     }
     
     const properties = getAttackProperties(attack);
+    const modsText = getModsText(entry);
 
     return (
         <div className="attack-profile">
@@ -48,6 +53,7 @@ export default function MonsterAttack({attack, monster, setRoll, setShowRoll, mo
                 <div><dt>Crit</dt><dd>{attack.crit}</dd></div>
             </dl>
             {properties ? <div className="properties">{properties}</div> : null}
+            {modsText ? <div className="properties">Mods: {modsText}</div> : null}
         </div>
     )
 }

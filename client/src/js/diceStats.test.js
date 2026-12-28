@@ -4,7 +4,7 @@ import {RollData, rollDice} from './rollDice.js';
 import {
     DieDistribution, DiceDistribution, proficiencyStats, abilityStats, boostStats,
     challengeStats, difficultyStats, penaltyStats, rollStats, listDice, countDice, spendResults,
-    netChances, chanceOfAtLeastOne
+    addAdvantageOnSuccess, netChances, chanceOfAtLeastOne
 } from './diceStats.js';
 
 // In the order that rollDice rolls them.
@@ -341,5 +341,24 @@ describe('spendResults', () => {
         const spent = spendResults(roll, {conquests: true, calamities: true});
         assert.deepEqual(netChances(spent, 'advantage'), netChances(roll, 'advantage'));
         assert.deepEqual(tally(roll.outcomes), before);
+    });
+});
+
+describe('addAdvantageOnSuccess', () => {
+    // One success, one conquest that isn't a success until it's spent, and one failure
+    const roll = {posibilityCount: 3, outcomes: [
+        {count: 1, successes: 1, advantage: 0, conquests: 0, calamities: 0},
+        {count: 1, successes: 0, advantage: 0, conquests: 1, calamities: 0},
+        {count: 1, successes: -1, advantage: 0, conquests: 0, calamities: 0}
+    ]};
+    const getAdvantage = stats => stats.outcomes.map(outcome => outcome.advantage);
+
+    test('only adds to outcomes that succeed', () => {
+        assert.deepEqual(getAdvantage(addAdvantageOnSuccess(roll, 2)), [2, 0, 0]);
+        assert.deepEqual(getAdvantage(addAdvantageOnSuccess(roll)), [0, 0, 0]);
+    });
+
+    test('counts a success from a spent conquest', () => {
+        assert.deepEqual(getAdvantage(addAdvantageOnSuccess(spendResults(roll, {conquests: true}), 1)), [1, 1, 0]);
     });
 });

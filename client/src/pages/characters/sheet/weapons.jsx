@@ -1,40 +1,38 @@
 import {useState} from 'react';
 import Picker from '../../../components/checklist/picker';
 import AddAttacks from '../../monsterBuilder/addAttacks';
-import AttackDisplay from '../../monsterBuilder/attackDisplay';
+import AttackRows from '../../monsterBuilder/attackRows';
 import EditAttack from '../../monsterBuilder/editAttack';
 import useAttackFields from '../../monsterBuilder/useAttackFields';
 import getAttackRoll from '../../../js/attackRoll';
+import {addEntries} from '../../../js/attackEntries';
 import '../../../components/formFields.css';
 
 // The attacks this character uses, picked from the database or created here
 export default function Weapons({character, changeCharacter, openRoll}){
-    const {attacks} = character;
+    // Entries with an attack and its mods
+    const entries = character.attacks;
     const [creating, setCreating] = useState(false);
 
-    function setAttacks(attacks){
+    function setEntries(attacks){
         changeCharacter({attacks});
     }
 
+    function getRollProps(attack){
+        return {onRoll: () => openRoll(getAttackRoll(attack, character)), attacker: character};
+    }
+
     function addCreated(attack){
-        setAttacks([...attacks, attack]);
+        setEntries(addEntries(entries, [attack]));
         setCreating(false);
     }
 
     return (
         <section className="sheet weapons">
             <h2 className="sheet-cap">Weapons</h2>
-            {attacks.map(attack => (
-                <AttackDisplay
-                    key={attack._id}
-                    attack={attack}
-                    showToggle={false}
-                    onRoll={() => openRoll(getAttackRoll(attack, character))}
-                    attacker={character}
-                />
-            ))}
+            <AttackRows entries={entries} setEntries={setEntries} getRollProps={getRollProps}/>
             <div className="weapon-actions">
-                <AddAttacks attacks={attacks} setAttacks={setAttacks}/>
+                <AddAttacks onAdd={attacks => setEntries(addEntries(entries, attacks))}/>
                 <button type="button" className="btn btn-quiet" onClick={() => setCreating(true)}>Create Custom Attack</button>
             </div>
             {creating ? <NewAttack onCreated={addCreated} onClose={() => setCreating(false)}/> : null}

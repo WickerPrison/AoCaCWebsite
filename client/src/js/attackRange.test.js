@@ -66,6 +66,11 @@ describe('startAttackRoll', () => {
         assert.deepEqual([boost, penalty], [0, 0]);
     });
 
+    test('Accurate from mods adds more Boost dice', () => {
+        assert.equal(startAttackRoll(noDice, {skill: "Ranged", accurate: 1, modAccurate: 2}).boost, 3);
+        assert.equal(startAttackRoll(noDice, {skill: "Ranged", modAccurate: 2}).boost, 2);
+    });
+
     test('keeps the Stamina cost of the attack', () => {
         assert.equal(startAttackRoll(noDice, {skill: "Innate", stamina: 2}).staminaCost, 2);
         assert.equal(startAttackRoll(noDice, {skill: "Innate"}).staminaCost, 0);

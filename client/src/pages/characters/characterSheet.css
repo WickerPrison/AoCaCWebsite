@@ -358,13 +358,6 @@
     overflow-wrap: anywhere;
 }
 
-/* the options inside the popups */
-#character-sheet .picker .form-fields{
-    display: grid;
-    gap: 1.1rem;
-    padding: 1.1rem 1.25rem;
-}
-
 /* ---------- Weapons ---------- */
 #character-sheet .weapons > .attack-row{
     margin-inline: 1.25rem;

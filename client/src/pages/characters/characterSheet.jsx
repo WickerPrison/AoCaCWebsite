@@ -12,6 +12,7 @@ import ScholarlyTab from './sheet/scholarlyTab';
 import SpellBuilderTab from './sheet/spellBuilderTab';
 import cleanResistances from './sheet/cleanResistances';
 import {isBlankItem} from './sheet/blankItem';
+import {getSavedEntries} from '../../js/attackEntries';
 import {talentTrees} from '../../data/talentTrees';
 import './characterSheet.css';
 
@@ -74,7 +75,7 @@ export default function CharacterSheet(){
         if(toSave.name?.trim() === "") toSave.name = undefined;
         if(toSave.resistWeakArray) toSave.resistWeakArray = cleanResistances(toSave.resistWeakArray);
         // The page has the full attacks, but the character only stores links to them
-        if(toSave.attacks) toSave.attacks = toSave.attacks.map(attack => attack._id);
+        if(toSave.attacks) toSave.attacks = getSavedEntries(toSave.attacks);
         save(toSave);
     }
 

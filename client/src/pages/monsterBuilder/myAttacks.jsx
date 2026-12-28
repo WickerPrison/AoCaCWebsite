@@ -24,13 +24,15 @@ export default function MyAttacks(){
     const [underpowered, setUnderpowered] = useState(false);
     const [unwieldy, setUnwieldy] = useState(false);
     const [properties, setProperties] = useState("");
+    const [isWeapon, setIsWeapon] = useState(false);
+    const [weaponParts, setWeaponParts] = useState([]);
     const [makePublic, setMakePublic] = useState(true);
     const [official, setOfficial] = useState(false);
 
     function getStates(){
         return {
-            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, makePublic, official,
-            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setInaccurate, setStamina, setFinesse, setUnderpowered, setUnwieldy, setProperties, setMakePublic, setOfficial
+            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, isWeapon, weaponParts, makePublic, official,
+            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setInaccurate, setStamina, setFinesse, setUnderpowered, setUnwieldy, setProperties, setIsWeapon, setWeaponParts, setMakePublic, setOfficial
         }
     }
 
@@ -50,6 +52,8 @@ export default function MyAttacks(){
         setUnderpowered(attack.underpowered);
         setUnwieldy(attack.unwieldy);
         setProperties(attack.properties);
+        setIsWeapon(attack.isWeapon);
+        setWeaponParts(attack.weaponParts);
         setMakePublic(attack.public);
         setOfficial(attack.official);
     }
@@ -79,7 +83,7 @@ export default function MyAttacks(){
     },[])
     
     function updateAttack(evt){
-        SubmitAttack(evt, "PUT", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, makePublic, official, () => {setEditAttack(""); getData();}, editAttack);
+        SubmitAttack(evt, "PUT", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, isWeapon, weaponParts, makePublic, official, () => {setEditAttack(""); getData();}, editAttack);
     }
 
     async function deleteAttack(evt){

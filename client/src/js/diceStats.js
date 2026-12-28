@@ -151,6 +151,15 @@ function spendResults(roll, {conquests = false, calamities = false}){
     };
 }
 
+// A copy of a DiceDistribution where every outcome that succeeds has this much more advantage.
+// It goes after spendResults, because a spent conquest or calamity can decide whether the roll succeeds.
+function addAdvantageOnSuccess(roll, amount = 0){
+    return {
+        posibilityCount: roll.posibilityCount,
+        outcomes: roll.outcomes.map(outcome => outcome.successes > 0 ? {...outcome, advantage: outcome.advantage + amount} : outcome)
+    };
+}
+
 // The chance of each net total in a DiceDistribution, from lowest to highest. type is "successes" or "advantage".
 function netChances(roll, type){
     const counts = new Map();
@@ -171,5 +180,5 @@ function chanceOfAtLeastOne(roll, type){
 
 export {
     DieDistribution, DiceDistribution, proficiencyStats, abilityStats, boostStats, challengeStats, difficultyStats, penaltyStats,
-    rollStats, listDice, countDice, spendResults, netChances, chanceOfAtLeastOne
+    rollStats, listDice, countDice, spendResults, addAdvantageOnSuccess, netChances, chanceOfAtLeastOne
 }

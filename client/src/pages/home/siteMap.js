@@ -1,5 +1,3 @@
-import {showCharacters} from '../../utils/features';
-
 export const resources = [
     { link: "/DiceRoller", label: "Dice Roller" },
     { link: "/MonsterManual", label: "Monster Manual" },
@@ -9,7 +7,7 @@ export const resources = [
 ];
 
 export const characterCreation = [
-    ...(showCharacters ? [{ link: "/Characters", label: "Characters", loggedIn: true }] : []),
+    { link: "/Characters", label: "Characters", loggedIn: true },
     { link: "/Races", label: "Races" },
     { link: "/Abilities", label: "Abilities" },
     { link: "/TalentList", label: "Talent List" }

@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react"
+import weaponPartNames from '../../js/weaponPartNames';
 
 export default function ModTable({mods}){
-    const allParts = ["Blade", "Boss", "Dart", "Frame", "Grip", "Head", "Point"];
     let [sortedMods, setSortedMods] = useState([]);
     
     useEffect(() => {
         let modsArray = [];
-        for(let i = 0; i < allParts.length; i++){
-            let partObject = {name: allParts[i], descriptions: []}
+        for(let i = 0; i < weaponPartNames.length; i++){
+            let partObject = {name: weaponPartNames[i], descriptions: []}
             for(let j = 0; j < mods.length; j++){
-                if(mods[j].Parts.includes(allParts[i])){
+                if(mods[j].Parts.includes(weaponPartNames[i])){
                     partObject.descriptions.push(mods[j].Description);
                 }
             }

@@ -17,13 +17,15 @@ export default function useAttackFields(publicByDefault = true){
     const [underpowered, setUnderpowered] = useState(false);
     const [unwieldy, setUnwieldy] = useState(false);
     const [properties, setProperties] = useState("");
+    const [isWeapon, setIsWeapon] = useState(false);
+    const [weaponParts, setWeaponParts] = useState([]);
     const [makePublic, setMakePublic] = useState(publicByDefault);
     const [official, setOfficial] = useState(false);
 
     function getStates(){
         return {
-            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, makePublic, official,
-            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setInaccurate, setStamina, setFinesse, setUnderpowered, setUnwieldy, setProperties, setMakePublic, setOfficial
+            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, isWeapon, weaponParts, makePublic, official,
+            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setInaccurate, setStamina, setFinesse, setUnderpowered, setUnwieldy, setProperties, setIsWeapon, setWeaponParts, setMakePublic, setOfficial
         }
     }
 
@@ -42,12 +44,14 @@ export default function useAttackFields(publicByDefault = true){
         setUnderpowered(false);
         setUnwieldy(false);
         setProperties("");
+        setIsWeapon(false);
+        setWeaponParts([]);
         setMakePublic(publicByDefault);
     }
 
     // Saves the attack in the database, then passes the saved attack to onCreated
     function createAttack(evt, onCreated){
-        return SubmitAttack(evt, "POST", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, makePublic, official, onCreated);
+        return SubmitAttack(evt, "POST", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, isWeapon, weaponParts, makePublic, official, onCreated);
     }
 
     return {getStates, resetStates, createAttack};

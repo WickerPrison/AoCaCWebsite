@@ -1,4 +1,5 @@
 const {Schema, model} = require('mongoose');
+const attackEntrySchema = require('./AttackEntry');
 
 // The rules for a number on the character sheet: it starts at 0, is whole and is never below 0
 function wholeNumber(label){
@@ -228,11 +229,11 @@ const characterSchema = new Schema(
             default: []
         },
 
-        // Links to attacks in the database, both standard weapons and custom ones
-        attacks:[{
-            type: Schema.Types.ObjectId,
-            ref: "attack"
-        }],
+        // Links to attacks in the database, both standard weapons and custom ones, each with its own mods
+        attacks:{
+            type: [attackEntrySchema],
+            default: []
+        },
 
         // Only the names, because the severity and effects are in the critical injuries table.
         // The same injury can be in the list more than once.

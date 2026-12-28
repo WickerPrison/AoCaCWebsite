@@ -29,7 +29,7 @@ export default function MonsterPart({part, monster, monsterData, updateMethods})
                 {part.specialFeatures ? <div className="monster-line special-features"><strong>Special Features</strong> {part.specialFeatures}</div> : null}
             </div>
             <div className="attacks">
-                {part.attacks.map((attack, index) => <MonsterAttack key={index} attack={attack} monster={monster} setRoll={updateMethods.setRoll} setShowRoll={updateMethods.setShowRoll} monsterData={monsterData}/>)}
+                {part.attacks.map((entry, index) => <MonsterAttack key={index} entry={entry} monster={monster} setRoll={updateMethods.setRoll} setShowRoll={updateMethods.setShowRoll} monsterData={monsterData}/>)}
             </div>
         </div>
     )

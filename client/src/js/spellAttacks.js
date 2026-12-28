@@ -1,3 +1,5 @@
+import {createEntry} from './attackEntries.js';
+
 // The spells that a character has chosen, on the cards and in One With the Magicks
 function getChosenSpells({knownInnateSpells, magicksNatural, magicksDeveloped}){
     return [...knownInnateSpells, magicksNatural, magicksDeveloped];
@@ -19,6 +21,6 @@ export default function addSpellAttacks(changes, character, spellAttacks){
 
     // The added ones are taken out first too, so that an attack the character already had isn't there twice
     const changedIds = [...added, ...removed].map(attack => attack._id);
-    const others = character.attacks.filter(attack => !changedIds.includes(attack._id));
-    return {...changes, attacks: [...others, ...added]};
+    const others = character.attacks.filter(({attack}) => !changedIds.includes(attack._id));
+    return {...changes, attacks: [...others, ...added.map(createEntry)]};
 }

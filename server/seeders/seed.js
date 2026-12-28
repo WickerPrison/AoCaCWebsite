@@ -1,7 +1,7 @@
 const db = require('../config/connection');
 const {getWeapons} = require('../../data/weaponSeed');
 const {getAttacks} = require('../../data/attacksSeed');
-const {Attack} = require('../models');
+const {Attack, Character, Monster, Part} = require('../models');
 const cleanDB = require('./cleanDB');
 
 // Only one public attack can have a name, and official attacks go first. A player's public attack with that name becomes private.
@@ -13,6 +13,11 @@ async function makeRoom(name){
   attack.public = false;
   if(hasPrivateOne) attack.name = `${name} (old)`;
   await attack.save();
+}
+
+// Turns the Parts column of a weapon, such as "Blade, Grip", into a list. Weapons without parts have a dash there.
+function getWeaponParts(row){
+  return row.Parts.split(",").map(part => part.trim()).filter(part => part && part != "-");
 }
 
 // Adds an official attack, or updates the one that already has its name. The fields are the columns of a row in the sheet.
@@ -29,6 +34,7 @@ async function saveOfficialAttack(row, isWeapon){
   newAttack.public = true;
   newAttack.official = true;
   newAttack.isWeapon = isWeapon;
+  newAttack.weaponParts = isWeapon ? getWeaponParts(row) : [];
   await makeRoom(newAttack.name);
   await Attack.findOneAndUpdate({name: newAttack.name, public: true}, newAttack, {upsert: true});
 }
@@ -40,11 +46,23 @@ async function replaceHalfAttribute(){
   await Attack.collection.updateMany({halfAttribute: {$exists: true}}, {$unset: {halfAttribute: ""}});
 }
 
+// Characters, monsters and their parts used to have only links to attacks. Now each link is in an entry that has its mods too.
+// Does nothing once they're all changed.
+async function addAttackEntries(){
+  for(const model of [Character, Monster, Part]){
+    await model.collection.updateMany(
+      {attacks: {$type: "objectId"}},
+      [{$set: {attacks: {$map: {input: "$attacks", in: {attack: "$$this", mods: []}}}}}]
+    );
+  }
+}
+
 db.once('open', async () => {
   try {
     // Makes the database's own rules for attacks match the model
     await Attack.syncIndexes();
     await replaceHalfAttribute();
+    await addAttackEntries();
 
     let weapons = await getWeapons();
     let weaponTypes = ["brawl", "light", "heavy", "ranged"];
