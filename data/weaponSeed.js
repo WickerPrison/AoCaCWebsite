@@ -1,14 +1,9 @@
-const {getData, standardWrite} = require('./seedUtils');
+const {getData, standardWrite, addProperties} = require('./seedUtils');
 
 function getWeaponData(){
     writeWeapons();
     getWeaponMods();
     getWeaponProperties();
-}
-
-// The number of a property, such as "2" for "Accurate 2", or blank when the weapon doesn't have it
-function getPropertyValue(properties, name){
-    return properties.match(new RegExp(`\\b${name} (\\d+)`))?.[1] ?? "";
 }
 
 async function getWeapons(){
@@ -32,12 +27,7 @@ async function getWeapons(){
         }
         data[i].Damage = data[i].Damage.replace("*","");
 
-        data[i].Finesse = data[i].Properties.includes("Finesse");
-        data[i].Underpowered = data[i].Properties.includes("Underpowered");
-        data[i].Unwieldy = data[i].Properties.includes("Unwieldy");
-        data[i].Accurate = getPropertyValue(data[i].Properties, "Accurate");
-        data[i].Inaccurate = getPropertyValue(data[i].Properties, "Inaccurate");
-
+        addProperties(data[i]);
 
         switch(data[i].Skill){
             case "Brawl":

@@ -19,6 +19,8 @@ export default function MonsterAttack({attack, monster, setRoll, setShowRoll, mo
 
         let newRoll = new RollData();
         newRoll.monsterName = monster.name;
+        // Only the encounter builder has this, to know whose Stamina to spend
+        newRoll.monsterId = monsterData?.id;
         newRoll.name = monster.name + " " + attack.name;
         if(skillRanks > monster[attribute]){
             newRoll.ability = skillRanks;

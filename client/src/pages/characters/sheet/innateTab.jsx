@@ -29,7 +29,7 @@ function getAvailableSpells(classes){
 export default function InnateTab({character, changeCharacter}){
     const spells = getAvailableSpells(character.classes);
     const known = character.knownInnateSpells;
-    const {openRoll, rollPopup} = useRollPopup(spendStamina);
+    const {openRoll, rollPopup} = useRollPopup(character, changeCharacter);
     const {spellAttacks, hasFailed} = useSpellAttacks();
 
     // Choosing a spell also gives the character its spell attack, if it has one
@@ -39,10 +39,6 @@ export default function InnateTab({character, changeCharacter}){
 
     function toggleKnown(name){
         changeSpells({knownInnateSpells: known.includes(name) ? known.filter(other => other !== name) : [...known, name]});
-    }
-
-    function spendStamina(cost){
-        changeCharacter({stamina: Math.max(0, character.stamina - cost)});
     }
 
     // What a card needs for its roll button. Only the spells that the character knows get it.

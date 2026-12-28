@@ -42,12 +42,8 @@
     color: var(--strong);
 }
 
-/* the roll button, with the box for spending Stamina next to it */
+/* the roll button, or the note of a spell attack */
 #character-sheet .spell-roll{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .6rem 1rem;
     padding: 1rem 1.25rem 0;
 }
 

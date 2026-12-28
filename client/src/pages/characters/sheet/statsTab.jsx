@@ -8,7 +8,7 @@ import useRollPopup from './useRollPopup';
 
 // The Stats tab of the character sheet
 export default function StatsTab({character, changeField, changeCharacter}){
-    const {openRoll, rollPopup} = useRollPopup();
+    const {openRoll, rollPopup} = useRollPopup(character, changeCharacter);
 
     return (
         <>

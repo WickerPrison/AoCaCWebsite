@@ -2,16 +2,20 @@ import './roll.css';
 import { useEffect, useState, useRef } from 'react';
 import { ResultData, RollData, rollDice, upgradeRoll } from '../js/rollDice';
 import {addAttackRange, changeEncumbrance, changeRange, getRangeOptions} from '../js/attackRange';
+import CheckField from './checkField';
 import DieInput from './dieInput';
 import RollResults from './rollResults';
 import RollStats from './rollStats';
 
-// onRoll is optional, and runs each time the player presses Roll Dice
-export default function Roll({roll, update, fixedCard=false, initStuff=null, onRoll}){
+// stamina is what the attacker has left, and setStamina changes it. Without them, an attack or spell that costs Stamina has no box for it.
+export default function Roll({roll, update, fixedCard=false, initStuff=null, stamina, setStamina}){
     let [results, setResults] = useState(new ResultData());
     let [d10val, setd10val] = useState('-');
     let [useForInit, setUseForInit] = useState(false);
     let [showStats, setShowStats] = useState(false);
+    let [spendsStamina, setSpendsStamina] = useState(true);
+
+    const canSpendStamina = setStamina && roll.staminaCost > 0;
 
     // The popup also closes with Escape, unless Escape is closing the stats that are open over it
     useEffect(() => {
@@ -28,7 +32,7 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, onR
     }
 
     function performRoll(){
-        onRoll?.();
+        if(canSpendStamina && spendsStamina) setStamina(Math.max(0, stamina - roll.staminaCost));
         setResults(new ResultData());
         setTimeout(() => {
             let results = rollDice(roll);
@@ -48,6 +52,9 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, onR
         temp = new RollData();
         temp.name = roll.name;
         temp.index = roll.index;
+        temp.monsterName = roll.monsterName;
+        temp.monsterId = roll.monsterId;
+        temp.staminaCost = roll.staminaCost;
         // An attack goes back to the starting dice of its range, so that the dropdown and the dice still match
         if(roll.range) temp = addAttackRange(temp, roll.skill, roll.range, roll.encumbrance);
         update.updateRoll(temp);
@@ -101,6 +108,11 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, onR
                 <div className="roll-range">
                     <DieInput label="Encumbrance" value={roll.encumbrance} onChange={value => update.updateRoll(changeEncumbrance(roll, value))}/>
                     <span>Unwieldy: Disorient {Number(roll.encumbrance)} on a hit</span>
+                </div>
+            ) : null}
+            {canSpendStamina ? (
+                <div className="roll-range">
+                    <CheckField label={`Spend ${roll.staminaCost} Stamina when I roll (${stamina} left)`} checked={spendsStamina} onChange={() => setSpendsStamina(!spendsStamina)}/>
                 </div>
             ) : null}
             <div className="input-box">

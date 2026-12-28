@@ -33,11 +33,11 @@ export function addAttackRange(roll, skill, range = "Engaged", encumbrance){
     return {...roll, skill, range, encumbrance, ...getStartingDice({skill, range, encumbrance})};
 }
 
-// Adds what the attack itself decides, for characters and monsters: the dice from its properties and the starting range.
+// Adds what the attack itself decides, for characters and monsters: the dice from its properties, its Stamina cost and the starting range.
 // How much an Unwieldy item weighs isn't saved, so it starts at 1.
 export function startAttackRoll(roll, attack){
     // Most standard weapons have no number for Accurate and Inaccurate at all
-    const withProperties = {...roll, boost: attack.accurate || 0, penalty: attack.inaccurate || 0};
+    const withProperties = {...roll, boost: attack.accurate || 0, penalty: attack.inaccurate || 0, staminaCost: attack.stamina || 0};
     return addAttackRange(withProperties, attack.skill, "Engaged", attack.unwieldy ? 1 : undefined);
 }
 

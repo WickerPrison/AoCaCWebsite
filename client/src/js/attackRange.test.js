@@ -66,6 +66,11 @@ describe('startAttackRoll', () => {
         assert.deepEqual([boost, penalty], [0, 0]);
     });
 
+    test('keeps the Stamina cost of the attack', () => {
+        assert.equal(startAttackRoll(noDice, {skill: "Innate", stamina: 2}).staminaCost, 2);
+        assert.equal(startAttackRoll(noDice, {skill: "Innate"}).staminaCost, 0);
+    });
+
     test('Unwieldy upgrades the difficulty once more for each Encumbrance', () => {
         const roll = startAttackRoll(noDice, {skill: "Brawl", unwieldy: true});
         assert.deepEqual([roll.encumbrance, roll.difficulty, roll.challenge], [1, 0, 2]);

@@ -215,6 +215,13 @@ export default function EncounterBuilder(){
         setMonsters([...monsters, newMonster])
     }
 
+    // The monster whose attack is in the dice roller
+    const rollingMonster = monsters.find(monster => monster.id == roll.monsterId);
+
+    function setRollingStamina(stamina){
+        updateMethods.updateMonster({...rollingMonster, stamina});
+    }
+
     const damagedMonster = monsters.find(monster => monster.id == damagedId);
 
     return (
@@ -244,7 +251,7 @@ export default function EncounterBuilder(){
                     <button id="add-monster" className="btn" onClick={() => addNewMonster(currentMonster)}>+ Add Monster</button>
                 </div>
             </div>
-            {showRoll ? <Roll roll={roll} fixedCard={true} update={updateRollMethods} initStuff={{initData: initData, initEntries: initEntries, setInitEntries: setInitEntries}}/>:null}
+            {showRoll ? <Roll roll={roll} fixedCard={true} update={updateRollMethods} initStuff={{initData: initData, initEntries: initEntries, setInitEntries: setInitEntries}} stamina={rollingMonster?.stamina} setStamina={rollingMonster ? setRollingStamina : undefined}/>:null}
             {damagedMonster ? <DamagePopup monsterData={damagedMonster} updateMonster={updateMethods.updateMonster} onClose={() => setDamagedId(null)}/> : null}
             <footer></footer>
         </main>

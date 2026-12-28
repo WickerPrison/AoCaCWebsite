@@ -1,8 +1,10 @@
-const {getData} = require('./seedUtils');
+const {getData, addProperties} = require('./seedUtils');
 
 // The attacks that aren't weapons, such as spell attacks
 async function getAttacks(){
-    return await getData("Attacks");
+    const attacks = await getData("Attacks");
+    attacks.forEach(addProperties);
+    return attacks;
 }
 
 module.exports = {getAttacks};
