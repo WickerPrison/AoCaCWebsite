@@ -49,6 +49,12 @@
     align-self: start;
 }
 
+div.edit-button{
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+}
+
 @media (max-width: 768px){
     .attack-row{
         grid-template-columns: 1fr auto;

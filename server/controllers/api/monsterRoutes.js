@@ -230,7 +230,7 @@ router.delete('/attack/:id', authMiddleware, requireLogin, async (req, res) => {
         await Attack.deleteOne({_id: attack._id});
         await Monster.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
         await Part.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
-        await Character.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
+        await Character.updateMany({"attacks.attack": attack._id}, {$pull: {attacks: {attack: attack._id}}});
         res.json("Deleted");
     }
     catch(err){

@@ -371,6 +371,13 @@
     border-bottom: 1px solid var(--rule);
 }
 
+/* Weapons that can't have mods keep the space of the Mods button, so that the columns line up */
+@media (min-width: 769px){
+    #character-sheet .weapons > .attack-row{
+        grid-template-columns: minmax(12rem, 1fr) 2.4fr 9rem;
+    }
+}
+
 #character-sheet .weapon-actions{
     display: flex;
     flex-wrap: wrap;

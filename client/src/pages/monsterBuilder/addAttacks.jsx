@@ -68,10 +68,12 @@ const sortOptions = [
 ];
 
 
-export default function AddAttacks({attacks, setAttacks}){
+// A button that opens a list of every attack to tick the ones to add. onAdd gets them when the player clicks Add.
+export default function AddAttacks({onAdd}){
     const [showMenu, setShowMenu] = useState(false);
     const [allAttacks, setAllAttacks] = useState([]);
     const [displayAttacks, setDisplayAttacks] = useState([]);
+    const [picked, setPicked] = useState([]);
 
     async function getAttacks() {
         if(showMenu) return;
@@ -88,6 +90,7 @@ export default function AddAttacks({attacks, setAttacks}){
 
             setAllAttacks(data);
             setDisplayAttacks(data);
+            setPicked([]);
             setShowMenu(true);
         }
         catch(err){
@@ -95,18 +98,23 @@ export default function AddAttacks({attacks, setAttacks}){
         }
     };
 
+    function addPicked(){
+        onAdd(picked);
+        setShowMenu(false);
+    }
+
     return (
         <div className="form-actions">
-            <button type="button" className="btn" onClick={getAttacks}>Add/Remove Attacks</button>
+            <button type="button" className="btn" onClick={getAttacks}>Add Attacks</button>
             {showMenu ? 
-                <Picker title="Attacks" onClose={() => setShowMenu(false)}>
+                <Picker title="Add Attacks" onClose={() => setShowMenu(false)} actions={<button type="button" className="btn btn-main" disabled={picked.length === 0} onClick={addPicked}>Add</button>}>
                     <Filters 
                         input={allAttacks} 
                         setOutput={setDisplayAttacks} 
                         filterArray={filterArray} 
                         sortArray={sortOptions}/>
                     <div className="picker-list">
-                        {displayAttacks.map(attack => <AttackDisplay key={attack._id} attack={attack} addedAttacks={attacks} setAddedAttacks={setAttacks}/>)}
+                        {displayAttacks.map(attack => <AttackDisplay key={attack._id} attack={attack} addedAttacks={picked} setAddedAttacks={setPicked}/>)}
                     </div>
                 </Picker>
             :null}

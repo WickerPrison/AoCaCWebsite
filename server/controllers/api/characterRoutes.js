@@ -26,11 +26,15 @@ function getChanges(body){
     return Object.fromEntries(editableFields.filter(name => name in body).map(name => [name, body[name]]));
 }
 
+function getAttackIds(entries){
+    return entries.map(({attack}) => attack);
+}
+
 // True if the character would gain a private attack that belongs to someone else
-async function addsPrivateAttack(attackIds, user, characterId){
+async function addsPrivateAttack(entries, user, characterId){
     const character = await Character.findOne({_id: characterId, owner: user._id});
     return Boolean(await Attack.exists({
-        _id: {$in: attackIds, $nin: character?.attacks ?? []},
+        _id: {$in: getAttackIds(entries), $nin: getAttackIds(character?.attacks ?? [])},
         public: false,
         username: {$ne: user.username}
     }));
@@ -58,11 +62,13 @@ router.post('/', authMiddleware, requireLogin, async (req, res) => {
 
 router.get('/:id', authMiddleware, requireLogin, async (req, res) => {
     try{
-        const character = await Character.findOne({_id: req.params.id, owner: req.user._id}).populate('attacks');
+        const character = await Character.findOne({_id: req.params.id, owner: req.user._id}).populate('attacks.attack');
         if(!character){
             res.status(404).json("Character not found");
             return;
         }
+        // An entry is no use if its attack was deleted
+        character.attacks = character.attacks.filter(({attack}) => attack);
         res.json(character);
     }
     catch(err){

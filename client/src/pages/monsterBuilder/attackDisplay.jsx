@@ -4,7 +4,7 @@ import CheckField from '../../components/checkField';
 import DamageToggle from '../../components/damageToggle';
 import OfficialIcon from '../../components/officialIcon';
 
-export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, showToggle=true, editButton=false, setEdit, onRoll, attacker}){
+export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, showToggle=true, editButton=false, setEdit, onRoll, attacker, modsText = "", onEditMods, onRemove}){
 
     function isAdded(){
         return addedAttacks.findIndex(x => x._id == attack._id) >= 0
@@ -47,6 +47,13 @@ export default function  AttackDisplay({attack, addedAttacks, setAddedAttacks, s
                 {attack.specialAttribute != "None" ? <div className="special-attribute"><dt>Special Attribute</dt><dd>{attack.specialAttribute}</dd></div> : null}
             </dl>
             {properties ? <div className="properties">{properties}</div> : null}
+            {modsText ? <div className="properties">Mods: {modsText}</div> : null}
+            {onEditMods || onRemove ? (
+                <div className="edit-button">
+                    {onEditMods ? <button type="button" className="btn btn-quiet" aria-label={`Mods for ${attack.name}`} onClick={onEditMods}>Mods</button> : null}
+                    {onRemove ? <button type="button" className="btn btn-quiet" aria-label={`Remove ${attack.name}`} onClick={onRemove}>✕</button> : null}
+                </div>
+            ) : null}
             {editButton ? <button type="button" className="btn btn-quiet edit-button" aria-label={`Edit ${attack.name}`} onClick={() => setEdit(attack)}>Edit</button> : null}
         </div>
     )

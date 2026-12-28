@@ -74,7 +74,7 @@ export default function CharacterSheet(){
         if(toSave.name?.trim() === "") toSave.name = undefined;
         if(toSave.resistWeakArray) toSave.resistWeakArray = cleanResistances(toSave.resistWeakArray);
         // The page has the full attacks, but the character only stores links to them
-        if(toSave.attacks) toSave.attacks = toSave.attacks.map(attack => attack._id);
+        if(toSave.attacks) toSave.attacks = toSave.attacks.map(({attack, mods}) => ({attack: attack._id, mods}));
         save(toSave);
     }
 

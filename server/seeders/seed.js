@@ -1,7 +1,7 @@
 const db = require('../config/connection');
 const {getWeapons} = require('../../data/weaponSeed');
 const {getAttacks} = require('../../data/attacksSeed');
-const {Attack} = require('../models');
+const {Attack, Character} = require('../models');
 const cleanDB = require('./cleanDB');
 
 // Only one public attack can have a name, and official attacks go first. A player's public attack with that name becomes private.
@@ -46,11 +46,21 @@ async function replaceHalfAttribute(){
   await Attack.collection.updateMany({halfAttribute: {$exists: true}}, {$unset: {halfAttribute: ""}});
 }
 
+// Characters used to have only links to attacks, and now each link is in an entry that has its mods too.
+// Does nothing once they're all changed.
+async function addAttackEntries(){
+  await Character.collection.updateMany(
+    {attacks: {$type: "objectId"}},
+    [{$set: {attacks: {$map: {input: "$attacks", in: {attack: "$$this", mods: []}}}}}]
+  );
+}
+
 db.once('open', async () => {
   try {
     // Makes the database's own rules for attacks match the model
     await Attack.syncIndexes();
     await replaceHalfAttribute();
+    await addAttackEntries();
 
     let weapons = await getWeapons();
     let weaponTypes = ["brawl", "light", "heavy", "ranged"];
