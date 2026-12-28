@@ -43,7 +43,7 @@ export default function MonsterPart({setParts, thisPart}){
                 setWeakResist={output => updatePart("weakResist", output)}
             />
             <h3>Attacks</h3>
-            <AttackList attacks={thisPart.attacks} setAttacks={output => updatePart("attacks", output)}/>
+            <AttackList entries={thisPart.attacks} setEntries={output => updatePart("attacks", output)}/>
         </div>
     )
 }

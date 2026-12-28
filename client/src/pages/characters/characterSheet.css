@@ -358,24 +358,10 @@
     overflow-wrap: anywhere;
 }
 
-/* the options inside the popups */
-#character-sheet .picker .form-fields{
-    display: grid;
-    gap: 1.1rem;
-    padding: 1.1rem 1.25rem;
-}
-
 /* ---------- Weapons ---------- */
 #character-sheet .weapons > .attack-row{
     margin-inline: 1.25rem;
     border-bottom: 1px solid var(--rule);
-}
-
-/* Weapons that can't have mods keep the space of the Mods button, so that the columns line up */
-@media (min-width: 769px){
-    #character-sheet .weapons > .attack-row{
-        grid-template-columns: minmax(12rem, 1fr) 2.4fr 9rem;
-    }
 }
 
 #character-sheet .weapon-actions{

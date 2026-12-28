@@ -85,6 +85,13 @@
     gap: 1.1rem;
 }
 
+/* the fields inside a popup */
+.picker .form-fields{
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.1rem 1.25rem;
+}
+
 /* ---------- Options that are on or off ---------- */
 :is(#monster-builder, .form-fields) .toggle-chips{
     display: flex;

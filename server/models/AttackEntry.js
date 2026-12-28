@@ -20,7 +20,7 @@ function hasOnePerSlot(mods){
     return new Set(mods.map(({slot}) => slot)).size === mods.length;
 }
 
-// One attack that a character has. Two entries can link to the same attack and have different mods.
+// One attack that a character, a monster or a monster's part has. Two entries can link to the same attack and have different mods.
 const attackEntrySchema = new Schema(
     {
         attack:{

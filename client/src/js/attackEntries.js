@@ -8,3 +8,8 @@ export function createEntry(attack){
 export function addEntries(entries, attacks){
     return [...entries, ...attacks.map(createEntry)];
 }
+
+// What gets saved: only the link to each attack, with its mods
+export function getSavedEntries(entries){
+    return entries.map(({attack, mods}) => ({attack: attack._id, mods}));
+}

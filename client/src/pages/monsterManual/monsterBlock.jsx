@@ -177,7 +177,7 @@ export default function MonsterBlock({monster, updateMethods, monsterData, showE
             ? (<>
                 <h3 className="monster-subheading">Attacks</h3>
                 <div className="attacks">
-                    {monster.attacks.map((attack, index) => <MonsterAttack key={index} attack={attack} monster={monster} setRoll={updateMethods.setRoll} setShowRoll={updateMethods.setShowRoll} monsterData={monsterData}/>)}
+                    {monster.attacks.map((entry, index) => <MonsterAttack key={index} entry={entry} monster={monster} setRoll={updateMethods.setRoll} setShowRoll={updateMethods.setShowRoll} monsterData={monsterData}/>)}
                 </div>
             </>) : null}
 

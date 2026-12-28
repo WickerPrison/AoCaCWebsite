@@ -1,6 +1,6 @@
 import {describe, test} from 'node:test';
 import assert from 'node:assert/strict';
-import {addEntries} from './attackEntries.js';
+import {addEntries, getSavedEntries} from './attackEntries.js';
 
 const longsword = {_id: "1", name: "Longsword"};
 const dagger = {_id: "2", name: "Dagger"};
@@ -13,5 +13,11 @@ describe("addEntries", () => {
             {attack: longsword, mods: []},
             {attack: dagger, mods: []}
         ]);
+    });
+});
+
+describe("getSavedEntries", () => {
+    test("keeps the mods and only the id of the attack", () => {
+        assert.deepEqual(getSavedEntries([vicious]), [{attack: "1", mods: [{slot: "Blade", mod: "Vicious +1"}]}]);
     });
 });

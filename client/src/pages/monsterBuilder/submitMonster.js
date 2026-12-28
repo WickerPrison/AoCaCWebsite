@@ -1,5 +1,6 @@
 import auth from '../../utils/auth';
 import getUrl from '../../utils/getUrl';
+import {getSavedEntries} from '../../js/attackEntries';
 import {getAbilityName, hasNumber, isValidNumber} from '../../js/numberedAbilities';
 
 export default async function SubmitMonster(evt, data, resetStates, monsterId = null){
@@ -54,7 +55,7 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
             resistWeakArray: part.weakResist,
             resistances,
             weaknesses,
-            attacks: part.attacks.map(attack => attack._id),
+            attacks: getSavedEntries(part.attacks),
             specialFeatures: part.specialFeatures
         }
     }
@@ -127,18 +128,13 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
         return outputString;
     }
 
-    function formatAttackIds(){
-        let outputArray = [];
+    function formatAttacks(){
         data.attacks.sort((A, B) => {
-            let a = A.name.toLowerCase();
-            let b = B.name.toLowerCase();
+            let a = A.attack.name.toLowerCase();
+            let b = B.attack.name.toLowerCase();
             return a.localeCompare(b);
         });
-
-        for(let i = 0; i < data.attacks.length; i++){
-            outputArray.push(data.attacks[i]._id);
-        }
-        return outputArray;
+        return getSavedEntries(data.attacks);
     }
 
     let output = {
@@ -166,7 +162,7 @@ export default async function SubmitMonster(evt, data, resetStates, monsterId = 
         resistWeakArray: data.weakResist,
         resistances: resistancesAndWeaknesses[0],
         weaknesses: resistancesAndWeaknesses[1],
-        attacks: formatAttackIds(),
+        attacks: formatAttacks(),
         spells: data.spells,
         talents: data.talents.map(talent => ({Name:talent.Name, ranks:talent.ranks})),
         abilities: data.abilities.map(getAbilityName),

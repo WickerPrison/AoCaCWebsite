@@ -55,6 +55,13 @@ div.edit-button{
     gap: .5rem;
 }
 
+/* Attacks that can't have mods keep the space of the Mods button, so that the columns line up */
+@media (min-width: 769px){
+    .attack-row:has(div.edit-button){
+        grid-template-columns: minmax(12rem, 1fr) 2.4fr 9rem;
+    }
+}
+
 @media (max-width: 768px){
     .attack-row{
         grid-template-columns: 1fr auto;

@@ -1,4 +1,5 @@
 const {Schema, model} = require('mongoose');
+const attackEntrySchema = require('./AttackEntry');
 const {attackSchema} = require('./Attacks');
 const {monsterPartsSchema} = require('./MonsterParts');
 
@@ -101,10 +102,10 @@ const monsterSchema = new Schema(
         weaknesses:{
             type:String
         },
-        attacks:[{
-            type: Schema.Types.ObjectId,
-            ref: "attack"
-        }],
+        attacks:{
+            type: [attackEntrySchema],
+            default: []
+        },
         spells:{
             type: [String],
             default: [],

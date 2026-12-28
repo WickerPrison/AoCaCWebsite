@@ -2,16 +2,29 @@ const router = require('express').Router();
 const {User, Attack, Monster, Part, Character} = require('../../models');
 const { authMiddleware, requireLogin } = require('../../Utils/auth');
 
+// Runs a search for monsters and puts the full attacks in the entries of the monsters and their parts
+async function findWithAttacks(query){
+    const monsters = await query.populate([
+        {path: 'attacks.attack'},
+        {path: 'parts', populate: {path: 'attacks.attack'}}
+    ]);
+    // An entry is no use if its attack was deleted
+    for(const owner of monsters.flatMap(monster => [monster, ...monster.parts])){
+        owner.attacks = owner.attacks.filter(({attack}) => attack);
+    }
+    return monsters;
+}
+
 router.get("/", authMiddleware, async (req, res) => {
     let monsters;
     if(req.user){
-        monsters = await Monster.find().or([{public: true}, {username: req.user.username}]).populate('attacks').populate({path:'parts', populate:{path:'attacks'}}).catch(err => {
+        monsters = await findWithAttacks(Monster.find().or([{public: true}, {username: req.user.username}])).catch(err => {
             console.log(err);
             res.json(err);
         });
     }
     else{
-        monsters = await Monster.find({public: true}).populate('attacks').populate({path:'parts', populate:{path:'attacks'}}).catch(err => {
+        monsters = await findWithAttacks(Monster.find({public: true})).catch(err => {
             console.log(err);
             res.json(err);
         });
@@ -39,11 +52,12 @@ function getFields(model, body, user, oldDoc = null){
 async function addsPrivateAttack(body, user, oldMonster = null){
     if(user.isAdmin) return false;
 
-    const ids = [body, ...(body.parts || [])].flatMap(entry => entry.attacks || []);
+    const getAttackIds = owners => owners.flatMap(owner => owner.attacks || []).map(({attack}) => attack);
+    const ids = getAttackIds([body, ...(body.parts || [])]);
     let oldIds = [];
     if(oldMonster){
         const oldParts = await Part.find({_id: {$in: oldMonster.parts}});
-        oldIds = [oldMonster, ...oldParts].flatMap(entry => entry.attacks);
+        oldIds = getAttackIds([oldMonster, ...oldParts]);
     }
     return Boolean(await Attack.exists({
         _id: {$in: ids, $nin: oldIds},
@@ -109,7 +123,7 @@ router.put('/', authMiddleware, requireLogin, async (req, res) => {
             removedParts = oldParts.filter(id => !update.parts.includes(id));
         }
 
-        const monster = await Monster.findByIdAndUpdate(oldMonster._id, {$set: update}, {new: true});
+        const monster = await Monster.findByIdAndUpdate(oldMonster._id, {$set: update}, {new: true, runValidators: true});
         await deleteParts(removedParts);
         res.json(monster);
     }
@@ -228,9 +242,9 @@ router.delete('/attack/:id', authMiddleware, requireLogin, async (req, res) => {
         }
 
         await Attack.deleteOne({_id: attack._id});
-        await Monster.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
-        await Part.updateMany({attacks: attack._id}, {$pull: {attacks: attack._id}});
-        await Character.updateMany({"attacks.attack": attack._id}, {$pull: {attacks: {attack: attack._id}}});
+        for(const model of [Monster, Part, Character]){
+            await model.updateMany({"attacks.attack": attack._id}, {$pull: {attacks: {attack: attack._id}}});
+        }
         res.json("Deleted");
     }
     catch(err){
@@ -249,12 +263,12 @@ router.get('/encounterBuilder', authMiddleware, async (req, res) => {
         data.encounterData = user.encounterData;
         data.initiativeTracker = user.initiativeTracker;
 
-        monsters = await Monster.find().or([{public: true}, {username: req.user.username}]).populate('attacks').populate({path:'parts', populate:{path:'attacks'}}).catch(err => {
+        monsters = await findWithAttacks(Monster.find().or([{public: true}, {username: req.user.username}])).catch(err => {
             res.json(err);
         });
     }
     else{
-        monsters = await Monster.find({public: true}).populate('attacks').populate({path:'parts', populate:{path:'attacks'}}).catch(err => {
+        monsters = await findWithAttacks(Monster.find({public: true})).catch(err => {
             res.json(err);
         });
     }
@@ -284,7 +298,7 @@ router.put('/encounterBuilder', authMiddleware, async (req, res) => {
 
 router.get("/myMonsters/:username", authMiddleware, async (req, res) => {
     try{
-        res.json(await Monster.find(ownedBy(req)).populate('attacks').populate({path:'parts', populate:{path:'attacks'}}).sort("name"));
+        res.json(await findWithAttacks(Monster.find(ownedBy(req)).sort("name")));
     }
     catch(err){
         res.json(err);
