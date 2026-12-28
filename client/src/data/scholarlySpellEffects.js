@@ -324,6 +324,17 @@ export const spellEffects = {
 			"Description": "This spell must target a piece of equipment made of metal. The creature wearing or holding it takes 1 damage (ignoring Damage Reduction) at the beginning of each of their turns (Fire if item is heated, Cold if item is cooled) they choose to hold or wear it. Add 1 Penalty die to all checks made that involve the item. Any given item an only be affected by one node of this spell effect at any time."
 		},
 		{
+			"Name": "Continual Damage",
+			"Tier": "Adept",
+			"Duration": "Instantaneous",
+			"Difficulty": "1",
+			"Upgrades": "0",
+			"Penalty": "0",
+			"SpecialModifier": "",
+			"Modifier": "Increase Difficulty by 1",
+			"Description": "Inflict the Poisoned 1 Condition, or any condition from the Damage Over Time Table that is associated with a damage type that you can cast using the Damage spell effect at value 1. For each additional node of this spell effect, increase the value of a chosen condition by 1, or inflict an another condition available to you at value 1."
+		},
+		{
 			"Name": "Influence Emotions",
 			"Tier": "Adept",
 			"Duration": "2 turns",
