@@ -5,7 +5,7 @@ import getUrl from '../../utils/getUrl';
 import {innateSpells} from '../../data/innateSpells';
 import {fundamentalistSpells} from '../../data/fundamentalist';
 
-const innateClasses = ["Channeler", "Druid", "Sage", "Shapeshifter"];
+const innateClasses = ["Channeler", "Cultist", "Druid", "Sage", "Shapeshifter"];
 
 export default function InnateSpells({currentClass}) {
     let [spells, setSpells] = useState([]);

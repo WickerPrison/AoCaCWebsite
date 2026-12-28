@@ -112,6 +112,34 @@ export const talentTrees = [
 		]
 	},
 	{
+		"Name": "Paladin",
+		"ClassSkills": "Cool, Leadership, Lore, Vigilance",
+		"Field": "Combat",
+		"FieldSkills": "Athletics, Brawl, Coordination, Discipline, Heavy Weapons, Light Weapons, Ranged, Resilience",
+		"Talents": [
+			"Toughened",
+			"Grit",
+			"Focused Strike: Brawn",
+			"Called to Serve",
+			"Grit",
+			"Durable",
+			"Toughened",
+			"Building Vengeance",
+			"Rapid Reaction",
+			"Coordinated Assault",
+			"Inspiring Rhetoric",
+			"Lay On Hands",
+			"Aura of Courage",
+			"Rapid Reaction",
+			"Inspiring Rhetoric (Improved)",
+			"Prayer for Sanction",
+			"Dedication",
+			"Armor Master",
+			"Sanctioned Smite",
+			"Patron's Bulwark"
+		]
+	},
+	{
 		"Name": "Soldier",
 		"ClassSkills": "Athletics, Discipline, Light Weapons, Vigilance",
 		"Field": "Combat",
@@ -224,6 +252,34 @@ export const talentTrees = [
 		]
 	},
 	{
+		"Name": "Monk",
+		"ClassSkills": "Athletics, Brawl, Coordination, Discipline",
+		"Field": "Utility",
+		"FieldSkills": "Athletics, Insight, Nature, Light Weapons, Perception, Resilience, Survival, Vigilance",
+		"Talents": [
+			"Lightfoot",
+			"Called to Serve",
+			"Improved Unarmed Strike",
+			"Knockdown",
+			"Disarming",
+			"Mind Over Matter",
+			"Well Rounded",
+			"Stunning Blows",
+			"Alert",
+			"Swift",
+			"Disciplined Warrior",
+			"Stunning Blows (Improved)",
+			"Asceticism",
+			"Sixth Sense",
+			"Unarmored Mastery",
+			"Rapid Reaction",
+			"Dedication",
+			"Diamond Body",
+			"Body and Mind",
+			"Austere Implements"
+		]
+	},
+	{
 		"Name": "Monster Hunter",
 		"ClassSkills": "Cool, Discipline, Arcana, Ranged",
 		"Field": "Utility",
@@ -305,6 +361,34 @@ export const talentTrees = [
 			"Overdraw",
 			"Mastered Spell: Elemental Nova",
 			"Elemental Attunement"
+		]
+	},
+	{
+		"Name": "Cultist",
+		"ClassSkills": "Coercion, Brawl, Discipline, Ranged",
+		"Field": "Innate Magic",
+		"FieldSkills": "Insight, Nature, Innate Magic, Medicine, Perception, Resilience, Survival, Vigilance",
+		"Talents": [
+			"Skill Proficiency: Innate",
+			"Spellcasting: Natural",
+			"Called to Serve",
+			"Grit",
+			"Grit",
+			"Stunning Blows",
+			"Demonstration of Piety",
+			"Cleanse the Impure",
+			"Smooth Talker",
+			"Last Rites",
+			"Intimidate",
+			"Spellcasting: Developed",
+			"Death's Friend",
+			"Deity's Will/Heretical Opposition",
+			"Preternatural Senses",
+			"War Caster",
+			"Ritual Weapon",
+			"Essence Transfer",
+			"Dedication",
+			"Mastered Spell: Palsy"
 		]
 	},
 	{
@@ -504,6 +588,34 @@ export const talentTrees = [
 		]
 	},
 	{
+		"Name": "Priest",
+		"ClassSkills": "Charm, Lore, Scholarly Magic, Medicine",
+		"Field": "Scholarly Magic",
+		"FieldSkills": "Cool, Discipline, Insight, Arcana, Linguistics, Lore, Society, Scholarly Magic",
+		"Talents": [
+			"Grit",
+			"Called to Serve",
+			"Spellcasting: Initiate",
+			"Selfless Caster",
+			"Spellcasting: Adept",
+			"Toughened",
+			"Encouraging Words",
+			"Grit",
+			"Expertise",
+			"Divine Element: Mercy",
+			"Prayer of Healing",
+			"Spellcasting: Magister",
+			"Divine Intervention",
+			"Spellcasting: Arcanist",
+			"Divine Element: Wrath",
+			"Arcanologist",
+			"Dedication",
+			"Intercession",
+			"Blessing of the Gods",
+			"Masterful Healing"
+		]
+	},
+	{
 		"Name": "Researcher",
 		"ClassSkills": "Insight, Lore, Scholarly Magic, Perception",
 		"Field": "Scholarly Magic",
@@ -641,6 +753,34 @@ export const talentTrees = [
 			"Superior Reflexes",
 			"Foot in the Door",
 			"Unarmored Mastery"
+		]
+	},
+	{
+		"Name": "Harbinger",
+		"ClassSkills": "Charm, Leadership",
+		"Field": "Speech",
+		"FieldSkills": "Charm, Coercion, Cool, Deception, Insight, Linguistics, Society, Negotiation",
+		"Talents": [
+			"Called to Serve",
+			"Skill Proficiency: Charm",
+			"Supporting Evidence",
+			"Supporting Evidence",
+			"Confidence",
+			"In the Know",
+			"Mind Blast",
+			"Smooth Talker",
+			"Representative",
+			"Inspiring Rhetoric",
+			"Narcissist",
+			"Expertise",
+			"Shield of Faith",
+			"Inspiring Rhetoric (Improved)",
+			"Team Player",
+			"Rapid Reaction",
+			"Fanatical Crusade",
+			"Dedication",
+			"Overwhelming Presence",
+			"Second Thoughts"
 		]
 	},
 	{

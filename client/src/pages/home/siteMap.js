@@ -27,9 +27,9 @@ export const scholarly = [
 ];
 
 export const classes = [
-    { fieldName: "Combat", classes: ["Archer", "Assassin", "Barbarian", "Duelist", "Soldier"] },
-    { fieldName: "Utility", classes: ["Beastmaster", "Field Medic", "Inquisitor", "Monster Hunter", "Ranger"] },
-    { fieldName: "Innate", classes: ["Channeler", "Druid", "Sage", "Shapeshifter", "Fundamentalist"] },
-    { fieldName: "Scholarly", classes: ["Bard", "Battlemage", "Necromancer", "Researcher", "Wizard"] },
-    { fieldName: "Speech", classes: ["Charlatan", "Commander", "Drunken Master", "Merchant", "Performer"] }
+    { fieldName: "Combat", classes: ["Archer", "Assassin", "Barbarian", "Duelist", "Paladin", "Soldier"] },
+    { fieldName: "Utility", classes: ["Beastmaster", "Field Medic", "Inquisitor", "Monk", "Monster Hunter", "Ranger"] },
+    { fieldName: "Innate", classes: ["Channeler", "Cultist", "Druid", "Sage", "Shapeshifter", "Fundamentalist"] },
+    { fieldName: "Scholarly", classes: ["Bard", "Battlemage", "Necromancer", "Priest", "Researcher", "Wizard"] },
+    { fieldName: "Speech", classes: ["Charlatan", "Commander", "Drunken Master", "Harbinger", "Merchant", "Performer"] }
 ];

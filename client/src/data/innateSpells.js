@@ -2,7 +2,7 @@ export const innateSpells = [
 	{
 		"Name": "Blur",
 		"Tier": "Natural",
-		"Classes": "Channeler, Shapeshifter",
+		"Classes": "Channeler, Shapeshifter, Cultist",
 		"Stamina": "0",
 		"Difficulty": "1",
 		"Description": "As a Maneuver, make a Difficulty 1 Innate check. If successful, gain 1 Melee and Ranged Defense for turns equal to uncancelled Successes."
@@ -34,7 +34,7 @@ export const innateSpells = [
 	{
 		"Name": "Darkness",
 		"Tier": "Natural",
-		"Classes": "Nightwalker, Shapeshifter, Druid",
+		"Classes": "Nightwalker, Shapeshifter, Druid, Cultist",
 		"Stamina": "0",
 		"Difficulty": "0",
 		"Description": "An an Action, make a Difficulty 0 Innate check and pick a point within Medium range. If successful, the Light Level within Short range of that point is lowered by 1 for turns equal to uncancelled Successes. This spell can stack with itself."
@@ -82,7 +82,7 @@ export const innateSpells = [
 	{
 		"Name": "Spirit Servant",
 		"Tier": "Natural",
-		"Classes": "Sage, Shapeshifter",
+		"Classes": "Sage, Shapeshifter, Cultist",
 		"Stamina": "0",
 		"Difficulty": "0",
 		"Description": "As an Action, make a Difficulty 0 Innate check. If successful, summon a partially translucent, slightly glowing creature about the size of a mouse, as your servant for minutes equal to uncancelled Successes. For the duration, you see through your servant's eyes instead of your own. If you have Darkvision or True Sight, so does your servant. The servant has the Climber ability. You can voluntarily end this spell as an Incidental, and it ends automatically if you or your spirit servant are hit by an attack or take damage."
@@ -94,6 +94,22 @@ export const innateSpells = [
 		"Stamina": "1",
 		"Difficulty": "0",
 		"Description": "As a Reaction, when hit by an attack from within Engaged range, you may spend 1 Stamina and make a Difficulty 0 Innate check. If you succeed, deal damage equal to uncancelled Successes of an Elemental Damage type of your choosing to the attacker."
+	},
+	{
+		"Name": "[unnamed poison spell]",
+		"Tier": "Natural",
+		"Classes": "Cultist",
+		"Stamina": "",
+		"Difficulty": "0",
+		"Description": "Manuever, opposed check, inflict poisoned on whoever loses opposed roll"
+	},
+	{
+		"Name": "[unnamed weapon spell]",
+		"Tier": "Natural",
+		"Classes": "Cultist",
+		"Stamina": "",
+		"Difficulty": "",
+		"Description": "Maneuver, make weapon (allied, enemy, etc) inflict (sickened) for x turns"
 	},
 	{
 		"Name": "Blink",
@@ -154,7 +170,7 @@ export const innateSpells = [
 	{
 		"Name": "Fear Aura",
 		"Tier": "Developed",
-		"Classes": "Shapeshifter",
+		"Classes": "Shapeshifter, Cultist",
 		"Stamina": "2",
 		"Difficulty": "2",
 		"Description": "As a Maneuver, make a Difficulty 2 Innate check. If successful, for turns equal to uncanceled Successes, whenever an enemy moves to, or starts their turn within, Engaged range of you they must immediately succeed on a Difficulty 3 Discipline check or gain the Frightened Condition."
@@ -186,7 +202,7 @@ export const innateSpells = [
 	{
 		"Name": "Poison Burst",
 		"Tier": "Developed",
-		"Classes": "Druid",
+		"Classes": "Druid, Cultist",
 		"Stamina": "2",
 		"Difficulty": "2",
 		"Description": "As an Action, choose a point within Medium range and make a Difficulty 2 Innate Check. If you succeed, each creature within Extended range of that point takes Poison Damage equal to 2 + uncancelled Successes, and gains the Poisoned condition. A visible cloud of poison gas remains over that area for 2 turns, and any creature that starts its turn in the cloud or enters it during this time also gains the Poisoned condition."
@@ -216,6 +232,22 @@ export const innateSpells = [
 		"Description": "As an Action, make a Difficulty 0 Innate check. If successful, create a Moderate Weather Event, extending to Extreme range from a point within Short range of you. If there is any pre-existing Weather Event, create a Severe Weather Event instead. The created Weather Event lasts 10 minutes. For the duration of the weather event, as an Action, you may make a Difficulty 2 Innate check targeting any creature covered by, and exposed to, the Weather Event. This Innate check ignores the Penalty dice from the current Weather Event. If you succeed, the target takes 5 Lightning Damage, plus 1 for each uncancelled success. This Weather Event may be moved once per turn as a Maneuver to anywhere within Short range of its current position. This spell cannot be used indoors."
 	},
 	{
+		"Name": "Hemolacria",
+		"Tier": "Developed",
+		"Classes": "Cultist",
+		"Stamina": "",
+		"Difficulty": "0",
+		"Description": "Opposed by target's Resilience, loser gets blinded and bleeding conditions, and Disorient equal to winner successes minus loser successes"
+	},
+	{
+		"Name": "Plaguefire",
+		"Tier": "Developed",
+		"Classes": "Cultist",
+		"Stamina": "",
+		"Difficulty": "2",
+		"Description": "Difficulty 2, Medium range. On hit, creature gains Burning condition and takes 4 + successes Necrotic damage. If creature dies while burning, caster may choose another creature they can see within Short range of the dying creature to gain the burning condition. If that creature dies while burning, continue this effect. This effect ends when the affected creature loses the Burning condition."
+	},
+	{
 		"Name": "Elemental Nova",
 		"Tier": "Mastered",
 		"Classes": "Channeler",
@@ -238,5 +270,13 @@ export const innateSpells = [
 		"Stamina": "3",
 		"Difficulty": "1",
 		"Description": "As an Action, make an Innate check, with a Difficulty determined by the material you choose to manipulate: Water = 1, Dirt/Wood/Ice = 2, Stone/Brick = 3. If you succeed, you consume 1 Encumbrance worth of loose material to make a solid object with a volume of up to 40 cm^3, plus 5 cm^3 per uncancelled Success. The object you make must be completely within Medium range of you, and will last for 1 minute. You may spend 1 Stamina to continue the wall for another minute as long as it is within Extreme range. Each cm^3 has 10 HP and Damage Reduction equal to twice the Difficulty of the check used to make it."
+	},
+	{
+		"Name": "Palsy",
+		"Tier": "Mastered",
+		"Classes": "Cultist",
+		"Stamina": "4",
+		"Difficulty": "0",
+		"Description": "Paralyzed for massive cost (4 stamina, 4 devo pts), cannot transfer to another target, opposed by target Discipline"
 	}
 ]

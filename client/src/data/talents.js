@@ -1933,10 +1933,10 @@ export const talents = [
 	},
 	{
 		"Name": "Toughened",
-		"XP": "10-15",
+		"XP": "5-15",
 		"Stacks": "3",
 		"Description": "Increase your Maximum Hit Points by 2.",
-		"XPmin": "10",
+		"XPmin": "5",
 		"XPmax": "15",
 		"tags": []
 	},
@@ -2103,5 +2103,339 @@ export const talents = [
 				"name": "Extraplanar Mercenary"
 			}
 		]
+	},
+	{
+		"Name": "Called to Serve",
+		"XP": "5",
+		"Stacks": "1",
+		"Description": "You can now gain and spend Devotion points. You have a max Devotion Point pool of 6. You regain 1 Devotion Point at the end of each Long Rest. Before any check is rolled within Short range of you, you may spend 1 Devotion Point to add 1 Boost or Penalty die to the check.",
+		"XPmin": "5",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Demonstration of Piety",
+		"XP": "10",
+		"Stacks": "1",
+		"Description": "Get devo pt whenever you are inflicted with a condition you don't already have",
+		"XPmin": "10",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Cleanse the Impure",
+		"XP": "10",
+		"Stacks": "1",
+		"Description": "As an Action spend x devo pts to transfer all conditions from your character to x creatures within Medium range.",
+		"XPmin": "10",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Last Rites",
+		"XP": "15",
+		"Stacks": "1",
+		"Description": "As a reaction when a creature within Long range of you dies, you may transfer all of their conditions to yourself with their current durations.",
+		"XPmin": "15",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Deity's Will/Heretical Opposition",
+		"XP": "20",
+		"Stacks": "1",
+		"Description": "Whenever you make an opposed skill check, you may spend 2 devo pts and swap 1 die from your pool with a die of the same type from your opponent's pool. Calamity and Conquest results cannot be swapped.",
+		"XPmin": "20",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Ritual Weapon",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "Can spend 1 hour making a weapon your ritual weapon. Weapon deals +1 Radiant or Necrotic damage (choose upon acquiring talent according to your deity) for each Condition target has or gains from this attack.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Essence Transfer",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "When transfering conditions to yourself from a character who dies, regain 1 hp for each condition transfered",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Mind Blast",
+		"XP": "10",
+		"Stacks": "1",
+		"Description": "As an Action, spend 1 Devotion Point to mentally attack a creature within Medium range. Make a Charm check, opposed by the target's Discipline. If the target is immune to the Charmed condition they automatically succeed on this check. If you succeed on the check, the creature takes damage equal to 3 + uncancelled successes, ignoring Damage Reduction.",
+		"XPmin": "10",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Narcissist",
+		"XP": "15",
+		"Stacks": "1",
+		"Description": "Gain 1 Devotion Point everytime you pass a Charm or Leadership Check.",
+		"XPmin": "15",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Shield of Faith",
+		"XP": "20",
+		"Stacks": "1",
+		"Description": "Whenever a creature within Medium range of you is targeted by a spell or attack, you may spend 1 Devotion point to reroll any one die on the check.",
+		"XPmin": "20",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Fanatical Crusade",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "As a Maneuver, spend 3 Stamina and choose a creature that you can see. For the next minute you and allies may reroll any 1 die on checks made against this creature.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Overwhelming Presence",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "As a Maneuver, you may spend 2 Devotion points to make a Charm check against a creature within Medium Range, opposed by their Discipline. If you succeed on the check the creature gains the Charmed condition. As an Action, you may spend 1 Devotion point to make a willing creature, or a creature that is currently charmed by you, within Medium Range, attack the nearest creature. If two or more creatures are tied for being the nearest creature, the target of the attack is decided randomly between them.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Second Thoughts",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "As a Reaction, when you are targeted by an attack or spell by a creature within Medium range, you may make a Charm check, opposed by the creature's Discipline. If the creature is immune to the Charmed condition they automatically succeed on this check. If the creature fails the check, they must choose a different target for their spell or attack and they gain the Charmed condition until the end of your next turn.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Improved Unarmed Strike",
+		"XP": "5",
+		"Stacks": "1",
+		"Description": "You may make Natural Weapons attacks in place of Unarmed Strike attacks.",
+		"XPmin": "5",
+		"XPmax": "",
+		"tags": [
+			{
+				"type": "Abilities",
+				"name": "Natural Weapons"
+			}
+		]
+	},
+	{
+		"Name": "Mind Over Matter",
+		"XP": "10",
+		"Stacks": "1",
+		"Description": "As an Incidental, spend 1 Devotion Point to gain one of the following benefits until the beginning of your next turn: 1 Melee and Ranged Defense; +3 Movement Points; 1 Boost die on your attacks (or checks); as a Reaction, you may spend 1 Devotion Point to negate all fall damage until end of turn.",
+		"XPmin": "10",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Disciplined Warrior",
+		"XP": "15",
+		"Stacks": "1",
+		"Description": "Whenever you pass a Discipline check, gain 1 Devotion Point. When you inflict knockdown, staggered, crit, disarm, make a Diff 2 Discipline check. If succeed, add 2 Advantage to one attack made before the end of your next turn. After you pass this check, you cannot benefit from it again until these Advantage have expired or been used.",
+		"XPmin": "15",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Asceticism",
+		"XP": "20",
+		"Stacks": "1",
+		"Description": "Maneuver, Spend 2 Stamina, pass Diff 3 Discipline check, get 3 Temp HP",
+		"XPmin": "20",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Diamond Body",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "When you are not holding any weapon other than a Brawl weapon, Quarterstaff, Sling, Sling Staff, you may treat your weapons (including unarmed strike) as having the block _ property",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Body and Mind",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "Spend 4 Devotion Points and gain 1 of the following: A Conquest on your next check, Climber, Aquatic, or True Sight until the end of your next Long Rest, or gain a 2nd free maneuver, and you may take up to 3 maneuvers",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": [
+			{
+				"type": "Abilities",
+				"name": "Climber"
+			}
+		]
+	},
+	{
+		"Name": "Austere Implements",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "The first time you hit with a Brawl, Quarterstaff, Sling, Sling Staff, etc. attack using Agility on each turn, deal +2 damage. Additionally, grants Improved Natural Weapons.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": [
+			{
+				"type": "Abilities",
+				"name": "Improved Natural Weapons"
+			},
+			{
+				"type": "Abilities",
+				"name": "Natural Weapons"
+			}
+		]
+	},
+	{
+		"Name": "Building Vengeance",
+		"XP": "10",
+		"Stacks": "1",
+		"Description": "Whenever you roll Initiative for combat, designate one hostile creature you can see or hear within Medium range as your Hated Creature for the next 24 hours, until they die, or until you designate another creature as your Hated Creature. The first time you hit your Hated Creature with a weapon attack each turn, gain 2 Devotion points.",
+		"XPmin": "10",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Lay On Hands",
+		"XP": "15",
+		"Stacks": "1",
+		"Description": "As a Maneuver, heal a creature within Engaged range 1 HP and give 1 Temp HP per Devotion point spent. This ability ignores Healing Resistance, and does not increase the target's Healing Resistance.",
+		"XPmin": "15",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Aura of Courage",
+		"XP": "20",
+		"Stacks": "1",
+		"Description": "Allies within Short range of you add Boost dice, equal to half your ranks in Leadership rounded up, to their Discipline and Vigilance checks.",
+		"XPmin": "20",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Prayer for Sanction",
+		"XP": "20",
+		"Stacks": "1",
+		"Description": "Add 2 Boost dice to all checks made against your Hated Creature. As a Maneuver, you may spend 1 Devotion Point to make a creature within Medium range your Hated Creature for the next 24 hours, until they die, or until you designate another creature as a Hated Creature.",
+		"XPmin": "20",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Sanctioned Smite",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "Whenever you successfully hit a Hated Creature with a weapon attack, add 2 Necrotic damage to your attack if you serve a Dark Patron, or 2 Radiant damage if you serve a Light Patron. Additionally, whenever you successfully hit a creature with a weapon attackyou may spend 4 Devotion Points to add 2 Increase this damage by 2 if you attacked a Hated Creature. If you damage a Hated creature with this talent, they must pass a Difficulty 4 Discipline check or gain the Frightened Condition.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Patron's Bulwark",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "You gain the Block 2 and Shield 2 Properties against your Hated Enemy. If another source gives you the Block and/or Shield properties, increase the value of those properties by 2 instead.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Selfless Caster",
+		"XP": "5",
+		"Stacks": "1",
+		"Description": "Whenever you cast a Scholarly spell, add 1 Boost die to the roll for each ally (not yourself) that is targeted.",
+		"XPmin": "5",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Divine Element: Mercy",
+		"XP": "15",
+		"Stacks": "1",
+		"Description": "Gain Resist: Necrotic and Radiant 2.",
+		"XPmin": "15",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Prayer of Healing",
+		"XP": "15",
+		"Stacks": "1",
+		"Description": "As a Manuever, spend any number of Devotion Points to heal one target creature within Medium range 1 HP for each Devotion Point spent. When you successfully cast a spell on ally, gain 2 Devotion Points. Healing ignores Healing Resistance, and doesn't increase Healing Resistance.",
+		"XPmin": "15",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Divine Intervention",
+		"XP": "20",
+		"Stacks": "1",
+		"Description": "Once per day, reroll any check made by you or a willing creature within Long range.",
+		"XPmin": "20",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Divine Element: Wrath",
+		"XP": "20",
+		"Stacks": "1",
+		"Description": "Upon choosing this talent choose the Extraplanar damage type most suitable for your diety; this is your Divine Element. Whenever you deal damage with a spell or attack, add one damage of the same type as your Divine Element.",
+		"XPmin": "20",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Intercession",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "Spend 6 Devotion point. As a Reaction after an enemy within Long range makes a skill check, you may force that enemy to disregard all Successes, Advantage, and Conquests on that check.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
+	},
+	{
+		"Name": "Blessing of the Gods",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "As an Action, you may give a creature within Medium Range of you the benefits of your Divine Element: Mercy and Divine Element: Wrath talents. The creature also Upgrades all checks once. This effect lasts until you take a Long Rest. Only one creature may benefit from this effect at a time but it may be moved from one creature to another one within Medium Range of you as a Maneuver.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": [
+			{
+				"type": "Talents",
+				"name": "Divine Element: Mercy"
+			},
+			{
+				"type": "Talents",
+				"name": "Divine Element: Wrath"
+			}
+		]
+	},
+	{
+		"Name": "Masterful Healing",
+		"XP": "25",
+		"Stacks": "1",
+		"Description": "Whenever you successfully cast a spell that costs at least one Stamina, you may spend 2 Advantage to heal one target of the spell 1 Temporary Hit Point. You may also spend a Conquest to heal the target 3 additional Temporary Hit Points.",
+		"XPmin": "25",
+		"XPmax": "",
+		"tags": []
 	}
 ]
