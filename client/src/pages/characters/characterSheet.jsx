@@ -1,9 +1,10 @@
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import SiteHeader from '../../components/headerComponents/siteHeader';
 import PageHeading from '../../components/headerComponents/pageHeading';
 import characterRequest from './characterRequest';
-import useAutoSave, {SaveStatus} from './useAutoSave';
+import AutoSaveStatus from '../../components/autoSaveStatus';
+import useAutoSave from '../../utils/useAutoSave';
 import StatsTab from './sheet/statsTab';
 import InventoryTab from './sheet/inventoryTab';
 import TalentTreesTab from './sheet/talentTreesTab';
@@ -49,7 +50,8 @@ export default function CharacterSheet(){
     const [character, setCharacter] = useState(null);
     const [loadError, setLoadError] = useState("");
     const [tab, setTab] = useState(tabOptions.STATS);
-    const {save, saveNow, status, error} = useAutoSave(id);
+    const sendChanges = useCallback(changes => characterRequest('PUT', id, changes), [id]);
+    const autoSave = useAutoSave(sendChanges);
 
     useEffect(() => {
         async function getCharacter(){
@@ -76,7 +78,7 @@ export default function CharacterSheet(){
         if(toSave.resistWeakArray) toSave.resistWeakArray = cleanResistances(toSave.resistWeakArray);
         // The page has the full attacks, but the character only stores links to them
         if(toSave.attacks) toSave.attacks = getSavedEntries(toSave.attacks);
-        save(toSave);
+        autoSave.save(toSave);
     }
 
     function changeField(evt){
@@ -84,15 +86,7 @@ export default function CharacterSheet(){
         changeCharacter({[name]: value});
     }
 
-    // Something the player has to act on, or blank
-    function getProblem(){
-        if(status === SaveStatus.FAILED) return `Not saved. ${error}`;
-        if(!character.name.trim()) return "The character needs a name. The old one is kept until you type a new one.";
-        return "";
-    }
-
-    const problem = character ? getProblem() : "";
-    const progress = status === SaveStatus.WAITING ? "Saving…" : "All changes saved";
+    const nameProblem = character && !character.name.trim() ? "The character needs a name. The old one is kept until you type a new one." : "";
 
     return (
         <main id="character-sheet">
@@ -116,10 +110,7 @@ export default function CharacterSheet(){
                             <SpellBuilderTab character={character} changeCharacter={changeCharacter}/>
                         </div>
                     ) : null}
-                    <div className={`save-status ${problem ? "save-problem" : ""}`}>
-                        <p role="status">{problem || progress}</p>
-                        {status === SaveStatus.FAILED ? <button type="button" className="btn btn-quiet" onClick={saveNow}>Try Again</button> : null}
-                    </div>
+                    <AutoSaveStatus autoSave={autoSave} problem={nameProblem}/>
                 </>
             ) : <p role="status">{loadError}</p>}
         </main>
