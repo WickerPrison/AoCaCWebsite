@@ -1,7 +1,7 @@
 import './roll.css';
 import { useEffect, useState, useRef } from 'react';
 import { ResultData, RollData, rollDice, upgradeRoll } from '../js/rollDice';
-import {addAttackRange, changeRange, getRangeOptions} from '../js/attackRange';
+import {addAttackRange, changeEncumbrance, changeRange, getRangeOptions} from '../js/attackRange';
 import DieInput from './dieInput';
 import RollResults from './rollResults';
 import RollStats from './rollStats';
@@ -49,7 +49,7 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, onR
         temp.name = roll.name;
         temp.index = roll.index;
         // An attack goes back to the starting dice of its range, so that the dropdown and the dice still match
-        if(roll.range) temp = addAttackRange(temp, roll.skill, roll.range);
+        if(roll.range) temp = addAttackRange(temp, roll.skill, roll.range, roll.encumbrance);
         update.updateRoll(temp);
     }
 
@@ -95,6 +95,13 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, onR
                         {getRangeOptions(roll.skill).map(([range, label]) => <option key={range} value={range}>{label}</option>)}
                     </select>
                 </label>
+            ) : null}
+            {/* Only Unwieldy attacks have an encumbrance */}
+            {roll.encumbrance !== undefined ? (
+                <div className="roll-range">
+                    <DieInput label="Encumbrance" value={roll.encumbrance} onChange={value => update.updateRoll(changeEncumbrance(roll, value))}/>
+                    <span>Unwieldy: Disorient {Number(roll.encumbrance)} on a hit</span>
+                </div>
             ) : null}
             <div className="input-box">
                 <div className="input-column">

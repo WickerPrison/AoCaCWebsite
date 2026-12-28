@@ -14,7 +14,10 @@ export const weapons = {
 			"Properties": "Finesse, Grapple, Nimble",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Improved Natural Weapons",
@@ -30,7 +33,10 @@ export const weapons = {
 			"Properties": "Basic, Finesse, Grapple, Nimble, Vicious 1",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Improvised Melee",
@@ -45,9 +51,11 @@ export const weapons = {
 			"Rarity": " - ",
 			"Properties": "Basic, Grapple, Nimble, Unwieldy",
 			"Attribute": "None",
-			"HalfAttribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": true,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Knife",
@@ -63,7 +71,10 @@ export const weapons = {
 			"Properties": "Finesse, Grapple, Nimble",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Light Shield",
@@ -79,7 +90,10 @@ export const weapons = {
 			"Properties": "Block 1, Grapple, Nimble, Shield 1",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Natural Weapons",
@@ -95,7 +109,10 @@ export const weapons = {
 			"Properties": "Basic, Finesse, Grapple, Nimble",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Rondel",
@@ -111,7 +128,10 @@ export const weapons = {
 			"Properties": "Grapple, Nimble, Pierce 1",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Unarmed Strike",
@@ -126,9 +146,11 @@ export const weapons = {
 			"Rarity": " - ",
 			"Properties": "Basic, Finesse, Grapple, Nimble, Underpowered",
 			"Attribute": "None",
-			"HalfAttribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": true,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		}
 	],
 	"light": [
@@ -146,7 +168,10 @@ export const weapons = {
 			"Properties": "Nimble, Vicious 1",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Club",
@@ -162,7 +187,10 @@ export const weapons = {
 			"Properties": "Disorient 1, Nimble",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Falchion",
@@ -178,7 +206,10 @@ export const weapons = {
 			"Properties": " -",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Flail",
@@ -194,7 +225,10 @@ export const weapons = {
 			"Properties": "Disorient 1, Finesse",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Heavy Shield",
@@ -210,7 +244,10 @@ export const weapons = {
 			"Properties": "Block 3, Cumbersome 3, Knockdown, Shield 2",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Longsword",
@@ -226,7 +263,10 @@ export const weapons = {
 			"Properties": "Defensive 1, Becomes Defensive 2 if used in 2 hands",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Medium Shield",
@@ -242,7 +282,10 @@ export const weapons = {
 			"Properties": "Block 2, Cumbersome 2, Knockdown, Nimble, Shield 2",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Rapier",
@@ -258,7 +301,10 @@ export const weapons = {
 			"Properties": "Finesse, Nimble",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Short Spear",
@@ -274,7 +320,10 @@ export const weapons = {
 			"Properties": "Accurate 2 if used in two hands",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": "2"
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "2",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Shortsword",
@@ -290,7 +339,10 @@ export const weapons = {
 			"Properties": "Finesse, Nimble",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Swordbreaker",
@@ -306,7 +358,10 @@ export const weapons = {
 			"Properties": "Defensive 2, Disarm, Finesse, Nimble",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Trident",
@@ -322,7 +377,10 @@ export const weapons = {
 			"Properties": "Gains Accurate 2 if used in two hands, Defensive 1",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": "2"
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "2",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Warhammer",
@@ -338,7 +396,10 @@ export const weapons = {
 			"Properties": "Disorient 1, Pierce 1",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Mace",
@@ -354,7 +415,10 @@ export const weapons = {
 			"Properties": "Disorient 1, Nimble",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Whip",
@@ -370,7 +434,10 @@ export const weapons = {
 			"Properties": "Disarm, Finesse, First Strike",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		}
 	],
 	"heavy": [
@@ -388,7 +455,10 @@ export const weapons = {
 			"Properties": "Cumbersome 4, Defensive 2",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Estoc",
@@ -404,7 +474,10 @@ export const weapons = {
 			"Properties": "Cumbersome 3, Pierce 5",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Greataxe",
@@ -420,7 +493,10 @@ export const weapons = {
 			"Properties": "Cumbersome 3, Vicious 2",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Guisarme",
@@ -436,7 +512,10 @@ export const weapons = {
 			"Properties": "Cumbersome 3, Disarm, First Strike",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Halberd",
@@ -452,7 +531,10 @@ export const weapons = {
 			"Properties": "Cumbersome 3, First Strike, Knockdown",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Lance",
@@ -468,7 +550,10 @@ export const weapons = {
 			"Properties": "Cumbersome 4, Inaccurate 2, Mounted, Pierce 1, Special (when Mounted, this weapon is used in only 1 hand, and loses its Cumbersome and Inaccurate properties. If your mount has moved at least 10 cm in a straight line towards the enemy during your turn, you may declare a Mounted Charge attack, adding your Mount's Brawn to your damage. This attack reduces the Quality of the lance by 1 stage.)",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": "2"
 		},
 		{
 			"Name": "Lucerne Hammer",
@@ -484,7 +569,10 @@ export const weapons = {
 			"Properties": "Cumbersome 3, Disorient 1, First Strike",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Maul",
@@ -500,7 +588,10 @@ export const weapons = {
 			"Properties": "Cumbersome 5, Disorient 2, Pierce 1",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Pavise",
@@ -516,7 +607,10 @@ export const weapons = {
 			"Properties": "Block 4, Cumbersome 3. ",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Pike",
@@ -532,7 +626,10 @@ export const weapons = {
 			"Properties": "Cumbersome 4, Special Reach (weapon has a range of 11 cm, increase the Difficulty of attacks made on targets within Engaged range). Pike Brace: as a Reaction when a mounted enemy enters your attack range, make an attack on them immediately - pausing their turn. This attack gains the Knockdown property. After this attack, your opponent continues with the rest of their turn. ",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Quarterstaff",
@@ -548,7 +645,10 @@ export const weapons = {
 			"Properties": "Disorient 1, Finesse, First Strike, Knockdown",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		}
 	],
 	"ranged": [
@@ -566,7 +666,10 @@ export const weapons = {
 			"Properties": "Accurate 1, Nimble, Limited Ammo 1, Mounted",
 			"Attribute": "None",
 			"Finesse": false,
-			"Accurate": "1"
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "1",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Repeating Crossbow",
@@ -582,7 +685,10 @@ export const weapons = {
 			"Properties": "Accurate 1, Cumbersome 2, Limited Ammo 5, Loading 1",
 			"Attribute": "None",
 			"Finesse": false,
-			"Accurate": "1"
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "1",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Heavy Crossbow",
@@ -598,7 +704,10 @@ export const weapons = {
 			"Properties": "Accurate 1, Cumbersome 2, Limited Ammo 1",
 			"Attribute": "None",
 			"Finesse": false,
-			"Accurate": "1"
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "1",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Arbalest",
@@ -614,7 +723,10 @@ export const weapons = {
 			"Properties": "Accurate 1, Cumbersome 3, Limited Ammo 1, Loading 1, Pierce 2",
 			"Attribute": "None",
 			"Finesse": false,
-			"Accurate": "1"
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "1",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Hunting Bow",
@@ -630,7 +742,10 @@ export const weapons = {
 			"Properties": "Cumbersome 2, Mounted",
 			"Attribute": "None",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Horse Bow",
@@ -646,7 +761,10 @@ export const weapons = {
 			"Properties": "Cumbersome 3, Mounted",
 			"Attribute": "None",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "War Bow",
@@ -662,7 +780,10 @@ export const weapons = {
 			"Properties": "Cumbersome 3",
 			"Attribute": "None",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Longbow",
@@ -678,7 +799,10 @@ export const weapons = {
 			"Properties": "Cumbersome 4, Pierce 1",
 			"Attribute": "None",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Sling",
@@ -694,7 +818,10 @@ export const weapons = {
 			"Properties": "Disorient 1",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Sling Staff",
@@ -710,7 +837,10 @@ export const weapons = {
 			"Properties": "Disorient 1. Can be used as a Heavy Weapon but with a Range of Extended.",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Pilum",
@@ -726,7 +856,10 @@ export const weapons = {
 			"Properties": "Pierce 1. Can be used as a Light Weapon with a range of Engaged.",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Bola",
@@ -741,9 +874,11 @@ export const weapons = {
 			"Rarity": "4",
 			"Properties": "Knockdown, Underpowered",
 			"Attribute": "None",
-			"HalfAttribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": true,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Improvised Thrown",
@@ -758,9 +893,11 @@ export const weapons = {
 			"Rarity": "-",
 			"Properties": "Basic, Unwieldy",
 			"Attribute": "None",
-			"HalfAttribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": true,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Throwing Axe",
@@ -776,7 +913,10 @@ export const weapons = {
 			"Properties": "Nimble, Stack 4, Vicious 1. Can be use as a Light Weapon with a range of Engaged.",
 			"Attribute": "Brawn",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Throwing Knife",
@@ -792,7 +932,10 @@ export const weapons = {
 			"Properties": "Finesse, Grapple, Nimble, Stack 5. Can be used as a Brawl weapon with a Range of Engaged.",
 			"Attribute": "Brawn",
 			"Finesse": true,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		},
 		{
 			"Name": "Speargun",
@@ -808,7 +951,10 @@ export const weapons = {
 			"Properties": "Functions normally under water. Range is reduced to Extended when out of water.",
 			"Attribute": "None",
 			"Finesse": false,
-			"Accurate": ""
+			"Underpowered": false,
+			"Unwieldy": false,
+			"Accurate": "",
+			"Inaccurate": ""
 		}
 	]
 }

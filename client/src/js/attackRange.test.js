@@ -1,6 +1,6 @@
 import {test, describe} from 'node:test';
 import assert from 'node:assert/strict';
-import {addAttackRange, changeRange, getRangeOptions} from './attackRange.js';
+import {addAttackRange, changeEncumbrance, changeRange, getRangeOptions, startAttackRoll} from './attackRange.js';
 
 const ranges = ["Engaged", "Extended", "Short", "Medium", "Long", "Extreme"];
 const noDice = {difficulty: 0, challenge: 0};
@@ -15,15 +15,15 @@ function getDice(roll){
 
 describe('addAttackRange', () => {
     test('starts at Engaged with one die upgraded', () => {
-        assert.deepEqual(addAttackRange(noDice, "Light Weapons"), {skill: "Light Weapons", range: "Engaged", difficulty: 1, challenge: 1});
+        assert.deepEqual(addAttackRange(noDice, "Light Weapons"), {skill: "Light Weapons", range: "Engaged", encumbrance: undefined, difficulty: 1, challenge: 1});
     });
 
     test('is harder at Engaged with the Ranged skill', () => {
-        assert.deepEqual(addAttackRange(noDice, "Ranged"), {skill: "Ranged", range: "Engaged", difficulty: 2, challenge: 1});
+        assert.deepEqual(addAttackRange(noDice, "Ranged"), {skill: "Ranged", range: "Engaged", encumbrance: undefined, difficulty: 2, challenge: 1});
     });
 
     test('can start at another range', () => {
-        assert.deepEqual(addAttackRange(noDice, "Ranged", "Extreme"), {skill: "Ranged", range: "Extreme", difficulty: 3, challenge: 1});
+        assert.deepEqual(addAttackRange(noDice, "Ranged", "Extreme"), {skill: "Ranged", range: "Extreme", encumbrance: undefined, difficulty: 3, challenge: 1});
     });
 });
 
@@ -52,6 +52,33 @@ describe('changeRange', () => {
     test('takes dice from Challenge when all the Difficulty dice were upgraded', () => {
         const {difficulty, challenge} = changeRange({...addAttackRange(noDice, "Ranged", "Medium"), difficulty: 0, challenge: 2}, "Short");
         assert.deepEqual([difficulty, challenge], [0, 1]);
+    });
+});
+
+describe('startAttackRoll', () => {
+    test('Accurate adds Boost dice and Inaccurate adds Penalty dice', () => {
+        const {boost, penalty} = startAttackRoll(noDice, {skill: "Ranged", accurate: 1, inaccurate: 2});
+        assert.deepEqual([boost, penalty], [1, 2]);
+    });
+
+    test('adds neither when they were never filled in', () => {
+        const {boost, penalty} = startAttackRoll(noDice, {skill: "Ranged", accurate: null});
+        assert.deepEqual([boost, penalty], [0, 0]);
+    });
+
+    test('Unwieldy upgrades the difficulty once more for each Encumbrance', () => {
+        const roll = startAttackRoll(noDice, {skill: "Brawl", unwieldy: true});
+        assert.deepEqual([roll.encumbrance, roll.difficulty, roll.challenge], [1, 0, 2]);
+        const heavier = [2, "3"].map(encumbrance => changeEncumbrance(roll, encumbrance));
+        assert.deepEqual(heavier.map(({difficulty, challenge}) => [difficulty, challenge]), [[1, 2], [0, 3]]);
+    });
+
+    test('an Unwieldy attack gets the same dice whichever is changed first', () => {
+        const roll = startAttackRoll(noDice, {skill: "Ranged", unwieldy: true});
+        const rangeFirst = changeEncumbrance(changeRange(roll, "Short"), 3);
+        const rangeLast = changeRange(changeEncumbrance(roll, 3), "Short");
+        assert.deepEqual(rangeFirst, rangeLast);
+        assert.deepEqual([rangeLast.difficulty, rangeLast.challenge], [1, 2]);
     });
 });
 

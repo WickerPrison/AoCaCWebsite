@@ -33,10 +33,18 @@ async function saveOfficialAttack(row, isWeapon){
   await Attack.findOneAndUpdate({name: newAttack.name, public: true}, newAttack, {upsert: true});
 }
 
+// Attacks used to have half of a chosen attribute in their damage, which Underpowered replaces. Does nothing once they're all changed.
+// The model no longer has the old field, so this goes straight to the collection.
+async function replaceHalfAttribute(){
+  await Attack.collection.updateMany({halfAttribute: {$nin: ["None", null]}}, {$set: {underpowered: true}});
+  await Attack.collection.updateMany({halfAttribute: {$exists: true}}, {$unset: {halfAttribute: ""}});
+}
+
 db.once('open', async () => {
   try {
     // Makes the database's own rules for attacks match the model
     await Attack.syncIndexes();
+    await replaceHalfAttribute();
 
     let weapons = await getWeapons();
     let weaponTypes = ["brawl", "light", "heavy", "ranged"];

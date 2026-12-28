@@ -6,6 +6,11 @@ function getWeaponData(){
     getWeaponProperties();
 }
 
+// The number of a property, such as "2" for "Accurate 2", or blank when the weapon doesn't have it
+function getPropertyValue(properties, name){
+    return properties.match(new RegExp(`\\b${name} (\\d+)`))?.[1] ?? "";
+}
+
 async function getWeapons(){
     let data = await getData("Weapons");
 
@@ -27,20 +32,11 @@ async function getWeapons(){
         }
         data[i].Damage = data[i].Damage.replace("*","");
 
-        if(data[i].Properties.includes("Unwieldy") || data[i].Properties.includes("Underpowered")){
-            data[i].HalfAttribute = "Brawn";
-        }
         data[i].Finesse = data[i].Properties.includes("Finesse");
-        let index = data[i].Properties.indexOf("Accurate ");
-        let accurateVal = "";
-        if(index != -1){
-            index += 9;
-            while(data[i].Properties[index] && data[i].Properties[index] != "," && data[i].Properties[index] != " "){
-                accurateVal += data[i].Properties[index];
-                index += 1;
-            }
-        }
-        data[i].Accurate = accurateVal;
+        data[i].Underpowered = data[i].Properties.includes("Underpowered");
+        data[i].Unwieldy = data[i].Properties.includes("Unwieldy");
+        data[i].Accurate = getPropertyValue(data[i].Properties, "Accurate");
+        data[i].Inaccurate = getPropertyValue(data[i].Properties, "Inaccurate");
 
 
         switch(data[i].Skill){

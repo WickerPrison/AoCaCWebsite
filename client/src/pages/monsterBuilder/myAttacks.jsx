@@ -18,17 +18,19 @@ export default function MyAttacks(){
     const [range, setRange] = useState("Engaged");
     const [crit, setCrit] = useState(5);
     const [accurate, setAccurate] = useState(0);
+    const [inaccurate, setInaccurate] = useState(0);
     const [stamina, setStamina] = useState(0);
     const [finesse, setFinesse] = useState(false);
-    const [halfAttribute, setHalfAttribute] = useState("None");
+    const [underpowered, setUnderpowered] = useState(false);
+    const [unwieldy, setUnwieldy] = useState(false);
     const [properties, setProperties] = useState("");
     const [makePublic, setMakePublic] = useState(true);
     const [official, setOfficial] = useState(false);
 
     function getStates(){
         return {
-            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, stamina, finesse, halfAttribute, properties, makePublic, official,
-            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setStamina, setFinesse, setHalfAttribute, setProperties, setMakePublic, setOfficial
+            name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, makePublic, official,
+            setName, setSkill, setSpecialAttribute, setDamage, setDamageAttribute, setRange, setCrit, setAccurate, setInaccurate, setStamina, setFinesse, setUnderpowered, setUnwieldy, setProperties, setMakePublic, setOfficial
         }
     }
 
@@ -42,9 +44,11 @@ export default function MyAttacks(){
         setRange(attack.range);
         setCrit(attack.crit);
         setAccurate(attack.accurate);
+        setInaccurate(attack.inaccurate);
         setStamina(attack.stamina);
         setFinesse(attack.finesse);
-        setHalfAttribute(attack.halfAttribute);
+        setUnderpowered(attack.underpowered);
+        setUnwieldy(attack.unwieldy);
         setProperties(attack.properties);
         setMakePublic(attack.public);
         setOfficial(attack.official);
@@ -75,7 +79,7 @@ export default function MyAttacks(){
     },[])
     
     function updateAttack(evt){
-        SubmitAttack(evt, "PUT", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, stamina, finesse, halfAttribute, properties, makePublic, official, () => {setEditAttack(""); getData();}, editAttack);
+        SubmitAttack(evt, "PUT", name, skill, specialAttribute, damage, damageAttribute, range, crit, accurate, inaccurate, stamina, finesse, underpowered, unwieldy, properties, makePublic, official, () => {setEditAttack(""); getData();}, editAttack);
     }
 
     async function deleteAttack(evt){

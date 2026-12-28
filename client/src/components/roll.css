@@ -46,6 +46,15 @@
     padding: 1.1rem 1.25rem 0;
 }
 
+/* the Encumbrance box of an Unwieldy attack, also in one line */
+.roll-box .roll-range .die-input{
+    display: flex;
+}
+
+.roll-box .roll-range .die-picture{
+    display: none;
+}
+
 /* opened from a monster's stat block, over the page */
 .roll-box.roll-popup{
     position: fixed;
