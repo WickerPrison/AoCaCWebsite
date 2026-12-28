@@ -23,7 +23,6 @@ import Abilities from './pages/abilities.jsx';
 import Characters from './pages/characters/characters.jsx';
 import CharacterSheet from './pages/characters/characterSheet.jsx';
 import RequireLogin from './components/requireLogin.jsx';
-import {showCharacters} from './utils/features';
 
 
 const router = createBrowserRouter([
@@ -104,14 +103,14 @@ const router = createBrowserRouter([
         path:"/Abilities",
         element:<Abilities/>
       },
-      ...(showCharacters ? [{
+      {
         path:"/Characters",
         element:<RequireLogin><Characters/></RequireLogin>
       },
       {
         path:"/Characters/:id",
         element:<RequireLogin><CharacterSheet/></RequireLogin>
-      }] : [])
+      }
     ],
   },
 ]);
