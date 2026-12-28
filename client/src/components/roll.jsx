@@ -14,6 +14,7 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, sta
     let [useForInit, setUseForInit] = useState(false);
     let [showStats, setShowStats] = useState(false);
     let [spendsStamina, setSpendsStamina] = useState(true);
+    let [injuryRemoved, setInjuryRemoved] = useState(false);
 
     const canSpendStamina = setStamina && roll.staminaCost > 0;
 
@@ -37,6 +38,10 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, sta
         setTimeout(() => {
             let results = rollDice(roll);
             setResults(results);
+            if(roll.injury && results.successes > 0){
+                roll.injury.remove();
+                setInjuryRemoved(true);
+            }
             if(useForInit) addToInit(roll.monsterName, results.successes, results.advantage, results.conquests);
         }, 200)
     }
@@ -56,6 +61,7 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, sta
         temp.monsterId = roll.monsterId;
         temp.staminaCost = roll.staminaCost;
         temp.advOnSuccess = roll.advOnSuccess;
+        temp.injury = roll.injury;
         // An attack goes back to the starting dice of its range, so that the dropdown and the dice still match
         if(roll.range) temp = addAttackRange(temp, roll.skill, roll.range, roll.encumbrance);
         update.updateRoll(temp);
@@ -115,6 +121,12 @@ export default function Roll({roll, update, fixedCard=false, initStuff=null, sta
             {roll.advOnSuccess > 0 ? (
                 <div className="roll-range">
                     <span>+{roll.advOnSuccess} automatic Advantage if the attack succeeds</span>
+                </div>
+            ) : null}
+            {/* Only checks to remove a critical injury */}
+            {roll.injury ? (
+                <div className="roll-range" role="status">
+                    {injuryRemoved ? <b>{roll.injury.name} is removed</b> : <span>{roll.injury.name} is removed if this check succeeds</span>}
                 </div>
             ) : null}
             {canSpendStamina ? (
