@@ -1,9 +1,10 @@
 const db = require('../config/connection');
 const {getWeapons} = require('../../data/weaponSeed');
+const {getAttacks} = require('../../data/attacksSeed');
 const {Attack} = require('../models');
 const cleanDB = require('./cleanDB');
 
-// Only one public attack can have a name, and official weapons go first. A player's public attack with that name becomes private.
+// Only one public attack can have a name, and official attacks go first. A player's public attack with that name becomes private.
 async function makeRoom(name){
   const attack = await Attack.findOne({name, public: true, official: {$ne: true}, username: {$ne: null}});
   if(!attack) return;
@@ -12,6 +13,24 @@ async function makeRoom(name){
   attack.public = false;
   if(hasPrivateOne) attack.name = `${name} (old)`;
   await attack.save();
+}
+
+// Adds an official attack, or updates the one that already has its name. The fields are the columns of a row in the sheet.
+async function saveOfficialAttack(row, isWeapon){
+  let newAttack = {};
+  for(const [key, value] of Object.entries(row)){
+    newAttack[key.charAt(0).toLowerCase() + key.slice(1)] = value;
+  }
+
+  // The Weapons tab calls this column Critical, and has no columns for a special attribute or Stamina
+  if(isWeapon) newAttack.crit = row.Critical;
+  newAttack.specialAttribute = row.SpecialAttribute || "None";
+  newAttack.stamina = row.Stamina || 0;
+  newAttack.public = true;
+  newAttack.official = true;
+  newAttack.isWeapon = isWeapon;
+  await makeRoom(newAttack.name);
+  await Attack.findOneAndUpdate({name: newAttack.name, public: true}, newAttack, {upsert: true});
 }
 
 db.once('open', async () => {
@@ -23,19 +42,13 @@ db.once('open', async () => {
     let weaponTypes = ["brawl", "light", "heavy", "ranged"];
     for(let i = 0; i < weaponTypes.length; i++){
       for(let j = 0; j < weapons[weaponTypes[i]].length; j++){
-        let newWeapon = {};
-        for(const [key, value] of Object.entries(weapons[weaponTypes[i]][j])){
-          newWeapon[key.charAt(0).toLowerCase() + key.slice(1)] = value;
-        }
-
-        newWeapon.crit = weapons[weaponTypes[i]][j].Critical;
-        newWeapon.specialAttribute = "None";
-        newWeapon.public = true;
-        newWeapon.official = true;
-        newWeapon.isWeapon = true;
-        await makeRoom(newWeapon.name);
-        await Attack.findOneAndUpdate({name: newWeapon.name, public: true}, newWeapon, {upsert: true});
+        await saveOfficialAttack(weapons[weaponTypes[i]][j], true);
       }
+    }
+
+    let attacks = await getAttacks();
+    for(let i = 0; i < attacks.length; i++){
+      await saveOfficialAttack(attacks[i], false);
     }
 
   } catch (err) {

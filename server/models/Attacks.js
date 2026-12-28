@@ -34,6 +34,11 @@ const attackSchema = new Schema(
             type: Number,
             default: 0
         },
+        // What it costs to make the attack
+        stamina:{
+            type: Number,
+            default: 0
+        },
         halfAttribute:{
             type: String,
             default: "None"

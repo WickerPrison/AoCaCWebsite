@@ -2,6 +2,8 @@ import InnateSpellCard from '../../talentTree/innateSpellCard';
 import FundamentalistSpellCard from '../../talentTree/fundamentalistSpellCard';
 import OneWithTheMagicks from './oneWithTheMagicks';
 import useRollPopup from './useRollPopup';
+import useSpellAttacks from './useSpellAttacks';
+import addSpellAttacks from '../../../js/spellAttacks';
 import {innateSpells} from '../../../data/innateSpells';
 import {fundamentalistSpells} from '../../../data/fundamentalist';
 import '../../talentTree/talentTree.css';
@@ -24,13 +26,19 @@ function getAvailableSpells(classes){
 }
 
 // Shows when the character has a class from the Innate Magic field: the spells of those classes, with a box for the ones they know
-export default function InnateTab({character, changeField, changeCharacter}){
+export default function InnateTab({character, changeCharacter}){
     const spells = getAvailableSpells(character.classes);
     const known = character.knownInnateSpells;
     const {openRoll, rollPopup} = useRollPopup(spendStamina);
+    const {spellAttacks, hasFailed} = useSpellAttacks();
+
+    // Choosing a spell also gives the character its spell attack, if it has one
+    function changeSpells(changes){
+        changeCharacter(addSpellAttacks(changes, character, spellAttacks));
+    }
 
     function toggleKnown(name){
-        changeCharacter({knownInnateSpells: known.includes(name) ? known.filter(other => other !== name) : [...known, name]});
+        changeSpells({knownInnateSpells: known.includes(name) ? known.filter(other => other !== name) : [...known, name]});
     }
 
     function spendStamina(cost){
@@ -69,8 +77,12 @@ export default function InnateTab({character, changeField, changeCharacter}){
 
     return (
         <>
-            {sections}
-            <OneWithTheMagicks character={character} changeField={changeField} classSpells={spells} caster={caster}/>
+            {hasFailed ? <p role="status">The spell attacks could not be loaded. You can still add them on the Stats tab.</p> : null}
+            {/* Spells can't be chosen until the spell attacks are here, or theirs would be missed */}
+            <fieldset className="spell-choices" disabled={!spellAttacks}>
+                {sections}
+                <OneWithTheMagicks character={character} changeField={evt => changeSpells({[evt.target.name]: evt.target.value})} classSpells={spells} caster={caster}/>
+            </fieldset>
             {rollPopup}
         </>
     );

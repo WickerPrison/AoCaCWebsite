@@ -12,10 +12,10 @@ export default function FundamentalistSpellCard({spell, isKnown = false, toggleK
             </div>
             <h4>Positive Version</h4>
             <p>{spell.Positive}</p>
-            <SpellRollButton name={`${spell.Name}, Positive`} difficulty={spell.PosDifficulty} stamina={spell.Stamina} caster={caster}/>
+            <SpellRollButton name={`${spell.Name}, Positive`} attackName={`${spell.Name} (Positive)`} difficulty={spell.PosDifficulty} stamina={spell.Stamina} caster={caster}/>
             <h4>Negative Version</h4>
             <p>{spell.Negative}</p>
-            <SpellRollButton name={`${spell.Name}, Negative`} difficulty={spell.NegDifficulty} stamina={spell.Stamina} caster={caster}/>
+            <SpellRollButton name={`${spell.Name}, Negative`} attackName={`${spell.Name} (Negative)`} difficulty={spell.NegDifficulty} stamina={spell.Stamina} caster={caster}/>
         </article>
     )
 }
